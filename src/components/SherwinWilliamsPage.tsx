@@ -818,7 +818,7 @@ export const SherwinWilliamsPage: React.FC<SherwinWilliamsPageProps> = ({
                 <div className="space-y-4">
                   <span
                     className={`inline-block text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-md ${
-                      m.featured ? 'bg-[#FF5C00] text-white' : 'bg-[#0059FF] text-white'
+                      m.featured ? 'bg-[#FF5C00] text-[#090E19]' : 'bg-[#0059FF] text-white'
                     }`}
                   >
                     {m.badge}
@@ -846,7 +846,7 @@ export const SherwinWilliamsPage: React.FC<SherwinWilliamsPageProps> = ({
                   type="button"
                   onClick={() => onQuoteRequest('Pintura y recubrimientos', m.quoteSubject)}
                   className={`min-h-[48px] w-full py-3.5 px-5 rounded-md font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 transition-opacity hover:opacity-95 cursor-pointer ${
-                    m.featured ? 'bg-[#FF5C00] text-white' : 'bg-[#090E19] text-white'
+                    m.featured ? 'bg-[#FF5C00] text-[#090E19]' : 'bg-[#090E19] text-white'
                   }`}
                 >
                   <span>{m.ctaLabel}</span>
@@ -997,7 +997,7 @@ export const SherwinWilliamsPage: React.FC<SherwinWilliamsPageProps> = ({
                   'Deseo cotizar cubetas/galones de pintura Sherwin-Williams a domicilio.'
                 )
               }
-              className="min-h-[48px] px-6 py-3.5 rounded-md bg-[#FF5C00] hover:opacity-95 text-white font-extrabold text-sm transition-opacity flex items-center justify-center gap-2 cursor-pointer"
+              className="min-h-[48px] px-6 py-3.5 rounded-md bg-[#FF5C00] hover:opacity-95 text-[#090E19] font-extrabold text-sm transition-opacity flex items-center justify-center gap-2 cursor-pointer"
             >
               <Paintbrush className="w-4 h-4" aria-hidden="true" />
               <span>Solicitar cotización formal</span>
