@@ -153,42 +153,54 @@ export const SEO_SERVICE_ROUTES: Record<ServiceSlug, SeoServiceRoute> = {
     number: '03',
     name: 'Carpintería a Medida',
     shortTitle: 'Carpintería a Medida',
-    seoTitle: 'Carpintería a Medida, Pérgolas y Decks Guatemala | Ideas & Colores',
+    seoTitle: 'Pintura de Puertas, Muebles y Pérgolas UV Guatemala | Ideas & Colores',
     metaDescription:
-      'Fabricación, restauración y pintura de puertas, muebles de madera, pérgolas, decks exteriores, clósets y cocinas a medida en Guatemala y Carretera a El Salvador.',
-    h1: 'Carpintería a Medida, Pérgolas y Decks en Guatemala',
+      'Cómo pintar y restaurar puertas de madera, barniz marino UV para pérgolas y laqueado de muebles con poliuretano o laca en Guatemala. Tiempos de 2 a 5 días y garantía.',
+    h1: 'Pintura de Puertas, Muebles de Madera y Pérgolas UV en Guatemala',
     heroSubtitle:
-      'Fabricación, restauración y mantenimiento de pérgolas, decks de exterior, cocinas, clósets, puertas y mobiliario corporativo con maderas tratadas.',
+      'Pintado, laqueado con pistola HVLP/Airless y restauración con poliuretano, laca catalizada o barniz marino UV para puertas, muebles de madera, pérgolas y decks.',
     directAnswer:
-      'Diseñamos, fabricamos y restauramos pérgolas exteriores, decks de madera tratada, puertas, clósets, cocinas y muebles a medida en Carretera a El Salvador, Fraijanes y Ciudad de Guatemala. Aplicamos selladores preservantes y barnices poliuretánicos con filtro UV resistentes al sol y lluvia con visita de toma de medidas sin costo.',
+      'Restauramos, pintamos y fabricamos puertas principales de madera, muebles, gabinetes de cocina, pérgolas y decks en Carretera a El Salvador, Fraijanes y Ciudad de Guatemala. Aplicamos lijado progresivo (grano 80 a 220), preservante anti-termitas y acabado profesional en poliuretano 2K, laca catalizada o barniz marino UV con entrega en 2 a 5 días hábiles y garantía escrita.',
     primaryQuestion:
-      '¿Quién fabrica o restaura pérgolas, decks y muebles de madera a medida con garantía en Guatemala?',
+      '¿Cómo pintar puertas, muebles de madera o pérgolas en Guatemala sin que se descascaren?',
     targetAudience:
-      'Residencias en Carretera a El Salvador, restaurantes con terraza, oficinas y clubes que buscan ebanistería fina o restauración de madera.',
-    ctaText: 'Cotizar carpintería',
+      'Propietarios en Carretera a El Salvador y Ciudad de Guatemala que desean renovar puertas principales, juegos de comedor, cocinas o pérgolas exteriores con acabado duradero.',
+    ctaText: 'Cotizar carpintería y barniz',
     imagePath: 'services/servicio-carpinteria-medida-v2.webp',
     imageUrl: `${SITE_BASE_URL}/services/servicio-carpinteria-medida-v2.webp`,
     imageAlt:
-      'Carpintería fina a medida, muebles y pérgolas en Guatemala por Ideas & Colores',
+      'Pintura y laqueado de muebles de madera, puertas y pérgolas UV en Guatemala por Ideas & Colores',
     relatedIds: ['pintura', 'resinas', 'instalaciones'],
     technicalHighlights: [
       {
-        title: 'Pérgolas y Decks para Clima de Guatemala',
-        desc: 'Estructuras calculadas y tratadas con preservantes fungicidas y barnices marinos de poliuretano con filtro UV.',
+        title: 'Puertas de Madera y Poliuretano 2K (3 a 4 días)',
+        desc: 'Desmontaje de herrajes, decapado de barniz quemado, sellado de cantos y acabado satinado/mate resistente a sol y humedad.',
       },
       {
-        title: 'Ebanistería Residencial y Comercial',
-        desc: 'Diseño y fabricación de clósets, muebles de baño, estaciones de trabajo, recepciones y tops de madera sólida.',
+        title: 'Barniz Marino y Lasure UV para Pérgolas (2 a 3 días)',
+        desc: 'Hidrolavado suave, preservante fungicida anti-polilla y triple capa microporosa con filtro UV para climas exteriores de Guatemala.',
       },
       {
-        title: 'Restauración y Mantenimiento Anual',
-        desc: 'Lijado profundo, decapado de barniz deteriorado, hidratación de vetas y re-aplicación de acabado protector.',
+        title: 'Laqueado de Muebles y Cocinas a Pistola (2 a 5 días)',
+        desc: 'Desengrase químico, primer bloqueador de taninos y aplicación HVLP/Airless tipo fábrica en tonos sólidos o tintes naturales.',
       },
     ],
     faqs: [
       {
+        q: '¿Cómo pintar puertas de madera ya barnizadas para que no se levante la pintura?',
+        a: 'Desmontamos chapas, retiramos el barniz viejo con decapado y lijado escalonado (granos 80 a 220), aplicamos sellador aislante en caras y cantos superior/inferior y pulverizamos 2 a 3 capas de poliuretano 2K o laca catalizada. El proceso completo tarda de 3 a 4 días hábiles.',
+      },
+      {
+        q: '¿Qué acabado conviene más para muebles y madera: poliuretano, laca o barniz marino UV?',
+        a: 'El poliuretano 2K ofrece máxima dureza para puertas y comedores (4–6 años); la laca catalizada logra colores sólidos suaves tipo fábrica en cocinas y clósets (3–5 años); y el barniz marino o lasure UV es el indicado para pérgolas y decks al sol y lluvia (mantenimiento cada 12–18 meses).',
+      },
+      {
+        q: '¿Cuánto tiempo tarda la pintura o restauración de muebles de madera a domicilio o en taller?',
+        a: 'Según el número de piezas y capas de sellador: mantenimiento UV de pérgolas tarda 2 a 3 días hábiles; puertas principales 3 a 4 días hábiles; y laqueado de cocinas o mobiliario completo entre 2 y 5 días hábiles.',
+      },
+      {
         q: '¿Hacen mantenimiento y pintado de pérgolas, decks y puertas de madera existentes?',
-        a: 'Sí, realizamos lijado profundo, decapado de acabados previos, tratamiento preservante anti-termitas y aplicación de tintes, barniz marino o lacas poliuretánicas.',
+        a: 'Sí, realizamos lijado profundo, decapado de acabados previos, tratamiento preservante anti-termitas y aplicación de tintes, barniz marino UV o lacas poliuretánicas.',
       },
       {
         q: '¿Fabrican muebles sobre diseño y medidas específicas?',

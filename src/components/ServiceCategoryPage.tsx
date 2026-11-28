@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, lazy, Suspense } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowLeft,
@@ -17,6 +17,12 @@ import { MULTI_SERVICES_CATEGORIES, BUSINESS_INFO } from '../data/content';
 import { SEO_SERVICE_ROUTES, ServiceSlug } from '../data/seoRoutes';
 import { buildSafeWhatsAppUrl } from '../utils/security';
 import { getCategoryLogoTheme, LOGO_SPECTRUM_GRADIENT } from '../utils/logoPalette';
+
+const WoodFinishingGuideSection = lazy(() =>
+  import('./WoodFinishingGuideSection').then((m) => ({
+    default: m.WoodFinishingGuideSection,
+  }))
+);
 
 interface ServiceCategoryPageProps {
   categoryId: string;
@@ -417,6 +423,23 @@ export const ServiceCategoryPage: React.FC<ServiceCategoryPageProps> = ({
             </div>
           </div>
         </div>
+
+        {/* Dedicated Carpentry & Wood Finishing Landing Section (Search Console Intent) */}
+        {category.id === 'carpinteria' && (
+          <Suspense
+            fallback={
+              <div className="rounded-xl p-10 bg-[#090E19] text-white border border-[#27324D] text-center text-sm">
+                Cargando guía técnica de pintado y restauración de madera...
+              </div>
+            }
+          >
+            <WoodFinishingGuideSection
+              accent={accent}
+              textOnAccent={textOnAccent}
+              onQuoteCategory={onQuoteCategory}
+            />
+          </Suspense>
+        )}
 
         {/* Category FAQs */}
         <div className="rounded-xl p-7 sm:p-10 bg-[#F4F5F7] border border-[#E8E9EE] text-left">

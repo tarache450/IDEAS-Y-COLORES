@@ -223,6 +223,46 @@ function prerenderServiceRoutesPlugin(): Plugin {
         const safeDesc = escapeRegexAttr(route.metaDescription);
         const safeImgAlt = escapeRegexAttr(route.imageAlt);
 
+        const carpinteriaExtraJsonLd =
+          route.id === 'carpinteria'
+            ? [
+                {
+                  '@type': 'HowTo',
+                  '@id': `${routeUrl}#howto-madera`,
+                  name: 'Cómo pintar y restaurar puertas de madera y muebles con acabado profesional',
+                  description:
+                    'Proceso de 4 etapas con decapado, lijado escalonado, sellador aislante y pulverización HVLP/Airless de poliuretano o laca.',
+                  totalTime: 'P4D',
+                  step: [
+                    {
+                      '@type': 'HowToStep',
+                      position: 1,
+                      name: 'Desmontaje y decapado de barniz viejo',
+                      text: 'Retiro de chapas/herrajes, protección del área y remoción completa de recubrimientos oxidados.',
+                    },
+                    {
+                      '@type': 'HowToStep',
+                      position: 2,
+                      name: 'Lijado progresivo (80 a 220) y resane',
+                      text: 'Desbaste mecánico hasta abrir el poro sano y nivelación de uniones con masilla elástica.',
+                    },
+                    {
+                      '@type': 'HowToStep',
+                      position: 3,
+                      name: 'Preservante y fondo sellador catalizado',
+                      text: 'Entonado o bloqueo de taninos más sellado hermético en caras y cantos.',
+                    },
+                    {
+                      '@type': 'HowToStep',
+                      position: 4,
+                      name: 'Aplicación HVLP/Airless (poliuretano, laca o barniz marino UV)',
+                      text: 'Pulverización uniforme sin marcas de brocha y curado controlado en 2 a 5 días hábiles.',
+                    },
+                  ],
+                },
+              ]
+            : [];
+
         const routeJsonLd = {
           '@context': 'https://schema.org',
           '@graph': [
@@ -296,6 +336,7 @@ function prerenderServiceRoutesPlugin(): Plugin {
                 },
               })),
             },
+            ...carpinteriaExtraJsonLd,
           ],
         };
 
@@ -322,6 +363,19 @@ function prerenderServiceRoutesPlugin(): Plugin {
           )
           .join('\n              ');
 
+        const carpinteriaSsrGuide =
+          route.id === 'carpinteria'
+            ? `
+          <section id="guia-acabados-madera" style="padding: 16px; border-radius: 10px; background: #151D30; border: 1px solid #27324D; max-width: 780px; margin: 0 0 24px 0;">
+            <h2 style="font-size: 1.2rem; color: #ffffff; margin: 0 0 10px 0;">Guía de Acabados y Tiempos: Poliuretano, Laca y Barniz Marino UV</h2>
+            <ul style="padding-left: 18px; margin: 0; color: #cbd5e1; font-size: 0.9rem; line-height: 1.55;">
+              <li><strong style="color: #ffffff;">Poliuretano Catalizado (2K):</strong> Para puertas principales y mesas; alta dureza contra rayones/agua; entrega en 3 a 4 días hábiles; vida útil 4 a 6 años.</li>
+              <li><strong style="color: #ffffff;">Laca Catalizada HVLP/Airless:</strong> Para muebles, cocinas y clósets en color sólido liso sin marcas de brocha; entrega en 2 a 5 días hábiles.</li>
+              <li><strong style="color: #ffffff;">Barniz Marino / Lasure con Filtro UV:</strong> Para pérgolas exteriores y decks al sol/lluvia con preservante anti-hongos; entrega en 2 a 3 días hábiles.</li>
+            </ul>
+          </section>`
+            : '';
+
         const ssrBody = `
       <div style="min-height: 100vh; background-color: #090E19; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column;">
         <header style="height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid rgba(255,255,255,0.12); max-width: 1280px; margin: 0 auto; width: 100%; box-sizing: border-box;">
@@ -344,7 +398,7 @@ function prerenderServiceRoutesPlugin(): Plugin {
             <h2 style="font-size: 1.05rem; color: #ffffff; margin: 0 0 8px 0;">${escapeHtml(route.primaryQuestion)}</h2>
             <p style="font-size: 0.95rem; color: #e2e8f0; line-height: 1.6; margin: 0 0 8px 0;">${escapeHtml(route.directAnswer)}</p>
             <p style="font-size: 0.85rem; color: #cbd5e1; margin: 0;"><strong>Público ideal:</strong> ${escapeHtml(route.targetAudience)}</p>
-          </section>
+          </section>${carpinteriaSsrGuide}
           <section style="max-width: 780px; margin: 0 0 24px 0;">
             <h2 style="font-size: 1.25rem; color: #ffffff; margin: 0 0 10px 0;">Alcance Técnico y Garantía</h2>
             <ul style="padding-left: 18px; margin: 0;">
