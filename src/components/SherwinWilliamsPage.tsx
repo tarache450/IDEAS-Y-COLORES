@@ -22,7 +22,9 @@ import {
   SHERWIN_LINE_CATEGORIES,
   SHERWIN_POPULAR_TONES,
   SHERWIN_SUPPLY_MODES,
+  SHERWIN_TONE_FAMILIES,
   SherwinLineCategory,
+  SherwinToneFamily,
 } from '../data/sherwinData';
 import { assetUrl } from '../utils/asset';
 import { getCategoryLogoTheme, LOGO_SPECTRUM_GRADIENT } from '../utils/logoPalette';
@@ -75,6 +77,7 @@ export const SherwinWilliamsPage: React.FC<SherwinWilliamsPageProps> = ({
   const [selectedFinish, setSelectedFinish] = useState<string>(FINISH_OPTIONS[0]);
   const [selectedZone, setSelectedZone] = useState<string>(ZONE_OPTIONS[0]);
   const [colorInput, setColorInput] = useState<string>('SW 7008 Alabaster');
+  const [activeToneFamily, setActiveToneFamily] = useState<'todos' | SherwinToneFamily>('todos');
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -82,6 +85,24 @@ export const SherwinWilliamsPage: React.FC<SherwinWilliamsPageProps> = ({
 
   const activeLine =
     SHERWIN_LINE_CATEGORIES.find((item) => item.id === activeLineId) || SHERWIN_LINE_CATEGORIES[0];
+
+  const visibleTones = useMemo(
+    () =>
+      activeToneFamily === 'todos'
+        ? SHERWIN_POPULAR_TONES
+        : SHERWIN_POPULAR_TONES.filter((t) => t.family === activeToneFamily),
+    [activeToneFamily]
+  );
+
+  const matchedTone = useMemo(() => {
+    const normalized = colorInput.trim().toLowerCase();
+    return SHERWIN_POPULAR_TONES.find(
+      (t) =>
+        `${t.code} ${t.name}`.toLowerCase() === normalized ||
+        t.code.toLowerCase() === normalized ||
+        t.name.toLowerCase() === normalized
+    );
+  }, [colorInput]);
 
   const cleanColor = useMemo(
     () => sanitizePlainText(colorInput).slice(0, 80) || 'Blanco / Por definir con asesor',
@@ -453,8 +474,8 @@ export const SherwinWilliamsPage: React.FC<SherwinWilliamsPageProps> = ({
           aria-labelledby="sw-order-builder-heading"
           className="rounded-xl p-6 sm:p-10 bg-[#090E19] text-white border border-[#27324D] shadow-2xl space-y-8 text-left scroll-mt-24"
         >
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 border-b border-[#27324D]">
-            <div className="space-y-2 max-w-3xl">
+          <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5 pb-6 border-b border-[#27324D]">
+            <div className="space-y-2 max-w-2xl">
               <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-sky-400">
                 <Palette className="w-4 h-4" aria-hidden="true" />
                 <span>Solicitud Rápida por Código, Galones o Cubetas</span>
@@ -470,9 +491,23 @@ export const SherwinWilliamsPage: React.FC<SherwinWilliamsPageProps> = ({
                 Configura en segundos qué necesitas y envíalo directo a nuestro equipo técnico por WhatsApp o al formulario formal para confirmar existencias, entonado y horario de ruta.
               </p>
             </div>
-            <span className="text-xs font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-3 py-1.5 rounded-md shrink-0">
-              Atención inmediata • Sin compra mínima compleja
-            </span>
+
+            <div className="flex sm:flex-row lg:flex-col items-center lg:items-end justify-between gap-3 shrink-0">
+              <div className="bg-white rounded-xl px-4 py-2 shadow-lg border border-white/20 flex items-center justify-center">
+                <img
+                  src={assetUrl('services/sherwin-williams-logo.webp')}
+                  alt="Sherwin-Williams"
+                  width={56}
+                  height={80}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-14 sm:h-16 w-auto object-contain"
+                />
+              </div>
+              <span className="text-[11px] font-bold text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-3 py-1 rounded-md">
+                Atención inmediata • Sin compra mínima compleja
+              </span>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -511,13 +546,41 @@ export const SherwinWilliamsPage: React.FC<SherwinWilliamsPageProps> = ({
                 </div>
               </div>
 
-              {/* Step B: Popular Color Swatches + Input */}
-              <div className="space-y-2.5">
-                <label htmlFor="sw-color-code-input" className="text-xs font-bold text-[#CBD5E1] block">
-                  2. Código o tono Sherwin-Williams (elige un favorito o escribe el tuyo):
-                </label>
-                <div className="flex flex-wrap gap-2">
-                  {SHERWIN_POPULAR_TONES.map((tone) => {
+              {/* Step B: Expanded Color Palette with Family Filters + Input */}
+              <div className="space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <label htmlFor="sw-color-code-input" className="text-xs font-bold text-[#CBD5E1] block">
+                    2. Código o tono Sherwin-Williams (elige uno de los 30 tonos o escribe el tuyo):
+                  </label>
+                  <span className="text-[11px] text-sky-400 font-semibold">
+                    {visibleTones.length} tonos mostrados
+                  </span>
+                </div>
+
+                {/* Color Family Filter Pills */}
+                <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filtrar tonos por familia de color">
+                  {SHERWIN_TONE_FAMILIES.map((fam) => {
+                    const isFamActive = activeToneFamily === fam.id;
+                    return (
+                      <button
+                        key={fam.id}
+                        type="button"
+                        onClick={() => setActiveToneFamily(fam.id)}
+                        className={`min-h-[34px] px-3 py-1 rounded-md text-[11px] font-bold transition-colors cursor-pointer border ${
+                          isFamActive
+                            ? 'bg-sky-500 text-[#090E19] border-sky-400 font-extrabold'
+                            : 'bg-[#151D30] text-[#CBD5E1] border-[#27324D] hover:text-white hover:border-white/30'
+                        }`}
+                      >
+                        {fam.label}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Swatch Grid */}
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-[252px] overflow-y-auto pr-1">
+                  {visibleTones.map((tone) => {
                     const label = `${tone.code} ${tone.name}`;
                     const isPicked = colorInput === label;
                     return (
@@ -525,31 +588,50 @@ export const SherwinWilliamsPage: React.FC<SherwinWilliamsPageProps> = ({
                         key={tone.code}
                         type="button"
                         onClick={() => setColorInput(label)}
-                        className={`min-h-[38px] px-2.5 py-1.5 rounded-md border text-xs font-semibold inline-flex items-center gap-2 transition-all cursor-pointer ${
+                        className={`min-h-[46px] px-2.5 py-2 rounded-lg border text-left inline-flex items-center gap-2.5 transition-all cursor-pointer ${
                           isPicked
-                            ? 'bg-white text-[#090E19] border-white font-extrabold'
+                            ? 'bg-white text-[#090E19] border-white shadow-sm'
                             : 'bg-[#151D30] text-[#E2E8F0] border-[#27324D] hover:border-white/40'
                         }`}
                       >
                         <span
-                          className="w-3.5 h-3.5 rounded-full border border-black/20 shrink-0"
+                          className="w-5 h-5 rounded-full border border-black/25 shrink-0 shadow-inner"
                           style={{ backgroundColor: tone.hex }}
                           aria-hidden="true"
                         />
-                        <span>{tone.code} {tone.name}</span>
+                        <span className="min-w-0">
+                          <span className={`block text-xs truncate ${isPicked ? 'font-extrabold' : 'font-semibold'}`}>
+                            {tone.name}
+                          </span>
+                          <span className={`block text-[10px] truncate ${isPicked ? 'text-[#525663] font-bold' : 'text-[#CBD5E1]'}`}>
+                            {tone.code}
+                          </span>
+                        </span>
                       </button>
                     );
                   })}
                 </div>
-                <input
-                  id="sw-color-code-input"
-                  type="text"
-                  maxLength={80}
-                  value={colorInput}
-                  onChange={(e) => setColorInput(e.target.value)}
-                  placeholder="Ej. SW 7008 Alabaster, Blanco Puro o 'Necesito asesoría de color'"
-                  className="w-full min-h-[46px] px-4 py-2.5 rounded-lg bg-[#151D30] border border-[#27324D] text-white placeholder:text-slate-400 text-xs sm:text-sm focus:outline-none focus:border-[#0059FF]"
-                />
+
+                <div className="relative flex items-center">
+                  {matchedTone && (
+                    <span
+                      className="w-5 h-5 rounded-full border border-white/30 absolute left-3.5 pointer-events-none"
+                      style={{ backgroundColor: matchedTone.hex }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <input
+                    id="sw-color-code-input"
+                    type="text"
+                    maxLength={80}
+                    value={colorInput}
+                    onChange={(e) => setColorInput(e.target.value)}
+                    placeholder="Ej. SW 7008 Alabaster, Blanco Puro o 'Necesito asesoría de color'"
+                    className={`w-full min-h-[46px] ${
+                      matchedTone ? 'pl-11' : 'px-4'
+                    } pr-4 py-2.5 rounded-lg bg-[#151D30] border border-[#27324D] text-white placeholder:text-slate-400 text-xs sm:text-sm focus:outline-none focus:border-[#0059FF]`}
+                  />
+                </div>
               </div>
 
               {/* Step C: Line, Volume, Finish & Zone Selects */}
@@ -663,8 +745,16 @@ export const SherwinWilliamsPage: React.FC<SherwinWilliamsPageProps> = ({
                 <li>
                   <strong className="text-white">Acabado:</strong> {selectedFinish}
                 </li>
-                <li>
-                  <strong className="text-white">Tono / Código:</strong> {cleanColor}
+                <li className="flex items-center gap-2 flex-wrap">
+                  <strong className="text-white">Tono / Código:</strong>
+                  {matchedTone && (
+                    <span
+                      className="w-3.5 h-3.5 rounded-full border border-white/30 inline-block shrink-0"
+                      style={{ backgroundColor: matchedTone.hex }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span>{cleanColor}</span>
                 </li>
                 <li className="flex items-center gap-1.5 pt-1 text-emerald-300 font-semibold">
                   <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />

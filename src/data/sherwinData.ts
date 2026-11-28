@@ -24,14 +24,71 @@ export interface SherwinSupplyMode {
   featured?: boolean;
 }
 
-export const SHERWIN_POPULAR_TONES = [
-  { code: 'SW 7008', name: 'Alabaster', hex: '#EDEAE0', family: 'Blanco cálido arquitectónico' },
-  { code: 'SW 7005', name: 'Pure White', hex: '#EDECE6', family: 'Blanco neutro limpio' },
-  { code: 'SW 7029', name: 'Agreeable Gray', hex: '#D1CBC1', family: 'Greige residencial versátil' },
-  { code: 'SW 7015', name: 'Repose Gray', hex: '#CCC9C0', family: 'Gris cálido contemporáneo' },
-  { code: 'SW 6244', name: 'Naval', hex: '#2F3D4C', family: 'Azul profundo de acento' },
-  { code: 'SW 7048', name: 'Urbane Bronze', hex: '#54504A', family: 'Bronce arquitectónico sobrio' },
-] as const;
+export type SherwinToneFamily =
+  | 'blancos'
+  | 'grises'
+  | 'azules-verdes'
+  | 'tierra'
+  | 'vivos';
+
+export interface SherwinPopularTone {
+  code: string;
+  name: string;
+  hex: string;
+  family: SherwinToneFamily;
+  familyLabel: string;
+}
+
+export const SHERWIN_TONE_FAMILIES: { id: 'todos' | SherwinToneFamily; label: string }[] = [
+  { id: 'todos', label: 'Todos (30)' },
+  { id: 'blancos', label: 'Blancos' },
+  { id: 'grises', label: 'Grises y Greiges' },
+  { id: 'azules-verdes', label: 'Azules y Verdes' },
+  { id: 'tierra', label: 'Tierra y Terracota' },
+  { id: 'vivos', label: 'Vivos y Pasteles' },
+];
+
+export const SHERWIN_POPULAR_TONES: SherwinPopularTone[] = [
+  // Blancos
+  { code: 'SW 7008', name: 'Alabaster', hex: '#EDEAE0', family: 'blancos', familyLabel: 'Blanco cálido arquitectónico' },
+  { code: 'SW 7005', name: 'Pure White', hex: '#EDECE6', family: 'blancos', familyLabel: 'Blanco neutro limpio' },
+  { code: 'SW 7006', name: 'Extra White', hex: '#EEEFEC', family: 'blancos', familyLabel: 'Blanco puro luminoso' },
+  { code: 'SW 7004', name: 'Snowbound', hex: '#EDEAE4', family: 'blancos', familyLabel: 'Blanco marfil suave' },
+  { code: 'SW 7012', name: 'Creamy', hex: '#EFE8DB', family: 'blancos', familyLabel: 'Blanco crema acogedor' },
+  { code: 'SW 7566', name: 'Westhighland White', hex: '#F1ECE1', family: 'blancos', familyLabel: 'Blanco cálido clásico' },
+
+  // Grises & Greiges
+  { code: 'SW 7029', name: 'Agreeable Gray', hex: '#D1CBC1', family: 'grises', familyLabel: 'Greige residencial versátil' },
+  { code: 'SW 7015', name: 'Repose Gray', hex: '#CCC9C0', family: 'grises', familyLabel: 'Gris cálido contemporáneo' },
+  { code: 'SW 7016', name: 'Mindful Gray', hex: '#BCBAB2', family: 'grises', familyLabel: 'Gris medio equilibrado' },
+  { code: 'SW 7036', name: 'Accessible Beige', hex: '#D1C7B8', family: 'grises', familyLabel: 'Beige arquitectónico' },
+  { code: 'SW 9173', name: 'Shiitake', hex: '#C8BEB0', family: 'grises', familyLabel: 'Piedra cálida exterior/interior' },
+  { code: 'SW 0055', name: 'Light French Gray', hex: '#C2C0BB', family: 'grises', familyLabel: 'Gris francés atemporal' },
+  { code: 'SW 7066', name: 'Gray Matters', hex: '#A6A8A6', family: 'grises', familyLabel: 'Gris urbano neutro' },
+
+  // Azules, Verdes & Carbón
+  { code: 'SW 6244', name: 'Naval', hex: '#2F3D4C', family: 'azules-verdes', familyLabel: 'Azul marino profundo' },
+  { code: 'SW 6204', name: 'Sea Salt', hex: '#CDD2CA', family: 'azules-verdes', familyLabel: 'Verde-azul sereno' },
+  { code: 'SW 6217', name: 'Topsail', hex: '#DCE5E7', family: 'azules-verdes', familyLabel: 'Celeste brisa luminoso' },
+  { code: 'SW 9130', name: 'Evergreen Fog', hex: '#95978A', family: 'azules-verdes', familyLabel: 'Verde salvia orgánico' },
+  { code: 'SW 6192', name: 'Coastal Plain', hex: '#9DA89B', family: 'azules-verdes', familyLabel: 'Verde eucalipto suave' },
+  { code: 'SW 6258', name: 'Tricorn Black', hex: '#2F2F30', family: 'azules-verdes', familyLabel: 'Negro carbón de acento' },
+
+  // Tierra, Crema & Terracota
+  { code: 'SW 6106', name: 'Kilim Beige', hex: '#D7C5AE', family: 'tierra', familyLabel: 'Arena cálida tradicional' },
+  { code: 'SW 6108', name: 'Latte', hex: '#C6AF94', family: 'tierra', familyLabel: 'Café suave para fachada o sala' },
+  { code: 'SW 7526', name: 'Maison Blanche', hex: '#DFD3C3', family: 'tierra', familyLabel: 'Almendra colonial' },
+  { code: 'SW 6050', name: 'Cavern Clay', hex: '#AC6B53', family: 'tierra', familyLabel: 'Terracota moderna' },
+  { code: 'SW 6354', name: 'Armagnac', hex: '#B56B45', family: 'tierra', familyLabel: 'Arcilla tostada cálida' },
+  { code: 'SW 7048', name: 'Urbane Bronze', hex: '#54504A', family: 'tierra', familyLabel: 'Bronce grafito sobrio' },
+
+  // Vivos & Pasteles
+  { code: 'SW 6681', name: 'Butter Up', hex: '#F7E3A1', family: 'vivos', familyLabel: 'Amarillo luz suave' },
+  { code: 'SW 6583', name: 'Igniting', hex: '#E7B8B5', family: 'vivos', familyLabel: 'Rosa cuarzo contemporáneo' },
+  { code: 'SW 6554', name: 'Lite Lavender', hex: '#D5CBE2', family: 'vivos', familyLabel: 'Lavanda serena' },
+  { code: 'SW 6750', name: 'Calypso', hex: '#0097A9', family: 'vivos', familyLabel: 'Turquesa comercial' },
+  { code: 'SW 6868', name: 'Real Red', hex: '#B5222D', family: 'vivos', familyLabel: 'Rojo intenso corporativo' },
+];
 
 export const SHERWIN_LINE_CATEGORIES: SherwinLineCategory[] = [
   {
