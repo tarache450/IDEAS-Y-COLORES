@@ -56,8 +56,9 @@
   RewriteRule ^\.well-known/agent-card\.json$ agent-card.json [L]
 
   # 3c. Pre-rendered Service Subpages (Canonical URL without trailing slash)
-  RewriteRule ^servicios/(pintura|resinas|carpinteria|impresion|plomeria|instalaciones)/$ https://ideasycoloresgt.site/servicios/$1 [L,R=301]
-  RewriteRule ^servicios/(pintura|resinas|carpinteria|impresion|plomeria|instalaciones)$ servicios/$1/index.html [L]
+  RewriteRule ^venta-pintura-sherwin-williams/?$ https://ideasycoloresgt.site/servicios/pintura-sherwin-williams [L,R=301]
+  RewriteRule ^servicios/(pintura|pintura-sherwin-williams|resinas|carpinteria|impresion|plomeria|instalaciones)/$ https://ideasycoloresgt.site/servicios/$1 [L,R=301]
+  RewriteRule ^servicios/(pintura|pintura-sherwin-williams|resinas|carpinteria|impresion|plomeria|instalaciones)$ servicios/$1/index.html [L]
 
   # 3d. Prevent Soft-404s on missing static assets (serve HTTP 404 instead of SPA fallback)
   RewriteCond %{REQUEST_FILENAME} !-f

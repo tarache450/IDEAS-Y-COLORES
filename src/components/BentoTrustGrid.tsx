@@ -317,14 +317,25 @@ export const BentoTrustGrid: React.FC<BentoTrustGridProps> = ({ onQuoteClick }) 
             </div>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2">
-            {['Sherwin-Williams', 'Paleta', 'Corona', 'Lanco', 'Sika', 'Protecto'].map((brand) => (
-              <span
-                key={brand}
-                className="px-3.5 py-1.5 rounded-md bg-[#F4F5F7] border border-[#E8E9EE] text-xs font-bold text-[#090E19]"
-              >
-                {brand}
-              </span>
-            ))}
+            {['Sherwin-Williams', 'Paleta', 'Corona', 'Lanco', 'Sika', 'Protecto'].map((brand) =>
+              brand === 'Sherwin-Williams' ? (
+                <a
+                  key={brand}
+                  href="/servicios/pintura-sherwin-williams"
+                  className="px-3.5 py-1.5 rounded-md bg-[#0059FF] hover:bg-blue-700 text-xs font-extrabold text-white transition-colors"
+                  title="Ver suministro y entrega a domicilio de pintura Sherwin-Williams en Guatemala"
+                >
+                  {brand} • Envío a Domicilio →
+                </a>
+              ) : (
+                <span
+                  key={brand}
+                  className="px-3.5 py-1.5 rounded-md bg-[#F4F5F7] border border-[#E8E9EE] text-xs font-bold text-[#090E19]"
+                >
+                  {brand}
+                </span>
+              )
+            )}
           </div>
         </div>
       </div>

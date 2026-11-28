@@ -1,5 +1,6 @@
 export type ServiceSlug =
   | 'pintura'
+  | 'pintura-sherwin-williams'
   | 'impresion'
   | 'carpinteria'
   | 'plomeria'
@@ -97,6 +98,66 @@ export const SEO_SERVICE_ROUTES: Record<ServiceSlug, SeoServiceRoute> = {
       {
         q: '¿Cuánto tiempo dura la garantía por escrito en pintura e impermeabilización?',
         a: 'Entregamos certificado de garantía formal por escrito que respalda tanto la adherencia y mano de obra como la durabilidad del fabricante según la línea aplicada.',
+      },
+    ],
+  },
+  'pintura-sherwin-williams': {
+    id: 'pintura-sherwin-williams',
+    number: 'SW',
+    name: 'Pintura Sherwin-Williams a Domicilio',
+    shortTitle: 'Sherwin-Williams a Domicilio',
+    seoTitle: 'Pintura Sherwin-Williams a Domicilio en Guatemala | Ideas & Colores',
+    metaDescription:
+      'Suministro, asesoría técnica y entrega a domicilio de pintura Sherwin-Williams original por galón y cubeta en Carretera a El Salvador y Ciudad de Guatemala. Con o sin aplicación.',
+    h1: 'Pintura Sherwin-Williams a Domicilio en Guatemala',
+    heroSubtitle:
+      'Asesoría técnica, igualación de tonos por código y despacho a domicilio de galones y cubetas Sherwin-Williams originales en Carretera a El Salvador y Ciudad de Guatemala.',
+    directAnswer:
+      'En Ideas & Colores suministramos y entregamos a domicilio pintura Sherwin-Williams original en presentaciones de galón (1 gal) y cubeta (5 gal) —incluyendo líneas arquitectónicas lavables, fachadas 100% acrílicas, selladores Loxon, esmaltes y recubrimientos industriales— en Carretera a El Salvador (Km 21.5 Fraijanes), Ciudad de Guatemala (Zonas 10, 14, 15, 16), Mixco y Villa Nueva. Puedes pedir solo la pintura puesta en tu obra con cobro POS/transferencia y factura FEL SAT, o contratar el servicio llave en mano con aplicación Airless garantizada.',
+    primaryQuestion:
+      '¿Dónde pedir pintura Sherwin-Williams a domicilio en Guatemala con asesoría técnica?',
+    targetAudience:
+      'Propietarios de residencias, arquitectos, contratistas, colegios y empresas en Carretera a El Salvador y Ciudad de Guatemala que buscan pintura Sherwin-Williams puesta en obra.',
+    ctaText: 'Cotizar pintura Sherwin-Williams',
+    imagePath: 'services/pintura-sherwin-williams-entrega.webp',
+    imageUrl: `${SITE_BASE_URL}/services/pintura-sherwin-williams-entrega.webp`,
+    imageAlt:
+      'Suministro y entrega a domicilio de pintura Sherwin-Williams en Guatemala por Ideas & Colores',
+    relatedIds: ['pintura', 'resinas', 'carpinteria'],
+    technicalHighlights: [
+      {
+        title: 'Suministro por Galón y Cubeta (5 Galones)',
+        desc: 'Líneas interiores lavables (SuperPaint, Duration, ProMar), exteriores UV (A-100, Loxon) y selladores alcalinos.',
+      },
+      {
+        title: 'Tonos Preparados por Código y Asesoría en Sitio',
+        desc: 'Solicita tu código exacto (ej. SW 7008 Alabaster o SW 7029 Agreeable Gray) o agenda muestrario físico en proyectos integrales.',
+      },
+      {
+        title: 'Entrega en Ruta + POS y Factura FEL SAT',
+        desc: 'Despacho directo a residencias, condominios y obras en Carretera a El Salvador, Fraijanes y Ciudad de Guatemala sin perder tiempo en tráfico.',
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Puedo pedir únicamente las cubetas o galones de pintura Sherwin-Williams sin contratar aplicación?',
+        a: 'Sí. Atendemos pedidos de solo suministro de pintura, selladores e impermeabilizantes con entrega a domicilio en Carretera a El Salvador y Ciudad de Guatemala, o bien modalidad llave en mano incluyendo aplicación profesional.',
+      },
+      {
+        q: '¿Qué líneas de pintura Sherwin-Williams manejan bajo pedido y asesoría?',
+        a: 'Suministramos líneas arquitectónicas interiores y exteriores como SuperPaint, Duration, A-100, ProMar 200/400, selladores y elastoméricos Loxon, anticorrosivos Kem-Kromik, acabados para madera y epóxicos industriales.',
+      },
+      {
+        q: '¿Pueden entregar colores preparados con código del abanico Sherwin-Williams?',
+        a: 'Sí, gestionamos tanto blancos de línea como colores entonados por código oficial (por ejemplo SW 7008 Alabaster, SW 7005 Pure White o SW 7029 Agreeable Gray) en acabado mate, satinado o semibrillante.',
+      },
+      {
+        q: '¿En qué zonas de Guatemala entregan pintura a domicilio y qué métodos de pago aceptan?',
+        a: 'Cubrimos Carretera a El Salvador (Km 21.5 Fraijanes, Santa Catarina Pinula, San José Pinula), Ciudad de Guatemala (Zonas 9, 10, 11, 13, 14, 15 y 16), Mixco y Villa Nueva. Aceptamos tarjeta con POS a domicilio, transferencia bancaria y efectivo con factura electrónica FEL SAT.',
+      },
+      {
+        q: '¿Cómo sé cuántas cubetas o galones de pintura Sherwin-Williams necesito comprar?',
+        a: 'Nuestro equipo técnico calcula sin costo el rendimiento real según tus metros cuadrados, porosidad del muro y cambio de tono, indicando exactamente cuánto sellador y cuántas cubetas pedir para no gastar de más.',
       },
     ],
   },

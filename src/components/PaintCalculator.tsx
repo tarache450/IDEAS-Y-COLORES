@@ -66,9 +66,9 @@ export const SURFACE_CONFIGS: Record<SurfaceType, SurfaceConfig> = {
     title: 'Repello liso o Tabla Yeso',
     desc: 'Superficie lisa estándar con sellador previo',
     yieldPerGal: 36,
-    recommendedPaint: 'Látex Acrílico Arquitectónico Satinado o Mate',
+    recommendedPaint: 'Látex Acrílico Interior Lavable (ej. Sherwin-Williams SuperPaint / ProMar)',
     preparationAndSealant:
-      'Lijado suave, resane de imperfecciones y 1 mano de sellador acró-vinílico fijador para evitar absorciones desparejas.',
+      'Lijado suave, resane de imperfecciones y 1 mano de sellador acrílico fijador (ej. Multi-Purpose / Loxon Primer) para evitar absorciones desparejas.',
     getSubtitle: (coats: number) =>
       `Calculado para Repello liso o Tabla Yeso con ${coats} ${coats === 1 ? 'mano' : 'manos'} de recubrimiento.`,
     buildWhatsAppMessage: ({ area, volumenMaterial, coats, includeLabor }) => {
@@ -93,9 +93,9 @@ export const SURFACE_CONFIGS: Record<SurfaceType, SurfaceConfig> = {
     title: 'Block rústico o Ladrillo visto',
     desc: 'Alta absorción inicial de pintura',
     yieldPerGal: 22,
-    recommendedPaint: 'Recubrimiento Elastomérico de Alto Relleno',
+    recommendedPaint: 'Recubrimiento 100% Acrílico / Elastomérico Exterior (ej. Sherwin-Williams A-100 / Loxon XP)',
     preparationAndSealant:
-      'Limpieza profunda de polvo y eflorescencias, aplicación de sellador penetrante hidrófugo para neutralizar la alta alcalinidad del block.',
+      'Limpieza profunda de polvo y eflorescencias, aplicación de sellador penetrante antialcalino (Loxon Conditioner) para neutralizar el block.',
     getSubtitle: (coats: number) =>
       `Calculado para Block rústico o Ladrillo visto con ${coats} ${coats === 1 ? 'mano' : 'manos'} de recubrimiento.`,
     buildWhatsAppMessage: ({ area, volumenMaterial, coats, includeLabor }) => {
@@ -549,40 +549,59 @@ export const PaintCalculator: React.FC<PaintCalculatorProps> = ({ onTransferToQu
                   </div>
                 </div>
 
-                {/* Promo discount callout */}
-                <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center gap-2.5 text-xs text-amber-300">
-                  <Percent className="w-4 h-4 text-amber-400 shrink-0" />
-                  <span>
-                    Aplica hasta <strong>20% de descuento</strong> al contratar pintura + aplicación
-                    profesional.
-                  </span>
-                </div>
+              {/* Promo / Home Delivery callout */}
+              <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center gap-2.5 text-xs text-amber-300">
+                <Percent className="w-4 h-4 text-amber-400 shrink-0" />
+                <span>
+                  {includeLabor ? (
+                    <>
+                      Aplica hasta <strong>20% de descuento</strong> al contratar pintura + aplicación profesional.
+                    </>
+                  ) : (
+                    <>
+                      Despacho de <strong>pintura Sherwin-Williams a domicilio</strong> con cobro POS y Factura FEL.
+                    </>
+                  )}
+                </span>
               </div>
             </div>
+          </div>
 
-            {/* Call to Actions with exact prompt text */}
-            <div className="space-y-3 pt-2">
-              <a
-                href={whatsAppUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                id="btn-calculator-whatsapp"
-                className="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99]"
-              >
-                <MessageCircle className="w-4 h-4 text-slate-950" />
-                <span>Quiero esta solución completa</span>
-              </a>
+          {/* Call to Actions with dynamic mode copy */}
+          <div className="space-y-3 pt-2">
+            <a
+              href={whatsAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              id="btn-calculator-whatsapp"
+              className="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md transition-all flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[0.99]"
+            >
+              <MessageCircle className="w-4 h-4 text-slate-950" />
+              <span>
+                {includeLabor
+                  ? 'Quiero esta solución completa'
+                  : 'Pedir esta pintura a domicilio por WhatsApp'}
+              </span>
+            </a>
 
-              <button
-                type="button"
-                id="btn-calculator-quote-form"
-                onClick={handleQuoteClick}
-                className="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs border border-slate-700 transition-colors flex items-center justify-center gap-2"
-              >
-                <span>Enviar datos al formulario web →</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
+            <button
+              type="button"
+              id="btn-calculator-quote-form"
+              onClick={handleQuoteClick}
+              className="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs border border-slate-700 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>Enviar datos al formulario web →</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+
+            <a
+              href="/servicios/pintura-sherwin-williams"
+              className="w-full py-2.5 px-4 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 text-sky-300 font-bold text-xs border border-blue-500/30 transition-colors flex items-center justify-center gap-1.5"
+            >
+              <span>Ver líneas Sherwin-Williams con envío a domicilio</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
+          </div>
           </SpotlightCard>
         </div>
       </div>

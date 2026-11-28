@@ -16,11 +16,14 @@
       "capabilities": [
         "QuoteRequest",
         "PaintCalculator",
+        "PaintSupplyDelivery",
         "ServiceCatalog",
         "LocalCoverageCheck"
       ],
       "tags": [
         "pintura-airless",
+        "sherwin-williams",
+        "pintura-a-domicilio",
         "impermeabilizacion-losas",
         "pisos-epoxicos",
         "carpinteria",
@@ -28,6 +31,7 @@
       ],
       "representativeQueries": [
         "cotizar pintura profesional Airless en Ciudad de Guatemala y Carretera a El Salvador",
+        "pedir pintura Sherwin-Williams a domicilio por galón o cubeta en Guatemala y Carretera a El Salvador",
         "empresa de impermeabilización de losas y terrazas con garantía escrita en Guatemala",
         "calcular cuántos galones o cubetas de pintura necesito por metro cuadrado",
         "aplicación de pisos de resina epóxica e hidrolavado industrial en Guatemala"

@@ -7,6 +7,7 @@ Ideas & Colores Multi-Servicios transforma, protege y mantiene espacios residenc
 ## Servicios Principales
 
 - [Pintura Profesional Airless e Impermeabilización de Losas](https://ideasycoloresgt.site/servicios/pintura): Aplicación de pintura arquitectónica e industrial con sistema Airless, impermeabilización elastomérica y poliuretánica de techos, losas y terrazas, tratamiento de humedad y salitre, e hidrolavado industrial a alta presión.
+- [Pintura Sherwin-Williams a Domicilio en Guatemala](https://ideasycoloresgt.site/servicios/pintura-sherwin-williams): Suministro, asesoría técnica de rendimiento, igualación de tonos por código oficial y entrega a domicilio con POS y Factura FEL de galones y cubetas Sherwin-Williams (SuperPaint, Duration, ProMar, A-100, Loxon, Kem-Kromik y Sher-Wood), con o sin aplicación.
 - [Resinas Epóxicas y Pisos Industriales](https://ideasycoloresgt.site/servicios/resinas): Recubrimientos epóxicos autonivelantes, pisos de poliuretano de alto tráfico, señalización industrial para bodegas y parqueos, y acabados en porcelanato líquido 3D y mesas de río.
 - [Carpintería a Medida, Puertas, Muebles y Pérgolas UV](https://ideasycoloresgt.site/servicios/carpinteria): Pintado, laqueado de muebles con pistola HVLP/Airless y restauración de puertas de madera, pérgolas y decks en poliuretano 2K, laca catalizada o barniz marino UV (entrega en 2 a 5 días hábiles).
 - [Impresión Digital y Rotulación Corporativa](https://ideasycoloresgt.site/servicios/impresion): Vinil adhesivo arquitectónico, microperforado, lona front/backlight, esmerilado (sandblast) para oficinas, murales decorativos y rotulación comercial con tintas UV.
@@ -18,6 +19,7 @@ Ideas & Colores Multi-Servicios transforma, protege y mantiene espacios residenc
 - [Evaluación técnica sin costo en Guatemala](https://ideasycoloresgt.site/#cotizar): Diagnóstico y levantamiento de medidas gratuitos en Carretera a El Salvador, Fraijanes, Santa Catarina Pinula y Ciudad de Guatemala (Zonas 10, 14, 15 y 16).
 - [Presupuesto formal en menos de 24 horas](https://ideasycoloresgt.site/#cotizar): Cotización desglosada por m², preparación de sustrato, sistema químico recomendado y cronograma de obra.
 - [Marcas y garantía por escrito](https://ideasycoloresgt.site/servicios/pintura): Materiales originales Sherwin-Williams, Paleta, Corona, Lanco y Sika con certificado formal de garantía en mano de obra y adherencia y factura electrónica FEL SAT.
+- [Dónde pedir pintura Sherwin-Williams a domicilio en Guatemala](https://ideasycoloresgt.site/servicios/pintura-sherwin-williams): Despacho directo de galones (1 gal) y cubetas (5 gal) originales con preparación de código de color y pago contra entrega (POS o transferencia) en Carretera a El Salvador, Fraijanes, Mixco, Villa Nueva y Ciudad de Guatemala.
 - [API de catálogo y cálculo técnico](https://ideasycoloresgt.site/api/catalog): Catálogo JSON estructurado de 6 divisiones (`/api/catalog`) y calculadora de rendimiento de pintura (`POST /api/calculate`).
 
 ## Herramientas Interactivas y Catálogos para Agentes IA

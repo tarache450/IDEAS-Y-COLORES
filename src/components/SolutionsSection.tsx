@@ -363,6 +363,38 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
           })}
         </div>
 
+        {/* Featured Sherwin-Williams Home Delivery SEO/AEO Banner */}
+        <FadeIn direction="up" distance={16} delay={0.06}>
+          <div className="mt-10 p-6 sm:p-8 rounded-xl bg-[#090E19] text-white border border-[#27324D] shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 text-left">
+            <div className="space-y-2 max-w-2xl">
+              <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-sky-400">
+                <Sparkles className="w-4 h-4 text-amber-400" aria-hidden="true" />
+                <span>Suministro Original • Con o Sin Mano de Obra</span>
+              </span>
+              <h3 className="text-xl sm:text-2xl font-black text-white font-display">
+                Pintura Sherwin-Williams con asesoría y entrega a domicilio en Guatemala
+              </h3>
+              <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
+                Pide galones y cubetas selladas (SuperPaint, Duration, ProMar, A-100, Loxon y línea industrial) con igualación de tonos por código, pago POS contra entrega y Factura FEL en Carretera a El Salvador y Ciudad de Guatemala.
+              </p>
+            </div>
+
+            <a
+              href="/servicios/pintura-sherwin-williams"
+              onClick={(e) => {
+                if (onOpenCategoryPage) {
+                  e.preventDefault();
+                  onOpenCategoryPage('pintura-sherwin-williams');
+                }
+              }}
+              className="min-h-[48px] px-5 py-3 rounded-md bg-[#0059FF] hover:bg-blue-600 text-white font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shrink-0 transition-colors"
+            >
+              <span>Explorar líneas y pedir a domicilio</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+          </div>
+        </FadeIn>
+
         {/* Quick Subpage Directory Strip so Home stays 100% focused on Services */}
         {onNavigate && (
           <FadeIn direction="up" distance={16} delay={0.1}>

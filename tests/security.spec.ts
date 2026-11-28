@@ -267,7 +267,8 @@ describe('ORCA Security Suite — IDEAS & COLORES (ideasycoloresgt.site)', () =>
       const htaccess = fs.readFileSync(path.join(ROOT_DIR, 'public', '.htaccess'), 'utf8');
       assert.ok(htaccess.includes('Cross-Origin-Opener-Policy "same-origin"'));
       assert.ok(htaccess.includes('RewriteRule ^api/bootstrap\\.php$ - [F,L]'));
-      assert.ok(htaccess.includes('RewriteRule ^servicios/(pintura|resinas|carpinteria|impresion|plomeria|instalaciones)$ servicios/$1/index.html [L]'));
+      assert.ok(htaccess.includes('RewriteRule ^servicios/(pintura|pintura-sherwin-williams|resinas|carpinteria|impresion|plomeria|instalaciones)$ servicios/$1/index.html [L]'));
+      assert.ok(htaccess.includes('RewriteRule ^venta-pintura-sherwin-williams/?$ https://ideasycoloresgt.site/servicios/pintura-sherwin-williams [L,R=301]'));
       assert.ok(htaccess.includes('[R=404,L]'));
     });
 

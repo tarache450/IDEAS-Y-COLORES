@@ -34,6 +34,16 @@
       "examples": [
         "¿Cuántos galones de pintura necesito para 180 metros cuadrados a 2 manos?"
       ]
+    },
+    {
+      "id": "suministro-sherwin-williams",
+      "name": "Suministro y Entrega a Domicilio de Pintura Sherwin-Williams",
+      "description": "Asesoría técnica de líneas interiores, exteriores, selladores e industriales Sherwin-Williams y cotización de galones o cubetas con entrega a domicilio en Carretera a El Salvador y Ciudad de Guatemala.",
+      "tags": ["sherwin-williams", "pintura-domicilio", "cubetas", "galones"],
+      "examples": [
+        "Quiero pedir 3 cubetas de pintura Sherwin-Williams SuperPaint SW 7008 Alabaster a domicilio en Fraijanes",
+        "Cotizar sellador Loxon y pintura exterior Sherwin-Williams en Zona 14"
+      ]
     }
   ]
 }

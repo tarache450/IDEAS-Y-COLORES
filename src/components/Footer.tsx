@@ -133,6 +133,22 @@ export const Footer: React.FC<FooterProps> = ({
               Especialidades
             </h2>
             <ul className="space-y-2 text-xs sm:text-sm text-[#CBD5E1]">
+              <li>
+                <a
+                  href="/servicios/pintura-sherwin-williams"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (onOpenCategoryPage) {
+                      onOpenCategoryPage('pintura-sherwin-williams');
+                    } else {
+                      onNavigate('soluciones');
+                    }
+                  }}
+                  className="text-sky-300 hover:text-white font-bold transition-colors text-left inline-block py-0.5"
+                >
+                  Pintura Sherwin-Williams a Domicilio
+                </a>
+              </li>
               {MULTI_SERVICES_CATEGORIES.map((cat) => (
                 <li key={cat.id}>
                   <a

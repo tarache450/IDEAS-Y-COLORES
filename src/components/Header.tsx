@@ -216,6 +216,25 @@ export const Header: React.FC<HeaderProps> = ({
                               aria-hidden="true"
                             />
                           </a>
+                          <a
+                            href="/servicios/pintura-sherwin-williams"
+                            role="menuitem"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              handleCategoryClick('pintura-sherwin-williams');
+                            }}
+                            className={`w-full text-left px-3 py-2.5 rounded-lg text-xs font-extrabold flex items-center justify-between gap-2 transition-colors border ${
+                              activeCategorySlug === 'pintura-sherwin-williams'
+                                ? 'bg-[#0059FF] text-white border-[#0059FF]'
+                                : 'bg-[#151D30] text-sky-300 hover:text-white hover:bg-white/10 border-[#27324D]'
+                            }`}
+                          >
+                            <div className="flex items-center gap-2 min-w-0">
+                              <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" aria-hidden="true" />
+                              <span className="truncate">Pintura Sherwin-Williams a Domicilio</span>
+                            </div>
+                            <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          </a>
                           <div className="px-3 pt-2.5 pb-1 text-[10px] font-extrabold uppercase tracking-[0.14em] text-[#CBD5E1]">
                             Páginas por Categoría
                           </div>
@@ -500,6 +519,21 @@ export const Header: React.FC<HeaderProps> = ({
 
                           {mobileServicesExpanded && (
                             <div className="pl-5 space-y-1 border-l border-[#27324D] ml-1 py-1">
+                              <a
+                                href="/servicios/pintura-sherwin-williams"
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  handleCategoryClick('pintura-sherwin-williams');
+                                }}
+                                className={`flex items-center justify-between py-2 px-3 rounded-md text-xs font-extrabold transition-colors ${
+                                  activeCategorySlug === 'pintura-sherwin-williams'
+                                    ? 'bg-[#0059FF] text-white'
+                                    : 'text-sky-300 hover:text-white hover:bg-white/5'
+                                }`}
+                              >
+                                <span className="truncate">Sherwin-Williams a Domicilio</span>
+                                <span className="w-2 h-2 rounded-full shrink-0 ml-2 bg-amber-400" />
+                              </a>
                               {MULTI_SERVICES_CATEGORIES.map((cat) => {
                                 const catTheme = getCategoryLogoTheme(cat.id, cat.accentColor);
                                 const isCatCurrent = activeCategorySlug === cat.id;

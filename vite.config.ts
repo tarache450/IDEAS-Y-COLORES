@@ -261,6 +261,43 @@ function prerenderServiceRoutesPlugin(): Plugin {
                   ],
                 },
               ]
+            : route.id === 'pintura-sherwin-williams'
+            ? [
+                {
+                  '@type': 'HowTo',
+                  '@id': `${routeUrl}#howto-pedido-sw`,
+                  name: 'Cómo pedir y cotizar pintura Sherwin-Williams a domicilio en Guatemala',
+                  description:
+                    'Proceso de 4 pasos para recibir asesoría técnica, entonado por código y entrega en ruta de galones o cubetas Sherwin-Williams.',
+                  totalTime: 'PT24H',
+                  step: [
+                    {
+                      '@type': 'HowToStep',
+                      position: 1,
+                      name: 'Comparte tu código de color, línea o metraje',
+                      text: 'Indica por WhatsApp +502 6661-7592 o formulario el código SW, superficie (interior, fachada, madera o metal) y zona.',
+                    },
+                    {
+                      '@type': 'HowToStep',
+                      position: 2,
+                      name: 'Validación técnica de base y rendimiento',
+                      text: 'Confirmamos sellador recomendado, cantidad exacta de galones o cubetas de 5 galones y cotización formal.',
+                    },
+                    {
+                      '@type': 'HowToStep',
+                      position: 3,
+                      name: 'Preparación de tono y programación de ruta',
+                      text: 'Gestionamos producto original sellado con igualación precisa y coordinamos horario de entrega.',
+                    },
+                    {
+                      '@type': 'HowToStep',
+                      position: 4,
+                      name: 'Entrega a domicilio con POS y Factura FEL SAT',
+                      text: 'Recibe en Carretera a El Salvador o Ciudad de Guatemala (solo pintura o con aplicación profesional Airless).',
+                    },
+                  ],
+                },
+              ]
             : [];
 
         const routeJsonLd = {
@@ -372,6 +409,17 @@ function prerenderServiceRoutesPlugin(): Plugin {
               <li><strong style="color: #ffffff;">Poliuretano Catalizado (2K):</strong> Para puertas principales y mesas; alta dureza contra rayones/agua; entrega en 3 a 4 días hábiles; vida útil 4 a 6 años.</li>
               <li><strong style="color: #ffffff;">Laca Catalizada HVLP/Airless:</strong> Para muebles, cocinas y clósets en color sólido liso sin marcas de brocha; entrega en 2 a 5 días hábiles.</li>
               <li><strong style="color: #ffffff;">Barniz Marino / Lasure con Filtro UV:</strong> Para pérgolas exteriores y decks al sol/lluvia con preservante anti-hongos; entrega en 2 a 3 días hábiles.</li>
+            </ul>
+          </section>`
+            : route.id === 'pintura-sherwin-williams'
+            ? `
+          <section id="guia-lineas-sherwin-williams" style="padding: 16px; border-radius: 10px; background: #151D30; border: 1px solid #27324D; max-width: 780px; margin: 0 0 24px 0;">
+            <h2 style="font-size: 1.2rem; color: #ffffff; margin: 0 0 10px 0;">Líneas Sherwin-Williams con Suministro y Entrega a Domicilio</h2>
+            <ul style="padding-left: 18px; margin: 0; color: #cbd5e1; font-size: 0.9rem; line-height: 1.55;">
+              <li><strong style="color: #ffffff;">Interiores Lavables y Bajo Olor:</strong> SuperPaint Interior, Duration Home, ProMar 200/400 Zero VOC y Excello en galón y cubeta de 5 galones.</li>
+              <li><strong style="color: #ffffff;">Fachadas Exteriores e Intemperie:</strong> A-100 100% Acrílica, SuperPaint Exterior y recubrimientos elastoméricos Loxon XP resistentes a radiación UV y lluvia.</li>
+              <li><strong style="color: #ffffff;">Selladores, Maderas e Industria:</strong> Loxon Conditioner/Primer, Kem-Kromik anticorrosivo, línea madera Sher-Wood y epóxicos Macropoxy.</li>
+              <li><strong style="color: #ffffff;">Modalidades:</strong> Solo suministro de pintura puesta en obra con cobro POS/transferencia y Factura FEL SAT, o proyecto llave en mano con aplicación Airless.</li>
             </ul>
           </section>`
             : '';

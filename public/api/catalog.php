@@ -29,6 +29,14 @@ $payload = [
         ['id' => 'resinas', 'number' => '05', 'title' => 'Resinas Epóxicas 3D e Industriales', 'warranty' => true],
         ['id' => 'instalaciones', 'number' => '06', 'title' => 'Instalaciones y Mantenimiento Locativo', 'warranty' => true],
     ],
+    'paintSupplyDelivery' => [
+        'url' => 'https://ideasycoloresgt.site/servicios/pintura-sherwin-williams',
+        'primaryBrand' => 'Sherwin-Williams',
+        'presentations' => ['Galón (1 gal)', 'Cubeta (5 gal)'],
+        'modalities' => ['Solo suministro a domicilio', 'Suministro + aplicación profesional Airless'],
+        'paymentMethods' => ['POS móvil contra entrega', 'Transferencia bancaria', 'Efectivo'],
+        'invoicing' => 'Factura Electrónica FEL SAT',
+    ],
     'endpoints' => [
         'health' => '/api/health',
         'catalog' => '/api/catalog',

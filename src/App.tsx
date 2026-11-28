@@ -31,6 +31,9 @@ const PrivacyPolicyModal = lazy(() =>
 const ServiceCategoryPage = lazy(() =>
   import('./components/ServiceCategoryPage').then((m) => ({ default: m.ServiceCategoryPage }))
 );
+const SherwinWilliamsPage = lazy(() =>
+  import('./components/SherwinWilliamsPage').then((m) => ({ default: m.SherwinWilliamsPage }))
+);
 const ProjectsGallery = lazy(() =>
   import('./components/ProjectsGallery').then((m) => ({ default: m.ProjectsGallery }))
 );
@@ -82,6 +85,9 @@ function parseCategoryFromUrl(): string | null {
     return hash.replace('#servicio/', '').trim() || null;
   }
   const path = window.location.pathname;
+  if (path === '/venta-pintura-sherwin-williams' || path === '/venta-pintura-sherwin-williams/') {
+    return 'pintura-sherwin-williams';
+  }
   if (path.startsWith('/servicios/')) {
     return path.replace('/servicios/', '').replace(/\/$/, '').trim() || null;
   }
@@ -507,23 +513,42 @@ function AppContent() {
         <div key={currentViewKey}>
           {activeCategorySlug ? (
               <Suspense fallback={<div id="subpage-loading" className="min-h-[1600px] bg-[#090E19]" aria-busy="true" />}>
-                <ServiceCategoryPage
-                  categoryId={activeCategorySlug}
-                  onBackToHome={() => {
-                    closeCategoryPage();
-                    setActivePage('inicio');
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  }}
-                  onSelectCategory={openCategoryPage}
-                  onQuoteCategory={(catTitle, msg) => handleSelectSolution(catTitle, msg)}
-                  onOpenTool={(tool) => {
-                    closeCategoryPage();
-                    setActiveToolTab(tool);
-                    setActivePage('herramientas');
-                    history.replaceState(null, '', '#herramientas');
-                    window.scrollTo({ top: 0, behavior: 'auto' });
-                  }}
-                />
+                {activeCategorySlug === 'pintura-sherwin-williams' ? (
+                  <SherwinWilliamsPage
+                    onBackToHome={() => {
+                      closeCategoryPage();
+                      setActivePage('inicio');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    onSelectCategory={openCategoryPage}
+                    onQuoteRequest={(catTitle, msg) => handleSelectSolution(catTitle, msg)}
+                    onOpenCalculator={() => {
+                      closeCategoryPage();
+                      setActiveToolTab('calculadora');
+                      setActivePage('herramientas');
+                      history.replaceState(null, '', '#calculadora');
+                      window.scrollTo({ top: 0, behavior: 'auto' });
+                    }}
+                  />
+                ) : (
+                  <ServiceCategoryPage
+                    categoryId={activeCategorySlug}
+                    onBackToHome={() => {
+                      closeCategoryPage();
+                      setActivePage('inicio');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }}
+                    onSelectCategory={openCategoryPage}
+                    onQuoteCategory={(catTitle, msg) => handleSelectSolution(catTitle, msg)}
+                    onOpenTool={(tool) => {
+                      closeCategoryPage();
+                      setActiveToolTab(tool);
+                      setActivePage('herramientas');
+                      history.replaceState(null, '', '#herramientas');
+                      window.scrollTo({ top: 0, behavior: 'auto' });
+                    }}
+                  />
+                )}
                 <QuoteForm
                   initialProjectType={selectedProjectForQuote || 'Residencial'}
                   initialService={selectedSolutionForQuote || 'Pintura y recubrimientos'}

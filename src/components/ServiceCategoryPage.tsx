@@ -406,6 +406,35 @@ export const ServiceCategoryPage: React.FC<ServiceCategoryPageProps> = ({
           </div>
         </div>
 
+        {/* Dedicated Sherwin-Williams Paint Delivery Banner on /servicios/pintura */}
+        {category.id === 'pintura' && (
+          <div className="rounded-xl p-6 sm:p-8 bg-[#090E19] text-white border border-[#27324D] shadow-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 text-left">
+            <div className="space-y-2 max-w-2xl">
+              <span className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-sky-400">
+                <Sparkles className="w-4 h-4" aria-hidden="true" />
+                <span>Suministro de Pintura Original • Con o Sin Aplicación</span>
+              </span>
+              <h2 className="text-xl sm:text-2xl font-black text-white font-display">
+                ¿Necesitas pedir pintura Sherwin-Williams a domicilio en Guatemala?
+              </h2>
+              <p className="text-xs sm:text-sm text-[#CBD5E1] leading-relaxed">
+                Despachamos galones y cubetas de 5 galones (SuperPaint, Duration, ProMar, A-100 y selladores Loxon) con igualación de tonos por código, pago con POS en sitio y Factura FEL SAT en Carretera a El Salvador y Ciudad de Guatemala.
+              </p>
+            </div>
+            <a
+              href="/servicios/pintura-sherwin-williams"
+              onClick={(e) => {
+                e.preventDefault();
+                onSelectCategory('pintura-sherwin-williams');
+              }}
+              className="min-h-[48px] px-5 py-3 rounded-md bg-[#0059FF] hover:bg-blue-600 text-white font-extrabold text-xs sm:text-sm inline-flex items-center justify-center gap-2 shrink-0 transition-colors"
+            >
+              <span>Ver catálogo y envío Sherwin-Williams</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+          </div>
+        )}
+
         {/* Dedicated Carpentry & Wood Finishing Landing Section (Search Console Intent) */}
         {category.id === 'carpinteria' && (
           <WoodFinishingGuideSection
