@@ -133,7 +133,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3">
           {/* Official Light Logo */}
           <a
-            href="#inicio"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('inicio');
@@ -586,7 +586,7 @@ export const Header: React.FC<HeaderProps> = ({
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="WhatsApp Ideas & Colores"
-                      className="min-h-11 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-colors"
+                      className="min-h-11 flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition-colors"
                     >
                       <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>WhatsApp</span>

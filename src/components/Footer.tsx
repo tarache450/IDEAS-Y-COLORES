@@ -113,7 +113,7 @@ export const Footer: React.FC<FooterProps> = ({
               ].map((item) => (
                 <li key={item.id}>
                   <a
-                    href={`#${item.id}`}
+                    href={item.id === 'inicio' ? '/' : `#${item.id}`}
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate(item.id);

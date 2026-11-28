@@ -506,36 +506,31 @@ function AppContent() {
       <main id="main-content" className="flex-1 relative z-10">
         <div key={currentViewKey}>
           {activeCategorySlug ? (
-              <>
-                <Suspense fallback={<SectionSkeleton id="subpage-loading" minHeight="600px" />}>
-                  <ServiceCategoryPage
-                    categoryId={activeCategorySlug}
-                    onBackToHome={() => {
-                      closeCategoryPage();
-                      setActivePage('inicio');
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    onSelectCategory={openCategoryPage}
-                    onQuoteCategory={(catTitle, msg) => handleSelectSolution(catTitle, msg)}
-                    onOpenTool={(tool) => {
-                      closeCategoryPage();
-                      setActiveToolTab(tool);
-                      setActivePage('herramientas');
-                      history.replaceState(null, '', '#herramientas');
-                      window.scrollTo({ top: 0, behavior: 'auto' });
-                    }}
-                  />
-                </Suspense>
-
-                <Suspense fallback={<SectionSkeleton id="cotizar" minHeight="560px" />}>
-                  <QuoteForm
-                    initialProjectType={selectedProjectForQuote || 'Residencial'}
-                    initialService={selectedSolutionForQuote || 'Pintura y recubrimientos'}
-                    initialMessage={customQuoteMessage}
-                    onOpenPrivacy={() => setIsPrivacyModalOpen(true)}
-                  />
-                </Suspense>
-              </>
+              <Suspense fallback={<div id="subpage-loading" className="min-h-[1600px] bg-[#090E19]" aria-busy="true" />}>
+                <ServiceCategoryPage
+                  categoryId={activeCategorySlug}
+                  onBackToHome={() => {
+                    closeCategoryPage();
+                    setActivePage('inicio');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  onSelectCategory={openCategoryPage}
+                  onQuoteCategory={(catTitle, msg) => handleSelectSolution(catTitle, msg)}
+                  onOpenTool={(tool) => {
+                    closeCategoryPage();
+                    setActiveToolTab(tool);
+                    setActivePage('herramientas');
+                    history.replaceState(null, '', '#herramientas');
+                    window.scrollTo({ top: 0, behavior: 'auto' });
+                  }}
+                />
+                <QuoteForm
+                  initialProjectType={selectedProjectForQuote || 'Residencial'}
+                  initialService={selectedSolutionForQuote || 'Pintura y recubrimientos'}
+                  initialMessage={customQuoteMessage}
+                  onOpenPrivacy={() => setIsPrivacyModalOpen(true)}
+                />
+              </Suspense>
             ) : activePage === 'proyectos' ? (
               <>
                 <Suspense fallback={<SectionSkeleton id="proyectos" minHeight="650px" />}>

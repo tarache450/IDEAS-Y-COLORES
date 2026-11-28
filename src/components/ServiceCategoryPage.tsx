@@ -1,5 +1,4 @@
-import React, { useEffect, lazy, Suspense } from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import React, { useEffect } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -17,12 +16,8 @@ import { MULTI_SERVICES_CATEGORIES, BUSINESS_INFO } from '../data/content';
 import { SEO_SERVICE_ROUTES, ServiceSlug } from '../data/seoRoutes';
 import { buildSafeWhatsAppUrl } from '../utils/security';
 import { getCategoryLogoTheme, LOGO_SPECTRUM_GRADIENT } from '../utils/logoPalette';
-
-const WoodFinishingGuideSection = lazy(() =>
-  import('./WoodFinishingGuideSection').then((m) => ({
-    default: m.WoodFinishingGuideSection,
-  }))
-);
+import { assetUrl } from '../utils/asset';
+import { WoodFinishingGuideSection } from './WoodFinishingGuideSection';
 
 interface ServiceCategoryPageProps {
   categoryId: string;
@@ -39,7 +34,6 @@ export const ServiceCategoryPage: React.FC<ServiceCategoryPageProps> = ({
   onQuoteCategory,
   onOpenTool,
 }) => {
-  const prefersReduced = useReducedMotion();
   const category =
     MULTI_SERVICES_CATEGORIES.find((c) => c.id === categoryId) || MULTI_SERVICES_CATEGORIES[0];
 
@@ -165,13 +159,7 @@ export const ServiceCategoryPage: React.FC<ServiceCategoryPageProps> = ({
 
           {/* Dedicated Category Hero */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <motion.div
-              key={`hero-copy-${category.id}`}
-              initial={prefersReduced ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-7 space-y-6 text-left"
-            >
+            <div className="lg:col-span-7 space-y-6 text-left">
               <div className="inline-flex items-center gap-2.5 text-xs font-extrabold uppercase tracking-[0.16em] text-[#B8BCC6]">
                 <span className="w-2.5 h-2.5 rounded-xs" style={{ backgroundColor: accent }} />
                 <span>División Especializada {category.number}</span>
@@ -234,7 +222,7 @@ export const ServiceCategoryPage: React.FC<ServiceCategoryPageProps> = ({
                   href={directWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="min-h-[50px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md text-sm sm:text-base font-bold text-white bg-emerald-600 hover:bg-emerald-500 transition-all"
+                  className="min-h-[50px] inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-md text-sm sm:text-base font-bold text-white bg-emerald-700 hover:bg-emerald-800 transition-all"
                 >
                   <MessageCircle className="w-5 h-5" aria-hidden="true" />
                   <span>Cotizar por WhatsApp</span>
@@ -271,20 +259,14 @@ export const ServiceCategoryPage: React.FC<ServiceCategoryPageProps> = ({
                   </div>
                 </div>
               )}
-            </motion.div>
+            </div>
 
             {/* Right Image Showcase */}
-            <motion.div
-              key={`hero-img-${category.id}`}
-              initial={prefersReduced ? false : { opacity: 0, scale: 0.97 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-5"
-            >
+            <div className="lg:col-span-5">
               <div className="rounded-xl overflow-hidden bg-[#151D30] border border-[#27324D] shadow-2xl relative aspect-[4/3.4]">
                 <img
-                  src={category.image}
-                  alt={`${category.title} en Ciudad de Guatemala, Carretera a El Salvador y Fraijanes — Ideas & Colores Multi-Servicios`}
+                  src={assetUrl(spec.imagePath)}
+                  alt={spec.imageAlt}
                   className="w-full h-full object-cover"
                   width={1264}
                   height={848}
@@ -311,7 +293,7 @@ export const ServiceCategoryPage: React.FC<ServiceCategoryPageProps> = ({
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
@@ -426,19 +408,11 @@ export const ServiceCategoryPage: React.FC<ServiceCategoryPageProps> = ({
 
         {/* Dedicated Carpentry & Wood Finishing Landing Section (Search Console Intent) */}
         {category.id === 'carpinteria' && (
-          <Suspense
-            fallback={
-              <div className="rounded-xl p-10 bg-[#090E19] text-white border border-[#27324D] text-center text-sm">
-                Cargando guía técnica de pintado y restauración de madera...
-              </div>
-            }
-          >
-            <WoodFinishingGuideSection
-              accent={accent}
-              textOnAccent={textOnAccent}
-              onQuoteCategory={onQuoteCategory}
-            />
-          </Suspense>
+          <WoodFinishingGuideSection
+            accent={accent}
+            textOnAccent={textOnAccent}
+            onQuoteCategory={onQuoteCategory}
+          />
         )}
 
         {/* Category FAQs */}

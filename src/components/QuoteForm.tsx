@@ -574,7 +574,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({
                     href={submittedWaUrl || buildWhatsAppLink()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-4 min-h-[48px] rounded-md bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-sm transition-all"
+                    className="inline-flex items-center justify-center gap-2 w-full py-3.5 px-4 min-h-[48px] rounded-md bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-sm transition-all"
                   >
                     <MessageCircle className="w-5 h-5" aria-hidden="true" />
                     <span>Enviar cotización a WhatsApp</span>
@@ -1209,7 +1209,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({
                             href={buildWhatsAppLink()}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-md font-bold text-xs sm:text-sm text-white bg-emerald-600 hover:bg-emerald-500 transition-colors"
+                            className="inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[48px] rounded-md font-bold text-xs sm:text-sm text-white bg-emerald-700 hover:bg-emerald-800 transition-colors"
                           >
                             <MessageCircle className="w-4 h-4" aria-hidden="true" />
                             <span>Enviar por WhatsApp</span>
