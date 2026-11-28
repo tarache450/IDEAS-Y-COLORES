@@ -3,69 +3,101 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://ideasycoloresgt.site/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://ideasycoloresgt.site/og-image.jpg</image:loc>
       <image:title>Ideas &amp; Colores Guatemala | Pintura Airless e Impermeabilización</image:title>
-      <image:caption>Pintura profesional con tecnología Airless, impermeabilización de losas, hidrolavado a presión y entrega de pintura a domicilio en Ciudad de Guatemala y Carretera a El Salvador.</image:caption>
+      <image:caption>Pintura profesional con tecnología Airless, impermeabilización de losas, pisos epóxicos, carpintería, impresión digital y plomería en Ciudad de Guatemala y Carretera a El Salvador.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://ideasycoloresgt.site/images/real/hero-ideas-y-colores-2026.webp</image:loc>
-      <image:title>Técnicos de Ideas &amp; Colores aplicando recubrimiento en Ciudad de Guatemala</image:title>
+      <image:loc>https://ideasycoloresgt.site/hero-interior-sala-v2.webp</image:loc>
+      <image:title>Acabado arquitectónico profesional Airless en Ciudad de Guatemala por Ideas &amp; Colores</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://ideasycoloresgt.site/images/real/services/servicio-pintura-interiores.webp</image:loc>
-      <image:title>Pintura profesional residencial y comercial Airless en Ciudad de Guatemala</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://ideasycoloresgt.site/images/real/projects/impermeabilizacion-losa-despues.webp</image:loc>
+      <image:loc>https://ideasycoloresgt.site/projects/impermeabilizacion-losa-despues.webp</image:loc>
       <image:title>Impermeabilización técnica de losas y terrazas en Carretera a El Salvador</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://ideasycoloresgt.site/images/real/services/servicio-piso-epoxico.webp</image:loc>
-      <image:title>Aplicación de recubrimientos y pisos de resina epóxica en Guatemala</image:title>
-    </image:image>
-    <image:image>
-      <image:loc>https://ideasycoloresgt.site/images/real/services/servicio-carpinteria-medida.webp</image:loc>
-      <image:title>Carpintería a medida y remodelación integral en Guatemala</image:title>
     </image:image>
   </url>
   <url>
     <loc>https://ideasycoloresgt.site/servicios/pintura</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ideasycoloresgt.site/services/servicio-pintura-interiores-v2.webp</image:loc>
+      <image:title>Pintura profesional residencial y comercial Airless en Guatemala</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ideasycoloresgt.site/projects/fachada-residencial-carretera.webp</image:loc>
+      <image:title>Pintura exterior de fachada residencial en Carretera a El Salvador</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ideasycoloresgt.site/servicios/resinas</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ideasycoloresgt.site/services/servicio-piso-epoxico-v2.webp</image:loc>
+      <image:title>Aplicación de pisos de resina epóxica autonivelante en Guatemala</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ideasycoloresgt.site/projects/piso-epoxico-alto-trafico.webp</image:loc>
+      <image:title>Piso epóxico industrial de alto tráfico en Ciudad de Guatemala</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ideasycoloresgt.site/servicios/carpinteria</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ideasycoloresgt.site/services/servicio-carpinteria-medida-v2.webp</image:loc>
+      <image:title>Carpintería a medida, puertas y muebles de madera en Guatemala</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ideasycoloresgt.site/projects/pergola-deck-madera.webp</image:loc>
+      <image:title>Fabricación y mantenimiento de pérgolas y decks de madera en Guatemala</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ideasycoloresgt.site/servicios/impresion</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ideasycoloresgt.site/services/servicio-mantenimiento-oficinas-v2.webp</image:loc>
+      <image:title>Impresión digital gran formato y vinil corporativo en Guatemala</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ideasycoloresgt.site/projects/rotulacion-comercial-fachada.webp</image:loc>
+      <image:title>Rotulación comercial e instalación en fachada en Guatemala</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ideasycoloresgt.site/servicios/plomeria</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ideasycoloresgt.site/services/servicio-plomeria-bano-v2.webp</image:loc>
+      <image:title>Plomería técnica y mantenimiento hidrosanitario en Guatemala</image:title>
+    </image:image>
   </url>
   <url>
     <loc>https://ideasycoloresgt.site/servicios/instalaciones</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://ideasycoloresgt.site/services/servicio-drywall-cielo-falso-v2.webp</image:loc>
+      <image:title>Instalaciones generales, tablayeso y mantenimiento locativo en Guatemala</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://ideasycoloresgt.site/projects/discovery-campus-despues.webp</image:loc>
+      <image:title>Remodelación integral de instalaciones institucionales en Guatemala</image:title>
+    </image:image>
   </url>
 </urlset>

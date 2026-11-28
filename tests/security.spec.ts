@@ -267,6 +267,21 @@ describe('ORCA Security Suite — IDEAS & COLORES (ideasycoloresgt.site)', () =>
       const htaccess = fs.readFileSync(path.join(ROOT_DIR, 'public', '.htaccess'), 'utf8');
       assert.ok(htaccess.includes('Cross-Origin-Opener-Policy "same-origin"'));
       assert.ok(htaccess.includes('RewriteRule ^api/bootstrap\\.php$ - [F,L]'));
+      assert.ok(htaccess.includes('RewriteRule ^servicios/(pintura|resinas|carpinteria|impresion|plomeria|instalaciones)$ servicios/$1/index.html [L]'));
+      assert.ok(htaccess.includes('[R=404,L]'));
+    });
+
+    it('every sitemap.xml <image:loc> resolves to a real image asset in public/', () => {
+      const sitemap = fs.readFileSync(path.join(ROOT_DIR, 'public', 'sitemap.xml'), 'utf8');
+      const locs = [...sitemap.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map((m) => m[1]);
+      assert.ok(locs.length >= 6);
+      for (const loc of locs) {
+        const relPath = loc.replace('https://ideasycoloresgt.site/', '');
+        assert.ok(
+          fs.existsSync(path.join(ROOT_DIR, 'public', relPath)),
+          `Missing sitemap image asset on disk: public/${relPath}`
+        );
+      }
     });
   });
 

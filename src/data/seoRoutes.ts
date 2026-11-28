@@ -1,0 +1,343 @@
+export type ServiceSlug =
+  | 'pintura'
+  | 'impresion'
+  | 'carpinteria'
+  | 'plomeria'
+  | 'resinas'
+  | 'instalaciones';
+
+export interface SeoServiceHighlight {
+  title: string;
+  desc: string;
+}
+
+export interface SeoServiceFaq {
+  q: string;
+  a: string;
+}
+
+export interface SeoServiceRoute {
+  id: ServiceSlug;
+  number: string;
+  name: string;
+  shortTitle: string;
+  seoTitle: string;
+  metaDescription: string;
+  h1: string;
+  heroSubtitle: string;
+  directAnswer: string;
+  primaryQuestion: string;
+  targetAudience: string;
+  ctaText: string;
+  imagePath: string;
+  imageUrl: string;
+  imageAlt: string;
+  relatedIds: ServiceSlug[];
+  technicalHighlights: SeoServiceHighlight[];
+  faqs: SeoServiceFaq[];
+}
+
+export const SITE_BASE_URL = 'https://ideasycoloresgt.site';
+
+export const HOME_SEO_META = {
+  title: 'Pintura Airless e Impermeabilización en Guatemala | Ideas & Colores',
+  description:
+    'Pintura profesional Airless, impermeabilización de losas, pisos epóxicos, carpintería, impresión digital y plomería en Guatemala y Carretera a El Salvador. Visita sin costo.',
+  canonical: `${SITE_BASE_URL}/`,
+  ogImage: `${SITE_BASE_URL}/og-image.jpg`,
+};
+
+export const SEO_SERVICE_ROUTES: Record<ServiceSlug, SeoServiceRoute> = {
+  pintura: {
+    id: 'pintura',
+    number: '01',
+    name: 'Pintura y Recubrimientos',
+    shortTitle: 'Pintura & Recubrimientos',
+    seoTitle: 'Pintura Airless e Impermeabilización Guatemala | Ideas & Colores',
+    metaDescription:
+      'Pintura residencial y comercial con sistema Airless, impermeabilización de losas y tratamiento de humedad en Carretera a El Salvador y Ciudad de Guatemala. Garantía escrita.',
+    h1: 'Pintura Airless e Impermeabilización en Guatemala',
+    heroSubtitle:
+      'Suministro y aplicación profesional con equipos Airless de alta precisión, tratamiento de humedad, sellado elastomérico de losas y recubrimientos industriales.',
+    directAnswer:
+      'En Ideas & Colores Multi-Servicios ejecutamos pintura arquitectónica e industrial con sistema Airless, impermeabilización elasto-fibratada de losas e hidrolavado a alta presión en Carretera a El Salvador (Km 21.5 Fraijanes) y Ciudad de Guatemala. Incluimos visita técnica diagnóstica sin costo, cotización desglosada en menos de 24 horas hábiles, factura electrónica FEL y garantía formal por escrito.',
+    primaryQuestion:
+      '¿Cómo pintar o impermeabilizar mi residencia, comercio o bodega en Guatemala sin humedad ni atrasos?',
+    targetAudience:
+      'Propietarios de residencias en condominios, administradores de edificios, colegios y gerentes de planta en Carretera a El Salvador y Ciudad de Guatemala.',
+    ctaText: 'Cotizar pintura y aplicación',
+    imagePath: 'services/servicio-pintura-interiores-v2.webp',
+    imageUrl: `${SITE_BASE_URL}/services/servicio-pintura-interiores-v2.webp`,
+    imageAlt:
+      'Servicio de pintura profesional Airless residencial y comercial en Guatemala por Ideas & Colores',
+    relatedIds: ['resinas', 'carpinteria', 'instalaciones'],
+    technicalHighlights: [
+      {
+        title: 'Preparación Profunda de Sustratos',
+        desc: 'Lijado técnico, escarificado de pintura suelta, tratamiento fungicida/antihongos, resane de microfisuras con masilla elástica y sellador alcalino.',
+      },
+      {
+        title: 'Sistema Airless y Rodillo Profesional',
+        desc: 'Acabado uniforme tipo fábrica en interiores, fachadas de gran altura y naves comerciales, reduciendo tiempos de ejecución hasta en un 40%.',
+      },
+      {
+        title: 'Impermeabilización de Losas y Terrazas',
+        desc: 'Sistemas elasto-fibratados con malla de refuerzo y poliuretanos termorreflejantes para eliminar filtraciones en temporada de invierno.',
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Qué marcas de pintura utilizan en los proyectos?',
+        a: 'Trabajamos con líneas certificadas de Sherwin-Williams, Paleta, Corona, Lanco y Sika, seleccionando la formulación exacta según el tráfico, humedad y exposición solar de tu superficie.',
+      },
+      {
+        q: '¿Cubren muebles, pisos y ventanería antes de pintar?',
+        a: 'Sí. El enmascarado con cinta de precisión y plástico de alta densidad en pisos, zócalos, lámparas y mobiliario es obligatorio antes de abrir cualquier cubeta.',
+      },
+      {
+        q: '¿Cuánto tiempo dura la garantía por escrito en pintura e impermeabilización?',
+        a: 'Entregamos certificado de garantía formal por escrito que respalda tanto la adherencia y mano de obra como la durabilidad del fabricante según la línea aplicada.',
+      },
+    ],
+  },
+  resinas: {
+    id: 'resinas',
+    number: '05',
+    name: 'Resinas Epóxicas',
+    shortTitle: 'Resinas Epóxicas',
+    seoTitle: 'Pisos de Resina Epóxica y Porcelanato 3D Guatemala | Ideas & Colores',
+    metaDescription:
+      'Aplicación de pisos de resina epóxica autonivelante industrial y residencial, porcelanato líquido 3D, tops decorativos y mesas de río en Guatemala.',
+    h1: 'Pisos de Resina Epóxica y Recubrimientos 3D en Guatemala',
+    heroSubtitle:
+      'Pisos epóxicos autonivelantes de grado industrial, comercial y residencial, acabados porcelanato líquido, tops decorativos y mesas de río.',
+    directAnswer:
+      'Instalamos pisos de resina epóxica autonivelante de alto tráfico, recubrimientos sanitarios sin juntas, porcelanato líquido 3D y mesas de río en Ciudad de Guatemala, Carretera a El Salvador, Mixco y Villa Nueva. Preparamos el concreto con desbaste mecánico, puente epóxico de adherencia y topcoat de poliuretano UV con garantía escrita y facturación FEL.',
+    primaryQuestion:
+      '¿Dónde cotizar pisos de resina epóxica autonivelante para residencias, comercios o bodegas en Guatemala?',
+    targetAudience:
+      'Clínicas, gimnasios, bodegas industriales, comercios de alto tráfico y residencias modernas en Guatemala.',
+    ctaText: 'Cotizar resina epóxica',
+    imagePath: 'services/servicio-piso-epoxico-v2.webp',
+    imageUrl: `${SITE_BASE_URL}/services/servicio-piso-epoxico-v2.webp`,
+    imageAlt:
+      'Aplicación de piso de resina epóxica autonivelante en Guatemala por Ideas & Colores',
+    relatedIds: ['pintura', 'carpinteria', 'instalaciones'],
+    technicalHighlights: [
+      {
+        title: 'Sistemas Autonivelantes sin Juntas',
+        desc: 'Superficies continuas 100% higiénicas, fáciles de esterilizar y de alta resistencia a químicos, grasas y abrasión mecánica.',
+      },
+      {
+        title: 'Resistencia para Alto Tráfico e Industria',
+        desc: 'Formulaciones epóxicas y de poliuretano diseñadas para soportar tráfico peatonal intenso, clínicas, cocinas industriales, parqueos y bodegas.',
+      },
+      {
+        title: 'Acabados Decorativos y Mesas de Río',
+        desc: 'Efecto mármol, metalizado espejo, encapsulados 3D y fabricación artesanal de mesas de río combinando madera fina y epoxi cristal.',
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Sobre qué superficies se puede aplicar la resina epóxica?',
+        a: 'Se puede aplicar sobre losas de concreto niveladas, piso cerámico existente (previo desbaste y puente de adherencia), madera y superficies de cocina o barras.',
+      },
+      {
+        q: '¿Cuánto tiempo tarda en secar y estar listo para el uso un piso epóxico?',
+        a: 'El tránsito peatonal ligero suele habilitarse entre 24 y 48 horas tras la capa final, y el curado químico total para carga pesada se completa en 5 a 7 días.',
+      },
+    ],
+  },
+  carpinteria: {
+    id: 'carpinteria',
+    number: '03',
+    name: 'Carpintería a Medida',
+    shortTitle: 'Carpintería a Medida',
+    seoTitle: 'Carpintería a Medida, Pérgolas y Decks Guatemala | Ideas & Colores',
+    metaDescription:
+      'Fabricación, restauración y pintura de puertas, muebles de madera, pérgolas, decks exteriores, clósets y cocinas a medida en Guatemala y Carretera a El Salvador.',
+    h1: 'Carpintería a Medida, Pérgolas y Decks en Guatemala',
+    heroSubtitle:
+      'Fabricación, restauración y mantenimiento de pérgolas, decks de exterior, cocinas, clósets, puertas y mobiliario corporativo con maderas tratadas.',
+    directAnswer:
+      'Diseñamos, fabricamos y restauramos pérgolas exteriores, decks de madera tratada, puertas, clósets, cocinas y muebles a medida en Carretera a El Salvador, Fraijanes y Ciudad de Guatemala. Aplicamos selladores preservantes y barnices poliuretánicos con filtro UV resistentes al sol y lluvia con visita de toma de medidas sin costo.',
+    primaryQuestion:
+      '¿Quién fabrica o restaura pérgolas, decks y muebles de madera a medida con garantía en Guatemala?',
+    targetAudience:
+      'Residencias en Carretera a El Salvador, restaurantes con terraza, oficinas y clubes que buscan ebanistería fina o restauración de madera.',
+    ctaText: 'Cotizar carpintería',
+    imagePath: 'services/servicio-carpinteria-medida-v2.webp',
+    imageUrl: `${SITE_BASE_URL}/services/servicio-carpinteria-medida-v2.webp`,
+    imageAlt:
+      'Carpintería fina a medida, muebles y pérgolas en Guatemala por Ideas & Colores',
+    relatedIds: ['pintura', 'resinas', 'instalaciones'],
+    technicalHighlights: [
+      {
+        title: 'Pérgolas y Decks para Clima de Guatemala',
+        desc: 'Estructuras calculadas y tratadas con preservantes fungicidas y barnices marinos de poliuretano con filtro UV.',
+      },
+      {
+        title: 'Ebanistería Residencial y Comercial',
+        desc: 'Diseño y fabricación de clósets, muebles de baño, estaciones de trabajo, recepciones y tops de madera sólida.',
+      },
+      {
+        title: 'Restauración y Mantenimiento Anual',
+        desc: 'Lijado profundo, decapado de barniz deteriorado, hidratación de vetas y re-aplicación de acabado protector.',
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Hacen mantenimiento y pintado de pérgolas, decks y puertas de madera existentes?',
+        a: 'Sí, realizamos lijado profundo, decapado de acabados previos, tratamiento preservante anti-termitas y aplicación de tintes, barniz marino o lacas poliuretánicas.',
+      },
+      {
+        q: '¿Fabrican muebles sobre diseño y medidas específicas?',
+        a: 'Totalmente. Tomamos medidas exactas en tu residencia u oficina para fabricar e instalar cada pieza a medida con garantía por escrito.',
+      },
+    ],
+  },
+  impresion: {
+    id: 'impresion',
+    number: '02',
+    name: 'Impresión Digital',
+    shortTitle: 'Impresión Digital',
+    seoTitle: 'Impresión Digital Gran Formato y Rotulación Guatemala | Ideas & Colores',
+    metaDescription:
+      'Impresión digital gran formato y montaje técnico en lona, vinil adhesivo, microperforado, backlight, acrílico, PVC y rotulación comercial en Guatemala.',
+    h1: 'Impresión Digital en Gran Formato y Rotulación en Guatemala',
+    heroSubtitle:
+      'Producción e instalación de lona, vinil adhesivo, microperforado, backlight, acrílico, PVC y rotulación arquitectónica o vehicular en alta resolución.',
+    directAnswer:
+      'Producimos e instalamos rotulación comercial, vinil adhesivo arquitectónico, microperforado para vidrieras, lonas front/backlight, acrílicos y señalética corporativa en Guatemala. Utilizamos tintas resistentes a radiación UV para exterior con servicio integral llave en mano desde levantamiento en sitio hasta montaje sin burbujas.',
+    primaryQuestion:
+      '¿Dónde imprimir e instalar rótulos, viniles y lonas resistentes al sol en Guatemala?',
+    targetAudience:
+      'Comercios, franquicias, oficinas corporativas, colegios y complejos deportivos que requieren imagen gráfica e instalación llave en mano.',
+    ctaText: 'Cotizar impresión digital',
+    imagePath: 'services/servicio-mantenimiento-oficinas-v2.webp',
+    imageUrl: `${SITE_BASE_URL}/services/servicio-mantenimiento-oficinas-v2.webp`,
+    imageAlt:
+      'Impresión digital en gran formato y rotulación corporativa en Guatemala por Ideas & Colores',
+    relatedIds: ['pintura', 'instalaciones', 'carpinteria'],
+    technicalHighlights: [
+      {
+        title: 'Tintas con Protección UV para Exterior',
+        desc: 'Impresión de alta densidad cromática resistente a la radiación solar y lluvia en fachadas comerciales y vallas.',
+      },
+      {
+        title: 'Sustratos Rígidos y Flexibles',
+        desc: 'Trabajamos sobre vinil brillante/mate, lona front/backlight, mesh, trovicel (PVC), acrílico, ACM, MDF, plywood y coroplast.',
+      },
+      {
+        title: 'Instalación Técnica en Sitio',
+        desc: 'Montaje sin burbujas en vidrieras corporativas, muros interiores, señalética industrial y flotillas vehiculares.',
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Realizan tanto la impresión como la instalación en el local o empresa?',
+        a: 'Sí, entregamos el proyecto llave en mano: levantamiento de medidas en sitio, preparación de artes, impresión en alta resolución y montaje técnico seguro.',
+      },
+      {
+        q: '¿Qué materiales recomiendan para fachadas o vidrieras exteriores?',
+        a: 'Para vidrieras recomendamos vinil microperforado o vinil polimérico con laminado UV; para rótulos luminosos utilizamos lona Backlight o acrílico termoformado.',
+      },
+    ],
+  },
+  plomeria: {
+    id: 'plomeria',
+    number: '04',
+    name: 'Plomería y Mantenimiento',
+    shortTitle: 'Plomería & Mantenimiento',
+    seoTitle: 'Plomería Técnica y Reparación de Fugas Guatemala | Ideas & Colores',
+    metaDescription:
+      'Plomería técnica residencial y comercial en Guatemala: detección de fugas, desobstrucción de drenajes, limpieza de trampas de grasa e instalación sanitaria.',
+    h1: 'Plomería Técnica y Mantenimiento Hidrosanitario en Guatemala',
+    heroSubtitle:
+      'Detección y corrección de fugas, instalación de artefactos sanitarios y grifería, limpieza de drenajes, bajadas pluviales y trampas de grasa.',
+    directAnswer:
+      'Atendemos diagnóstico y reparación de fugas de agua potable, desobstrucción de drenajes, limpieza de bajadas pluviales y trampas de grasa, e instalación de grifería y loza sanitaria en Carretera a El Salvador y Ciudad de Guatemala. Ofrecemos horarios flexibles para comercios y residencias con garantía formal y factura FEL.',
+    primaryQuestion:
+      '¿Cómo resolver fugas de agua, obstrucciones o mantenimiento de baños y trampas de grasa con respaldo formal?',
+    targetAudience:
+      'Hogares, restaurantes, plazas comerciales, colegios y oficinas en Carretera a El Salvador y Ciudad de Guatemala.',
+    ctaText: 'Solicitar mantenimiento',
+    imagePath: 'services/servicio-plomeria-bano-v2.webp',
+    imageUrl: `${SITE_BASE_URL}/services/servicio-plomeria-bano-v2.webp`,
+    imageAlt:
+      'Servicio de plomería técnica y mantenimiento hidrosanitario en Guatemala por Ideas & Colores',
+    relatedIds: ['pintura', 'instalaciones', 'resinas'],
+    technicalHighlights: [
+      {
+        title: 'Mantenimiento Correctivo y Preventivo',
+        desc: 'Atención ágil a fugas en tuberías de agua potable, cambio de válvulas, sellado sanitario y remodelación de baños.',
+      },
+      {
+        title: 'Desobstrucción Técnica sin Romper',
+        desc: 'Limpieza de lavatrastos, lavamanos, duchas, sanitarios, registros y tuberías de drenaje con equipo especializado.',
+      },
+      {
+        title: 'Bajadas Pluviales y Trampas de Grasa',
+        desc: 'Limpieza preventiva de canales, bajadas de agua de lluvia y trampas de grasa para residencias, restaurantes y comercios.',
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Atienden emergencias o mantenimientos programados en comercios y restaurantes?',
+        a: 'Sí, trabajamos en horarios flexibles o nocturnos para restaurantes, oficinas y plazas comerciales sin interrumpir la atención al público.',
+      },
+      {
+        q: '¿Instalan grifería, losa sanitaria y calentadores?',
+        a: 'Sí, realizamos el desmontaje de equipos antiguos y la instalación hermética de sanitarios, lavamanos, mezcladoras y duchas con garantía.',
+      },
+    ],
+  },
+  instalaciones: {
+    id: 'instalaciones',
+    number: '06',
+    name: 'Instalaciones y Otros Servicios',
+    shortTitle: 'Instalaciones & Otros',
+    seoTitle: 'Instalaciones Generales, Tablayeso y Mantenimiento Guatemala | Ideas & Colores',
+    metaDescription:
+      'Instalación de tablayeso, lámparas LED, soportes de TV, switches eléctricos y limpieza técnica de vidrios y terrazas en Ciudad de Guatemala y Fraijanes.',
+    h1: 'Instalaciones Generales y Mantenimiento Locativo en Guatemala',
+    heroSubtitle:
+      'Montaje técnico de luminarias, soportes de TV, cortineros, cambio de switches/tomacorrientes y limpieza profunda de vidrios, paredes y terrazas.',
+    directAnswer:
+      'Resolvemos instalaciones generales, trabajos en tablayeso (drywall) y cielo falso, montaje con nivelación láser de luminarias LED y soportes de TV, cambio de switches/tomacorrientes y limpieza técnica de vidrios en Ciudad de Guatemala y Carretera a El Salvador. Agrupa todas tus mejoras en una sola visita técnica garantizada.',
+    primaryQuestion:
+      '¿Quién realiza instalaciones de lámparas, soportes de TV y mantenimiento locativo integral en un solo equipo?',
+    targetAudience:
+      'Propietarios en mudanza o remodelación, oficinas corporativas y locales comerciales en Carretera a El Salvador y Ciudad de Guatemala.',
+    ctaText: 'Consultar mi necesidad',
+    imagePath: 'services/servicio-drywall-cielo-falso-v2.webp',
+    imageUrl: `${SITE_BASE_URL}/services/servicio-drywall-cielo-falso-v2.webp`,
+    imageAlt:
+      'Instalaciones generales, tablayeso y mantenimiento locativo en Guatemala por Ideas & Colores',
+    relatedIds: ['pintura', 'plomeria', 'carpinteria'],
+    technicalHighlights: [
+      {
+        title: 'Instalaciones Eléctricas Menores e Iluminación',
+        desc: 'Sustitución de apagadores, tomacorrientes, lámparas colgantes, ojos de buey LED y reflectores exteriores.',
+      },
+      {
+        title: 'Montaje con Nivelación Láser',
+        desc: 'Fijación segura en concreto, tablayeso o madera para soportes de pantallas TV, espejos, cuadros corporativos y repisas.',
+      },
+      {
+        title: 'Limpieza Técnica de Superficies',
+        desc: 'Desmanchado profundo de paredes, lavado de vidrios de altura, pérgolas y preparación integral de inmuebles para entrega o mudanza.',
+      },
+    ],
+    faqs: [
+      {
+        q: '¿Puedo contratar varias instalaciones pequeñas en una misma visita?',
+        a: 'Sí, podemos agrupar en una sola jornada técnica la instalación de lámparas, soportes de TV, retoques de pintura, plomería y cambio de switches.',
+      },
+      {
+        q: '¿Cuentan con anclajes especiales para paredes de tablayeso (drywall)?',
+        a: 'Utilizamos anclajes metálicos expansivos y fijación directa a parales estructurales para garantizar total seguridad en pantallas y elementos pesados.',
+      },
+    ],
+  },
+};

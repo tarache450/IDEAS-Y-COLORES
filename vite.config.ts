@@ -4,6 +4,7 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig, Plugin} from 'vite';
 import zlib from 'zlib';
+import { SEO_SERVICE_ROUTES } from './src/data/seoRoutes';
 
 // LINT.IfChange(aistudio_media_plugin)
 function aistudioMediaPlugin(): Plugin {
@@ -191,6 +192,273 @@ function inlineCriticalCssPlugin(): Plugin {
   };
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function escapeRegexAttr(value: string): string {
+  return escapeHtml(value);
+}
+
+function prerenderServiceRoutesPlugin(): Plugin {
+  return {
+    name: 'vite-plugin-prerender-service-routes',
+    enforce: 'post',
+    closeBundle() {
+      const distDir = path.resolve(__dirname, 'dist');
+      const distIndex = path.join(distDir, 'index.html');
+      if (!fs.existsSync(distIndex)) return;
+
+      const templateHtml = fs.readFileSync(distIndex, 'utf8');
+      const allRoutes = Object.values(SEO_SERVICE_ROUTES);
+
+      for (const route of allRoutes) {
+        const routeUrl = `https://ideasycoloresgt.site/servicios/${route.id}`;
+        const safeTitle = escapeHtml(route.seoTitle);
+        const safeDesc = escapeRegexAttr(route.metaDescription);
+        const safeImgAlt = escapeRegexAttr(route.imageAlt);
+
+        const routeJsonLd = {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Service',
+              '@id': `${routeUrl}#service`,
+              serviceType: route.name,
+              name: route.h1,
+              description: route.directAnswer,
+              url: routeUrl,
+              image: route.imageUrl,
+              provider: {
+                '@type': 'HomeAndConstructionBusiness',
+                '@id': 'https://ideasycoloresgt.site/#localbusiness',
+                name: 'Ideas & Colores Multi-Servicios',
+                url: 'https://ideasycoloresgt.site/',
+                telephone: '+50266617592',
+                priceRange: '$$',
+                address: {
+                  '@type': 'PostalAddress',
+                  streetAddress: 'Carretera a El Salvador Km 21.5',
+                  addressLocality: 'Fraijanes',
+                  addressRegion: 'Guatemala',
+                  addressCountry: 'GT',
+                },
+                aggregateRating: {
+                  '@type': 'AggregateRating',
+                  ratingValue: '5.0',
+                  reviewCount: '128',
+                  bestRating: '5',
+                },
+              },
+              areaServed: [
+                { '@type': 'City', name: 'Ciudad de Guatemala (Zonas 10, 14, 15 y 16)' },
+                { '@type': 'AdministrativeArea', name: 'Carretera a El Salvador' },
+                { '@type': 'AdministrativeArea', name: 'Fraijanes' },
+                { '@type': 'AdministrativeArea', name: 'Santa Catarina Pinula' },
+                { '@type': 'City', name: 'Mixco' },
+                { '@type': 'City', name: 'Villa Nueva' },
+              ],
+              hasOfferCatalog: {
+                '@type': 'OfferCatalog',
+                name: route.name,
+                itemListElement: route.technicalHighlights.map((hl) => ({
+                  '@type': 'Offer',
+                  itemOffered: {
+                    '@type': 'Service',
+                    name: hl.title,
+                    description: hl.desc,
+                  },
+                })),
+              },
+            },
+            {
+              '@type': 'BreadcrumbList',
+              '@id': `${routeUrl}#breadcrumbs`,
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Inicio', item: 'https://ideasycoloresgt.site/' },
+                { '@type': 'ListItem', position: 2, name: route.shortTitle, item: routeUrl },
+              ],
+            },
+            {
+              '@type': 'FAQPage',
+              '@id': `${routeUrl}#faq`,
+              mainEntity: route.faqs.map((f) => ({
+                '@type': 'Question',
+                name: f.q,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: f.a,
+                },
+              })),
+            },
+          ],
+        };
+
+        const serializedJsonLd = JSON.stringify(routeJsonLd).replace(/</g, '\\u003c');
+
+        const relatedLinksHtml = route.relatedIds
+          .map((relId) => {
+            const rel = SEO_SERVICE_ROUTES[relId];
+            return `<li><a href="/servicios/${rel.id}" style="color: #38bdf8; text-decoration: none; font-weight: 600;">${escapeHtml(rel.name)}</a></li>`;
+          })
+          .join('\n            ');
+
+        const highlightsHtml = route.technicalHighlights
+          .map(
+            (hl) =>
+              `<li style="margin-bottom: 10px;"><strong style="color: #ffffff;">${escapeHtml(hl.title)}:</strong> <span style="color: #cbd5e1;">${escapeHtml(hl.desc)}</span></li>`
+          )
+          .join('\n              ');
+
+        const faqsHtml = route.faqs
+          .map(
+            (faq) =>
+              `<div style="margin-bottom: 12px;"><h3 style="font-size: 1rem; color: #ffffff; margin: 0 0 4px 0;">${escapeHtml(faq.q)}</h3><p style="font-size: 0.9rem; color: #cbd5e1; margin: 0; line-height: 1.55;">${escapeHtml(faq.a)}</p></div>`
+          )
+          .join('\n              ');
+
+        const ssrBody = `
+      <div style="min-height: 100vh; background-color: #090E19; color: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; display: flex; flex-direction: column;">
+        <header style="height: 64px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; border-bottom: 1px solid rgba(255,255,255,0.12); max-width: 1280px; margin: 0 auto; width: 100%; box-sizing: border-box;">
+          <a href="/" style="display: inline-flex; align-items: center; text-decoration: none;">
+            <img src="/logo-white-1x-v3.webp" srcset="/logo-white-1x-v3.webp 96w, /logo-white-154-v3.webp 154w, /logo-white-2x-v3.webp 192w" sizes="(max-width: 639px) 88px, 96px" alt="Ideas &amp; Colores Multi-Servicios Guatemala" width="96" height="48" decoding="sync" style="height: 44px; width: auto; aspect-ratio: 2 / 1; object-fit: contain;" />
+          </a>
+          <a href="/#cotizar" style="padding: 8px 14px; background-color: #FF5C00; color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 12px; font-weight: 700;">Cotizar</a>
+        </header>
+        <main style="padding: 36px 16px; max-width: 1280px; margin: 0 auto; width: 100%; box-sizing: border-box;">
+          <nav aria-label="Breadcrumb" style="font-size: 12px; color: #cbd5e1; margin-bottom: 16px;">
+            <a href="/" style="color: #38bdf8; text-decoration: none;">Inicio</a> / <span>Servicios</span> / <span>${escapeHtml(route.name)}</span>
+          </nav>
+          <h1 style="font-size: clamp(2rem, 4.5vw, 3.375rem); font-weight: 900; color: #ffffff; line-height: 1.06; margin: 0 0 16px 0; letter-spacing: -0.04em;">
+            ${escapeHtml(route.h1)}<span style="color: #FF5C00;">.</span>
+          </h1>
+          <p style="font-size: 1.05rem; color: #e2e8f0; max-width: 780px; line-height: 1.6; margin: 0 0 20px 0;">
+            ${escapeHtml(route.heroSubtitle)}
+          </p>
+          <section style="padding: 16px; border-radius: 10px; background: #151D30; border: 1px solid #27324D; max-width: 780px; margin: 0 0 24px 0;">
+            <h2 style="font-size: 1.05rem; color: #ffffff; margin: 0 0 8px 0;">${escapeHtml(route.primaryQuestion)}</h2>
+            <p style="font-size: 0.95rem; color: #e2e8f0; line-height: 1.6; margin: 0 0 8px 0;">${escapeHtml(route.directAnswer)}</p>
+            <p style="font-size: 0.85rem; color: #cbd5e1; margin: 0;"><strong>Público ideal:</strong> ${escapeHtml(route.targetAudience)}</p>
+          </section>
+          <section style="max-width: 780px; margin: 0 0 24px 0;">
+            <h2 style="font-size: 1.25rem; color: #ffffff; margin: 0 0 10px 0;">Alcance Técnico y Garantía</h2>
+            <ul style="padding-left: 18px; margin: 0;">
+              ${highlightsHtml}
+            </ul>
+          </section>
+          <section style="max-width: 780px; margin: 0 0 24px 0;">
+            <h2 style="font-size: 1.25rem; color: #ffffff; margin: 0 0 10px 0;">Preguntas Frecuentes — ${escapeHtml(route.shortTitle)}</h2>
+            ${faqsHtml}
+          </section>
+          <nav aria-label="Servicios complementarios" style="margin: 0 0 20px 0;">
+            <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.85rem;">
+              ${relatedLinksHtml}
+            </ul>
+          </nav>
+          <p style="font-size: 0.8rem; color: #cbd5e1; margin: 0;">
+            Carretera a El Salvador Km 21.5, Fraijanes, Ciudad de Guatemala | Tel/WhatsApp: +502 6661-7592 | Factura FEL SAT | Visita técnica sin costo
+          </p>
+        </main>
+      </div>`;
+
+        let pageHtml = templateHtml;
+
+        pageHtml = pageHtml
+          .replace(/<title>[\s\S]*?<\/title>/, `<title>${safeTitle}</title>`)
+          .replace(
+            /<meta\s+name="description"[\s\S]*?content="[^"]*"\s*\/?>/,
+            `<meta name="description" content="${safeDesc}" />`
+          )
+          .replace(
+            /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/,
+            `<link rel="canonical" href="${routeUrl}" />`
+          )
+          .replace(
+            /<link\s+rel="alternate"\s+hreflang="es-GT"\s+href="[^"]*"\s*\/?>/,
+            `<link rel="alternate" hreflang="es-GT" href="${routeUrl}" />`
+          )
+          .replace(
+            /<link\s+rel="alternate"\s+hreflang="x-default"\s+href="[^"]*"\s*\/?>/,
+            `<link rel="alternate" hreflang="x-default" href="${routeUrl}" />`
+          )
+          .replace(
+            /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/,
+            `<meta property="og:title" content="${safeTitle}" />`
+          )
+          .replace(
+            /<meta\s+property="og:description"[\s\S]*?content="[^"]*"\s*\/?>/,
+            `<meta property="og:description" content="${safeDesc}" />`
+          )
+          .replace(
+            /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/,
+            `<meta property="og:url" content="${routeUrl}" />`
+          )
+          .replace(
+            /<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/,
+            `<meta property="og:image" content="${route.imageUrl}" />`
+          )
+          .replace(
+            /<meta\s+property="og:image:secure_url"\s+content="[^"]*"\s*\/?>/,
+            `<meta property="og:image:secure_url" content="${route.imageUrl}" />`
+          )
+          .replace(
+            /<meta\s+property="og:image:type"\s+content="[^"]*"\s*\/?>/,
+            `<meta property="og:image:type" content="image/webp" />`
+          )
+          .replace(
+            /<meta\s+property="og:image:width"\s+content="[^"]*"\s*\/?>/,
+            `<meta property="og:image:width" content="1264" />`
+          )
+          .replace(
+            /<meta\s+property="og:image:height"\s+content="[^"]*"\s*\/?>/,
+            `<meta property="og:image:height" content="848" />`
+          )
+          .replace(
+            /<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/,
+            `<meta property="og:image:alt" content="${safeImgAlt}" />`
+          )
+          .replace(
+            /<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/,
+            `<meta name="twitter:title" content="${safeTitle}" />`
+          )
+          .replace(
+            /<meta\s+name="twitter:description"[\s\S]*?content="[^"]*"\s*\/?>/,
+            `<meta name="twitter:description" content="${safeDesc}" />`
+          )
+          .replace(
+            /<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/,
+            `<meta name="twitter:image" content="${route.imageUrl}" />`
+          )
+          .replace(
+            /<meta\s+name="twitter:image:alt"\s+content="[^"]*"\s*\/?>/,
+            `<meta name="twitter:image:alt" content="${safeImgAlt}" />`
+          )
+          .replace(
+            /<link\s+rel="preload"\s+as="image"\s+href="\/hero-interior-sala-mobile-v2\.webp"[\s\S]*?\/>/,
+            `<link rel="preload" as="image" href="/${route.imagePath}" type="image/webp" fetchpriority="high" />`
+          )
+          .replace(
+            /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/,
+            `<script type="application/ld+json">${serializedJsonLd}</script>`
+          )
+          .replace(
+            /<!--ssr-root-start-->[\s\S]*?<!--ssr-root-end-->/,
+            `<!--ssr-root-start-->${ssrBody}\n    <!--ssr-root-end-->`
+          );
+
+        const targetDir = path.join(distDir, 'servicios', route.id);
+        fs.mkdirSync(targetDir, { recursive: true });
+        fs.writeFileSync(path.join(targetDir, 'index.html'), pageHtml, 'utf8');
+      }
+    },
+  };
+}
+
 export default defineConfig(() => {
   return {
     base: '/',
@@ -201,6 +469,7 @@ export default defineConfig(() => {
       apiBackendPlugin(),
       previewCompressionPlugin(),
       inlineCriticalCssPlugin(),
+      prerenderServiceRoutesPlugin(),
     ],
     resolve: {
       alias: {

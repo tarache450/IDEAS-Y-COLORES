@@ -8,6 +8,7 @@ import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { NAV_PAGE_ACCENTS } from './utils/logoPalette';
 import { MULTI_SERVICES_CATEGORIES } from './data/content';
+import { HOME_SEO_META, SEO_SERVICE_ROUTES, ServiceSlug } from './data/seoRoutes';
 import { trackGaPageView } from './utils/analytics';
 import { registerWebMcpTools } from './utils/webmcp';
 
@@ -241,17 +242,22 @@ function AppContent() {
   }, []);
 
   useEffect(() => {
-    const defaultTitle = 'Ideas & Colores Guatemala | Pintura e Impermeabilización';
-    const defaultDesc =
-      'Expertos en pintura Airless, impermeabilización de losas, hidrolavado a presión y pintura a domicilio en Ciudad de Guatemala y Carretera a El Salvador.';
-    let nextTitle = defaultTitle;
-    let nextDesc = defaultDesc;
-    let nextCanonical = 'https://ideasycoloresgt.site/';
+    let nextTitle = HOME_SEO_META.title;
+    let nextDesc = HOME_SEO_META.description;
+    let nextCanonical = HOME_SEO_META.canonical;
+    let nextImage = HOME_SEO_META.ogImage;
     let nextPath = '/';
 
     if (activeCategorySlug) {
       const cat = MULTI_SERVICES_CATEGORIES.find((c) => c.id === activeCategorySlug);
-      if (cat) {
+      const routeSpec = SEO_SERVICE_ROUTES[activeCategorySlug as ServiceSlug];
+      if (routeSpec) {
+        nextTitle = routeSpec.seoTitle;
+        nextDesc = routeSpec.metaDescription;
+        nextCanonical = `https://ideasycoloresgt.site/servicios/${routeSpec.id}`;
+        nextImage = routeSpec.imageUrl;
+        nextPath = `/servicios/${routeSpec.id}`;
+      } else if (cat) {
         nextTitle = `${cat.title} en Guatemala | Ideas & Colores`;
         nextDesc = `${cat.description} Atención en Ciudad de Guatemala, Carretera a El Salvador, Fraijanes, Mixco y Villa Nueva con garantía escrita.`;
         nextCanonical = `https://ideasycoloresgt.site/servicios/${cat.id}`;
@@ -279,11 +285,23 @@ function AppContent() {
       nextPath = '/#contacto';
     }
 
+    const setMetaAttr = (selector: string, attr: string, value: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute(attr, value);
+    };
+
     document.title = nextTitle;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute('content', nextDesc);
-    const canonicalEl = document.querySelector('link[rel="canonical"]');
-    if (canonicalEl) canonicalEl.setAttribute('href', nextCanonical);
+    setMetaAttr('meta[name="description"]', 'content', nextDesc);
+    setMetaAttr('link[rel="canonical"]', 'href', nextCanonical);
+    setMetaAttr('link[rel="alternate"][hreflang="es-GT"]', 'href', nextCanonical);
+    setMetaAttr('link[rel="alternate"][hreflang="x-default"]', 'href', nextCanonical);
+    setMetaAttr('meta[property="og:title"]', 'content', nextTitle);
+    setMetaAttr('meta[property="og:description"]', 'content', nextDesc);
+    setMetaAttr('meta[property="og:url"]', 'content', nextCanonical);
+    setMetaAttr('meta[property="og:image"]', 'content', nextImage);
+    setMetaAttr('meta[name="twitter:title"]', 'content', nextTitle);
+    setMetaAttr('meta[name="twitter:description"]', 'content', nextDesc);
+    setMetaAttr('meta[name="twitter:image"]', 'content', nextImage);
 
     trackGaPageView(nextPath, nextTitle);
   }, [activeCategorySlug, activePage]);

@@ -14,6 +14,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import { MULTI_SERVICES_CATEGORIES, BUSINESS_INFO } from '../data/content';
+import { SEO_SERVICE_ROUTES, ServiceSlug } from '../data/seoRoutes';
 import { buildSafeWhatsAppUrl } from '../utils/security';
 import { getCategoryLogoTheme, LOGO_SPECTRUM_GRADIENT } from '../utils/logoPalette';
 
@@ -24,240 +25,6 @@ interface ServiceCategoryPageProps {
   onQuoteCategory: (categoryTitle: string, customMessage?: string) => void;
   onOpenTool?: (tool: 'color' | 'calculadora') => void;
 }
-
-const CATEGORY_SPECS: Record<
-  string,
-  {
-    seoTitle: string;
-    metaDescription: string;
-    primaryQuestion: string;
-    targetAudience: string;
-    heroSubtitle: string;
-    relatedIds: string[];
-    technicalHighlights: { title: string; desc: string }[];
-    faqs: { q: string; a: string }[];
-  }
-> = {
-  pintura: {
-    seoTitle: 'Pintura Arquitectónica Airless e Impermeabilización | Ideas & Colores Guatemala',
-    metaDescription:
-      'Servicio profesional de pintura con sistema Airless, impermeabilización de losas y tratamiento de humedad en Carretera a El Salvador y Ciudad de Guatemala con garantía por escrito.',
-    primaryQuestion:
-      '¿Cómo pintar o impermeabilizar mi residencia, comercio o bodega en Guatemala sin humedad ni atrasos?',
-    targetAudience:
-      'Propietarios de residencias en condominios, administradores de edificios, colegios y gerentes de planta en Carretera a El Salvador y Ciudad de Guatemala.',
-    heroSubtitle:
-      'Suministro y aplicación profesional con equipos Airless de alta precisión, tratamiento de humedad, sellado elastomérico de losas y recubrimientos industriales.',
-    relatedIds: ['resinas', 'carpinteria', 'instalaciones'],
-    technicalHighlights: [
-      {
-        title: 'Preparación Profunda de Sustratos',
-        desc: 'Lijado técnico, escarificado de pintura suelta, tratamiento fungicida/antihongos, resane de microfisuras con masilla elástica y sellador alcalino.',
-      },
-      {
-        title: 'Sistema Airless y Rodillo Profesional',
-        desc: 'Acabado uniforme tipo fábrica en interiores, fachadas de gran altura y naves comerciales, reduciendo tiempos de ejecución hasta en un 40%.',
-      },
-      {
-        title: 'Impermeabilización de Losas y Terrazas',
-        desc: 'Sistemas elasto-fibratados con malla de refuerzo y poliuretanos termorreflejantes para eliminar filtraciones en temporada de invierno.',
-      },
-    ],
-    faqs: [
-      {
-        q: '¿Qué marcas de pintura utilizan en los proyectos?',
-        a: 'Trabajamos con líneas certificadas de Sherwin-Williams, Paleta, Corona, Lanco y Sika, seleccionando la formulación exacta según el tráfico, humedad y exposición solar de tu superficie.',
-      },
-      {
-        q: '¿Cubren muebles, pisos y ventanería antes de pintar?',
-        a: 'Sí. El enmascarado con cinta de precisión y plástico de alta densidad en pisos, zócalos, lámparas y mobiliario es obligatorio antes de abrir cualquier cubeta.',
-      },
-      {
-        q: '¿Cuánto tiempo dura la garantía por escrito en pintura e impermeabilización?',
-        a: 'Entregamos certificado de garantía formal por escrito que respalda tanto la adherencia y mano de obra como la durabilidad del fabricante según la línea aplicada.',
-      },
-    ],
-  },
-  impresion: {
-    seoTitle: 'Impresión Digital en Gran Formato y Rotulación | Ideas & Colores Guatemala',
-    metaDescription:
-      'Impresión digital en alta resolución en lona, vinil adhesivo, microperforado, backlight, acrílico, PVC y rotulación comercial o vehicular en Guatemala.',
-    primaryQuestion: '¿Dónde imprimir e instalar rótulos, viniles y lonas resistentes al sol en Guatemala?',
-    targetAudience:
-      'Comercios, franquicias, oficinas corporativas, colegios y complejos deportivos que requieren imagen gráfica e instalación llave en mano.',
-    heroSubtitle:
-      'Producción e instalación de lona, vinil adhesivo, microperforado, backlight, acrílico, PVC y rotulación arquitectónica o vehicular en alta resolución.',
-    relatedIds: ['pintura', 'instalaciones', 'carpinteria'],
-    technicalHighlights: [
-      {
-        title: 'Tintas con Protección UV para Exterior',
-        desc: 'Impresión de alta densidad cromática resistente a la radiación solar y lluvia en fachadas comerciales y vallas.',
-      },
-      {
-        title: 'Sustratos Rígidos y Flexibles',
-        desc: 'Trabajamos sobre vinil brillante/mate, lona front/backlight, mesh, trovicel (PVC), acrílico, ACM, MDF, plywood y coroplast.',
-      },
-      {
-        title: 'Instalación Técnica en Sitio',
-        desc: 'Montaje sin burbujas en vidrieras corporativas, muros interiores, señalética industrial y flotillas vehiculares.',
-      },
-    ],
-    faqs: [
-      {
-        q: '¿Realizan tanto la impresión como la instalación en el local o empresa?',
-        a: 'Sí, entregamos el proyecto llave en mano: levantamiento de medidas en sitio, preparación de artes, impresión en alta resolución y montaje técnico seguro.',
-      },
-      {
-        q: '¿Qué materiales recomiendan para fachadas o vidrieras exteriores?',
-        a: 'Para vidrieras recomendamos vinil microperforado o vinil polimérico con laminado UV; para rótulos luminosos utilizamos lona Backlight o acrílico termoformado.',
-      },
-    ],
-  },
-  carpinteria: {
-    seoTitle: 'Carpintería a Medida, Pérgolas y Decks en Guatemala | Ideas & Colores',
-    metaDescription:
-      'Diseño, fabricación y mantenimiento de pérgolas, decks de madera, clósets, cocinas y mobiliario a medida en Carretera a El Salvador y Ciudad de Guatemala.',
-    primaryQuestion:
-      '¿Quién fabrica o restaura pérgolas, decks y muebles de madera a medida con garantía en Guatemala?',
-    targetAudience:
-      'Residencias en Carretera a El Salvador, restaurantes con terraza, oficinas y clubes que buscan ebanistería fina o restauración de madera.',
-    heroSubtitle:
-      'Fabricación, restauración y mantenimiento de pérgolas, decks de exterior, cocinas, clósets, puertas y mobiliario corporativo con maderas tratadas.',
-    relatedIds: ['pintura', 'resinas', 'instalaciones'],
-    technicalHighlights: [
-      {
-        title: 'Pérgolas y Decks para Clima de Guatemala',
-        desc: 'Estructuras calculadas y tratadas con preservantes fungicidas y barnices marinos de poliuretano con filtro UV.',
-      },
-      {
-        title: 'Ebanistería Residencial y Comercial',
-        desc: 'Diseño y fabricación de clósets, muebles de baño, estaciones de trabajo, recepciones y tops de madera sólida.',
-      },
-      {
-        title: 'Restauración y Mantenimiento Anual',
-        desc: 'Lijado profundo, decapado de barniz deteriorado, hidratación de vetas y re-aplicación de acabado protector.',
-      },
-    ],
-    faqs: [
-      {
-        q: '¿Hacen mantenimiento de pérgolas y decks ya existentes?',
-        a: 'Sí, realizamos lijado completo, sustitución de piezas dañadas por humedad, aplicación de preservante e impermeabilización con barniz marino o poliuretano.',
-      },
-      {
-        q: '¿Fabrican muebles sobre diseño y medidas específicas?',
-        a: 'Totalmente. Tomamos medidas exactas en tu residencia u oficina para fabricar e instalar cada pieza a medida.',
-      },
-    ],
-  },
-  plomeria: {
-    seoTitle: 'Plomería Técnica y Mantenimiento Hidrosanitario | Ideas & Colores Guatemala',
-    metaDescription:
-      'Servicio de plomería técnica, reparación de fugas, desobstrucción de drenajes, limpieza de trampas de grasa y cambio de grifería en Guatemala.',
-    primaryQuestion:
-      '¿Cómo resolver fugas de agua, obstrucciones o mantenimiento de baños y trampas de grasa con respaldo formal?',
-    targetAudience:
-      'Hogares, restaurantes, plazas comerciales, colegios y oficinas en Carretera a El Salvador y Ciudad de Guatemala.',
-    heroSubtitle:
-      'Detección y corrección de fugas, instalación de artefactos sanitarios y grifería, limpieza de drenajes, bajadas pluviales y trampas de grasa.',
-    relatedIds: ['pintura', 'instalaciones', 'resinas'],
-    technicalHighlights: [
-      {
-        title: 'Mantenimiento Correctivo y Preventivo',
-        desc: 'Atención ágil a fugas en tuberías de agua potable, cambio de válvulas, sellado sanitario y remodelación de baños.',
-      },
-      {
-        title: 'Desobstrucción Técnica sin Romper',
-        desc: 'Limpieza de lavatrastos, lavamanos, duchas, sanitarios, registros y tuberías de drenaje con equipo especializado.',
-      },
-      {
-        title: 'Bajadas Pluviales y Trampas de Grasa',
-        desc: 'Limpieza preventiva de canales, bajadas de agua de lluvia y trampas de grasa para residencias, restaurantes y comercios.',
-      },
-    ],
-    faqs: [
-      {
-        q: '¿Atienden emergencias o mantenimientos programados en comercios y restaurantes?',
-        a: 'Sí, trabajamos en horarios flexibles o nocturnos para restaurantes, oficinas y plazas comerciales sin interrumpir la atención al público.',
-      },
-      {
-        q: '¿Instalan grifería, losa sanitaria y calentadores?',
-        a: 'Sí, realizamos el desmontaje de equipos antiguos y la instalación hermética de sanitarios, lavamanos, mezcladoras y duchas con garantía.',
-      },
-    ],
-  },
-  resinas: {
-    seoTitle: 'Pisos de Resina Epóxica y Recubrimientos 3D | Ideas & Colores Guatemala',
-    metaDescription:
-      'Aplicación de pisos de resina epóxica autonivelante, recubrimientos industriales de alto tráfico, tops decorativos y mesas de río en Guatemala.',
-    primaryQuestion:
-      '¿Dónde cotizar pisos de resina epóxica autonivelante para residencias, comercios o bodegas en Guatemala?',
-    targetAudience:
-      'Clínicas, gimnasios, bodegas industriales, comercios de alto tráfico y residencias modernas en Guatemala.',
-    heroSubtitle:
-      'Pisos epóxicos autonivelantes de grado industrial, comercial y residencial, acabados porcelanato líquido, tops decorativos y mesas de río.',
-    relatedIds: ['pintura', 'carpinteria', 'instalaciones'],
-    technicalHighlights: [
-      {
-        title: 'Sistemas Autonivelantes sin Juntas',
-        desc: 'Superficies continuas 100% higiénicas, fáciles de esterilizar y de alta resistencia a químicos, grasas y abrasión mecánica.',
-      },
-      {
-        title: 'Resistencia para Alto Tráfico e Industria',
-        desc: 'Formulaciones epóxicas y de poliuretano diseñadas para soportar tráfico peatonal intenso, clínicas, cocinas industriales, parqueos y bodegas.',
-      },
-      {
-        title: 'Acabados Decorativos y Mesas de Río',
-        desc: 'Efecto mármol, metalizado espejo, encapsulados 3D y fabricación artesanal de mesas de río combinando madera fina y epoxi cristal.',
-      },
-    ],
-    faqs: [
-      {
-        q: '¿Sobre qué superficies se puede aplicar la resina epóxica?',
-        a: 'Se puede aplicar sobre losas de concreto niveladas, piso cerámico existente (previo desbaste y puente de adherencia), madera y superficies de cocina o barras.',
-      },
-      {
-        q: '¿Cuánto tiempo tarda en secar y estar listo para el uso un piso epóxico?',
-        a: 'El tránsito peatonal ligero suele habilitarse entre 24 y 48 horas tras la capa final, y el curado químico total para carga pesada se completa en 5 a 7 días.',
-      },
-    ],
-  },
-  instalaciones: {
-    seoTitle: 'Instalaciones Generales y Mantenimiento Locativo | Ideas & Colores Guatemala',
-    metaDescription:
-      'Instalación profesional de lámparas, soportes de TV, cuadros, cambio de switches/tomacorrientes y limpieza profunda de vidrios y terrazas en Guatemala.',
-    primaryQuestion:
-      '¿Quién realiza instalaciones de lámparas, soportes de TV y mantenimiento locativo integral en un solo equipo?',
-    targetAudience:
-      'Propietarios en mudanza o remodelación, oficinas corporativas y locales comerciales en Carretera a El Salvador y Ciudad de Guatemala.',
-    heroSubtitle:
-      'Montaje técnico de luminarias, soportes de TV, cortineros, cambio de switches/tomacorrientes y limpieza profunda de vidrios, paredes y terrazas.',
-    relatedIds: ['pintura', 'plomeria', 'carpinteria'],
-    technicalHighlights: [
-      {
-        title: 'Instalaciones Eléctricas Menores e Iluminación',
-        desc: 'Sustitución de apagadores, tomacorrientes, lámparas colgantes, ojos de buey LED y reflectores exteriores.',
-      },
-      {
-        title: 'Montaje con Nivelación Láser',
-        desc: 'Fijación segura en concreto, tablayeso o madera para soportes de pantallas TV, espejos, cuadros corporativos y repisas.',
-      },
-      {
-        title: 'Limpieza Técnica de Superficies',
-        desc: 'Desmanchado profundo de paredes, lavado de vidrios de altura, pérgolas y preparación integral de inmuebles para entrega o mudanza.',
-      },
-    ],
-    faqs: [
-      {
-        q: '¿Puedo contratar varias instalaciones pequeñas en una misma visita?',
-        a: 'Sí, podemos agrupar en una sola jornada técnica la instalación de lámparas, soportes de TV, retoques de pintura, plomería y cambio de switches.',
-      },
-      {
-        q: '¿Cuentan con anclajes especiales para paredes de tablayeso (drywall)?',
-        a: 'Utilizamos anclajes metálicos expansivos y fijación directa a parales estructurales para garantizar total seguridad en pantallas y elementos pesados.',
-      },
-    ],
-  },
-};
 
 export const ServiceCategoryPage: React.FC<ServiceCategoryPageProps> = ({
   categoryId,
@@ -270,30 +37,15 @@ export const ServiceCategoryPage: React.FC<ServiceCategoryPageProps> = ({
   const category =
     MULTI_SERVICES_CATEGORIES.find((c) => c.id === categoryId) || MULTI_SERVICES_CATEGORIES[0];
 
-  const spec = CATEGORY_SPECS[category.id] || CATEGORY_SPECS.pintura;
+  const spec = SEO_SERVICE_ROUTES[category.id as ServiceSlug] || SEO_SERVICE_ROUTES.pintura;
   const catTheme = getCategoryLogoTheme(category.id, category.accentColor);
   const accent = catTheme.accent;
   const textOnAccent = catTheme.textOnAccent;
   const arrowTint = accent === '#FAB82A' ? '#B45309' : accent;
 
   useEffect(() => {
-    const previousTitle = document.title;
-    document.title = spec.seoTitle;
-
-    const metaDescEl = document.querySelector('meta[name="description"]');
-    const previousDesc = metaDescEl?.getAttribute('content') || '';
-    if (metaDescEl) {
-      metaDescEl.setAttribute('content', spec.metaDescription);
-    }
-
     window.scrollTo({ top: 0, behavior: 'auto' });
-    return () => {
-      document.title = previousTitle;
-      if (metaDescEl && previousDesc) {
-        metaDescEl.setAttribute('content', previousDesc);
-      }
-    };
-  }, [spec.seoTitle, spec.metaDescription, categoryId]);
+  }, [categoryId]);
 
   const iconMap: Record<string, React.ReactNode> = {
     pintura: <Paintbrush className="w-6 h-6" aria-hidden="true" />,
@@ -305,7 +57,7 @@ export const ServiceCategoryPage: React.FC<ServiceCategoryPageProps> = ({
   };
 
   const relatedCategories = MULTI_SERVICES_CATEGORIES.filter((c) =>
-    spec.relatedIds.includes(c.id)
+    spec.relatedIds.includes(c.id as ServiceSlug)
   );
 
   const directWaUrl = buildSafeWhatsAppUrl(
@@ -326,23 +78,37 @@ export const ServiceCategoryPage: React.FC<ServiceCategoryPageProps> = ({
           {/* Category Switcher Bar & Return Home */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-[#27324D]">
             <div className="flex items-center gap-3">
-              <button
-                type="button"
-                onClick={onBackToHome}
-                className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#151D30] hover:bg-white/10 text-white border border-[#27324D] text-xs font-bold transition-all cursor-pointer"
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onBackToHome();
+                }}
+                className="min-h-[44px] inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#151D30] hover:bg-white/10 text-white border border-[#27324D] text-xs font-bold transition-all"
               >
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                 <span>Volver a Servicios</span>
-              </button>
+              </a>
               <nav
                 aria-label="Breadcrumb"
-                className="text-xs text-[#80828C] hidden sm:flex items-center gap-1.5"
+                className="text-xs text-[#CBD5E1] hidden sm:flex items-center gap-1.5"
               >
-                <span>Inicio</span>
-                <span>/</span>
-                <span>Categorías</span>
-                <span>/</span>
-                <span className="font-bold text-white">{category.title}</span>
+                <a
+                  href="/"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onBackToHome();
+                  }}
+                  className="hover:text-white transition-colors"
+                >
+                  Inicio
+                </a>
+                <span aria-hidden="true">/</span>
+                <span>Servicios</span>
+                <span aria-hidden="true">/</span>
+                <span className="font-bold text-white" aria-current="page">
+                  {category.title}
+                </span>
               </nav>
             </div>
 
@@ -412,7 +178,7 @@ export const ServiceCategoryPage: React.FC<ServiceCategoryPageProps> = ({
                 tabIndex={-1}
                 className="text-3xl sm:text-5xl lg:text-[54px] font-black text-white tracking-[-0.04em] font-display leading-[1.04]"
               >
-                {category.title} en Guatemala
+                {spec.h1}
                 <span style={{ color: accent }}>.</span>
               </h1>
 
@@ -420,14 +186,19 @@ export const ServiceCategoryPage: React.FC<ServiceCategoryPageProps> = ({
                 {spec.heroSubtitle}
               </p>
 
-              <p className="text-sm sm:text-base text-[#B8BCC6] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#CBD5E1] leading-relaxed">
                 {category.description}
               </p>
 
-              {/* Audience Intent Box */}
-              <div className="p-4 sm:p-5 rounded-xl bg-[#151D30] border border-[#27324D] text-xs sm:text-sm space-y-1.5">
-                <div className="font-bold text-white">{spec.primaryQuestion}</div>
-                <p className="text-[#B8BCC6]">{spec.targetAudience}</p>
+              {/* AEO Direct Answer & Audience Intent Box */}
+              <div className="p-4 sm:p-5 rounded-xl bg-[#151D30] border border-[#27324D] text-xs sm:text-sm space-y-2">
+                <h2 className="font-bold text-white text-sm sm:text-base leading-snug">
+                  {spec.primaryQuestion}
+                </h2>
+                <p className="text-[#E2E8F0] leading-relaxed">{spec.directAnswer}</p>
+                <p className="text-xs text-[#CBD5E1] pt-1 border-t border-[#27324D]">
+                  <strong className="text-white">Ideal para:</strong> {spec.targetAudience}
+                </p>
               </div>
 
               {/* Primary CTAs */}
@@ -590,7 +361,7 @@ export const ServiceCategoryPage: React.FC<ServiceCategoryPageProps> = ({
                 </div>
 
                 <div>
-                  <span className="text-xs font-semibold text-[#80828C] block mb-2.5">
+                  <span className="text-xs font-semibold text-[#CBD5E1] block mb-2.5">
                     Superficies y aplicaciones atendidas:
                   </span>
                   <ul className="flex flex-wrap gap-2" role="list">
@@ -610,7 +381,7 @@ export const ServiceCategoryPage: React.FC<ServiceCategoryPageProps> = ({
                 </div>
 
                 <div className="pt-4 border-t border-[#27324D]">
-                  <span className="text-xs font-semibold text-[#80828C] block mb-2.5">
+                  <span className="text-xs font-semibold text-[#CBD5E1] block mb-2.5">
                     Líneas de trabajo disponibles:
                   </span>
                   <ul className="space-y-2" role="list">
@@ -650,7 +421,7 @@ export const ServiceCategoryPage: React.FC<ServiceCategoryPageProps> = ({
         {/* Category FAQs */}
         <div className="rounded-xl p-7 sm:p-10 bg-[#F4F5F7] border border-[#E8E9EE] text-left">
           <div className="max-w-3xl mb-6">
-            <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#80828C]">
+            <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#525663]">
               Preguntas Frecuentes de la Especialidad
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-[#090E19] font-display mt-1">
@@ -669,7 +440,7 @@ export const ServiceCategoryPage: React.FC<ServiceCategoryPageProps> = ({
                 <summary className="cursor-pointer list-none px-6 py-4 font-extrabold text-sm sm:text-base text-[#090E19] flex items-center justify-between gap-4 min-h-[56px]">
                   <span>{faq.q}</span>
                   <span
-                    className="text-[#80828C] group-open:rotate-45 transition-transform text-xl leading-none"
+                    className="text-[#525663] group-open:rotate-45 transition-transform text-xl leading-none"
                     aria-hidden="true"
                   >
                     +
@@ -686,7 +457,7 @@ export const ServiceCategoryPage: React.FC<ServiceCategoryPageProps> = ({
         {/* Complementary Categories */}
         <div className="space-y-5 text-left">
           <div>
-            <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#80828C]">
+            <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#525663]">
               Otras Páginas de Servicio
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-[#090E19] font-display mt-1">
@@ -717,7 +488,7 @@ export const ServiceCategoryPage: React.FC<ServiceCategoryPageProps> = ({
                   </div>
 
                   <a
-                    href={`#servicio/${rel.id}`}
+                    href={`/servicios/${rel.id}`}
                     onClick={(e) => {
                       e.preventDefault();
                       onSelectCategory(rel.id);

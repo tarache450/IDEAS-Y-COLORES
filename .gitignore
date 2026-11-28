@@ -32,7 +32,7 @@ TABY_PROMPT.md
 # Logs de telemetría local de Orca y Antigravity
 .antigravity/logs/
 .antigravity/backups/
-data/
+/data/
 *.jsonl
 docs/evidence/**/*.json
 docs/verificacion/**/raw/
