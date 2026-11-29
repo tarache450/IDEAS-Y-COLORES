@@ -284,6 +284,20 @@ describe('ORCA Security Suite — IDEAS & COLORES (ideasycoloresgt.site)', () =>
         );
       }
     });
+
+    it('every JSON-LD structured data block in index.html parses cleanly without HTML entities', () => {
+      const html = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+      const blocks = [...html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+      assert.ok(blocks.length >= 1, 'Missing JSON-LD script block in index.html');
+      for (const block of blocks) {
+        const parsed = JSON.parse(block[1]);
+        const serialized = JSON.stringify(parsed);
+        assert.ok(!/&#\d+;/.test(serialized), 'JSON-LD must not contain raw HTML numeric entities');
+        assert.ok(Array.isArray(parsed['@graph']), 'Root JSON-LD must define a @graph array');
+        assert.ok(parsed['@graph'].some((n: { '@type'?: string }) => n['@type'] === 'HowTo'));
+        assert.ok(parsed['@graph'].some((n: { '@type'?: string }) => n['@type'] === 'ItemList'));
+      }
+    });
   });
 
   describe('8. Backend Validation, SSRF, CRLF, Estimator & Admin Token Security', () => {

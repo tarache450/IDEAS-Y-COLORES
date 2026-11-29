@@ -178,13 +178,63 @@ export function runChecklistAudit(): AuditorResult {
     details: hasCanonical ? 'Canonical tag points to https://ideasycoloresgt.site/' : 'Missing or mismatched canonical tag',
   });
 
-  const hasSchema = indexHtmlSrc.includes('"@type": "HomeAndConstructionBusiness"') && indexHtmlSrc.includes('Ideas & Colores Multi-Servicios');
+  const jsonLdBlocks = [...indexHtmlSrc.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+  let jsonLdValidCount = 0;
+  let jsonLdParseError = '';
+  for (const match of jsonLdBlocks) {
+    try {
+      const parsed = JSON.parse(match[1]);
+      const serialized = JSON.stringify(parsed);
+      if (/&#\d+;/.test(serialized)) {
+        jsonLdParseError = 'HTML numeric entity detected inside JSON-LD';
+        break;
+      }
+      jsonLdValidCount++;
+    } catch (err: any) {
+      jsonLdParseError = err?.message || 'Invalid JSON-LD';
+      break;
+    }
+  }
+
+  const distDir = path.join(ROOT_DIR, 'dist');
+  let distJsonLdError = '';
+  let distHtmlCount = 0;
+  if (fs.existsSync(distDir)) {
+    const scanDistHtml = (dir: string) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) scanDistHtml(full);
+        else if (entry.name.endsWith('.html') && !distJsonLdError) {
+          distHtmlCount++;
+          const html = fs.readFileSync(full, 'utf8');
+          for (const m of html.matchAll(/<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+            try {
+              JSON.parse(m[1]);
+            } catch (err: any) {
+              distJsonLdError = `${path.relative(ROOT_DIR, full)}: ${err?.message || 'Invalid JSON-LD'}`;
+              break;
+            }
+          }
+        }
+      }
+    };
+    scanDistHtml(distDir);
+  }
+
+  const hasSchema =
+    jsonLdValidCount > 0 &&
+    !jsonLdParseError &&
+    !distJsonLdError &&
+    indexHtmlSrc.includes('"@type": "HomeAndConstructionBusiness"') &&
+    indexHtmlSrc.includes('Ideas & Colores Multi-Servicios');
   checks.push({
     id: 'SEO_SCHEMA_JSONLD',
     category: 'SEO & Performance',
-    description: 'Schema.org JSON-LD HomeAndConstructionBusiness structured data present',
+    description: 'Schema.org JSON-LD parses cleanly across index.html and dist HTML pages',
     passed: hasSchema,
-    details: hasSchema ? 'Rich snippet schema verified in HTML' : 'Missing Schema.org JSON-LD markup',
+    details: hasSchema
+      ? `Valid JSON-LD verified (index blocks=${jsonLdValidCount}, dist html=${distHtmlCount})`
+      : `JSON-LD error: ${jsonLdParseError || distJsonLdError || 'Missing HomeAndConstructionBusiness schema'}`,
   });
 
   const robotsFile = path.join(ROOT_DIR, 'public', 'robots.txt');
