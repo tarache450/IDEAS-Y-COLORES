@@ -41,9 +41,9 @@ export interface SeoServiceRoute {
 export const SITE_BASE_URL = 'https://ideasycoloresgt.site';
 
 export const HOME_SEO_META = {
-  title: 'Pintura Airless e Impermeabilización en Guatemala | Ideas & Colores',
+  title: 'Pintura y Multi-Servicios en Guatemala | Ideas & Colores',
   description:
-    'Pintura profesional Airless, impermeabilización de losas, pisos epóxicos, carpintería, impresión digital y plomería en Guatemala y Carretera a El Salvador. Visita sin costo.',
+    'Multi-Servicios en Guatemala: pintura Airless, impermeabilización, epóxicos, carpintería, rotulación y plomería. Visita sin costo, garantía y FEL.',
   canonical: `${SITE_BASE_URL}/`,
   ogImage: `${SITE_BASE_URL}/og-image.jpg`,
 };
@@ -54,9 +54,9 @@ export const SEO_SERVICE_ROUTES: Record<ServiceSlug, SeoServiceRoute> = {
     number: '01',
     name: 'Pintura y Recubrimientos',
     shortTitle: 'Pintura & Recubrimientos',
-    seoTitle: 'Pintura Airless e Impermeabilización Guatemala | Ideas & Colores',
+    seoTitle: 'Pintura Airless e Impermeabilización | Ideas & Colores',
     metaDescription:
-      'Pintura residencial y comercial con sistema Airless, impermeabilización de losas y tratamiento de humedad en Carretera a El Salvador y Ciudad de Guatemala. Garantía escrita.',
+      'Servicio de pintura Airless, sellado de fachadas e impermeabilización de losas en Guatemala y Km 21.5. Cotización en 24h y garantía por escrito.',
     h1: 'Pintura Airless e Impermeabilización en Guatemala',
     heroSubtitle:
       'Suministro y aplicación profesional con equipos Airless de alta precisión, tratamiento de humedad, sellado elastomérico de losas y recubrimientos industriales.',
@@ -106,9 +106,9 @@ export const SEO_SERVICE_ROUTES: Record<ServiceSlug, SeoServiceRoute> = {
     number: 'SW',
     name: 'Pintura Sherwin-Williams a Domicilio',
     shortTitle: 'Sherwin-Williams a Domicilio',
-    seoTitle: 'Pintura Sherwin-Williams a Domicilio en Guatemala | Ideas & Colores',
+    seoTitle: 'Pintura Sherwin-Williams a Domicilio | Ideas & Colores',
     metaDescription:
-      'Suministro, asesoría técnica y entrega a domicilio de pintura Sherwin-Williams original por galón y cubeta en Carretera a El Salvador y Ciudad de Guatemala. Con o sin aplicación.',
+      'Pide pintura Sherwin-Williams por galón o cubeta a domicilio en Guatemala y Carretera a El Salvador. Entonado por código, pago POS y Factura FEL.',
     h1: 'Pintura Sherwin-Williams a Domicilio en Guatemala',
     heroSubtitle:
       'Asesoría técnica, igualación de tonos por código y despacho a domicilio de galones y cubetas Sherwin-Williams originales en Carretera a El Salvador y Ciudad de Guatemala.',
@@ -166,9 +166,9 @@ export const SEO_SERVICE_ROUTES: Record<ServiceSlug, SeoServiceRoute> = {
     number: '05',
     name: 'Resinas Epóxicas',
     shortTitle: 'Resinas Epóxicas',
-    seoTitle: 'Pisos de Resina Epóxica y Porcelanato 3D Guatemala | Ideas & Colores',
+    seoTitle: 'Pisos de Resina Epóxica en Guatemala | Ideas & Colores',
     metaDescription:
-      'Aplicación de pisos de resina epóxica autonivelante industrial y residencial, porcelanato líquido 3D, tops decorativos y mesas de río en Guatemala.',
+      'Pisos de resina epóxica autonivelante industrial y residencial, porcelanato líquido 3D y mesas de río en Guatemala. Visita técnica sin costo.',
     h1: 'Pisos de Resina Epóxica y Recubrimientos 3D en Guatemala',
     heroSubtitle:
       'Pisos epóxicos autonivelantes de grado industrial, comercial y residencial, acabados porcelanato líquido, tops decorativos y mesas de río.',
@@ -214,9 +214,9 @@ export const SEO_SERVICE_ROUTES: Record<ServiceSlug, SeoServiceRoute> = {
     number: '03',
     name: 'Carpintería a Medida',
     shortTitle: 'Carpintería a Medida',
-    seoTitle: 'Pintura de Puertas, Muebles y Pérgolas UV Guatemala | Ideas & Colores',
+    seoTitle: 'Pintura de Puertas, Muebles y Pérgolas | Ideas & Colores',
     metaDescription:
-      'Cómo pintar y restaurar puertas de madera, barniz marino UV para pérgolas y laqueado de muebles con poliuretano o laca en Guatemala. Tiempos de 2 a 5 días y garantía.',
+      'Guía y servicio profesional: cómo pintar puertas, muebles de madera y pérgolas UV con poliuretano o laca en Guatemala. Entrega en 2–5 días y garantía.',
     h1: 'Pintura de Puertas, Muebles de Madera y Pérgolas UV en Guatemala',
     heroSubtitle:
       'Pintado, laqueado con pistola HVLP/Airless y restauración con poliuretano, laca catalizada o barniz marino UV para puertas, muebles de madera, pérgolas y decks.',
@@ -274,9 +274,9 @@ export const SEO_SERVICE_ROUTES: Record<ServiceSlug, SeoServiceRoute> = {
     number: '02',
     name: 'Impresión Digital',
     shortTitle: 'Impresión Digital',
-    seoTitle: 'Impresión Digital Gran Formato y Rotulación Guatemala | Ideas & Colores',
+    seoTitle: 'Impresión Gran Formato y Rotulación | Ideas & Colores',
     metaDescription:
-      'Impresión digital gran formato y montaje técnico en lona, vinil adhesivo, microperforado, backlight, acrílico, PVC y rotulación comercial en Guatemala.',
+      'Impresión digital UV gran formato, lona front/backlight, vinil microperforado y rotulación comercial con montaje técnico en Guatemala. Factura FEL.',
     h1: 'Impresión Digital en Gran Formato y Rotulación en Guatemala',
     heroSubtitle:
       'Producción e instalación de lona, vinil adhesivo, microperforado, backlight, acrílico, PVC y rotulación arquitectónica o vehicular en alta resolución.',
@@ -322,9 +322,9 @@ export const SEO_SERVICE_ROUTES: Record<ServiceSlug, SeoServiceRoute> = {
     number: '04',
     name: 'Plomería y Mantenimiento',
     shortTitle: 'Plomería & Mantenimiento',
-    seoTitle: 'Plomería Técnica y Reparación de Fugas Guatemala | Ideas & Colores',
+    seoTitle: 'Plomería Técnica y Fugas en Guatemala | Ideas & Colores',
     metaDescription:
-      'Plomería técnica residencial y comercial en Guatemala: detección de fugas, desobstrucción de drenajes, limpieza de trampas de grasa e instalación sanitaria.',
+      'Plomería en Carretera a El Salvador y Ciudad de Guatemala: detección de fugas, destape de drenajes, trampas de grasa e instalación sanitaria.',
     h1: 'Plomería Técnica y Mantenimiento Hidrosanitario en Guatemala',
     heroSubtitle:
       'Detección y corrección de fugas, instalación de artefactos sanitarios y grifería, limpieza de drenajes, bajadas pluviales y trampas de grasa.',
@@ -370,9 +370,9 @@ export const SEO_SERVICE_ROUTES: Record<ServiceSlug, SeoServiceRoute> = {
     number: '06',
     name: 'Instalaciones y Otros Servicios',
     shortTitle: 'Instalaciones & Otros',
-    seoTitle: 'Instalaciones Generales, Tablayeso y Mantenimiento Guatemala | Ideas & Colores',
+    seoTitle: 'Tablayeso, Drywall e Instalaciones | Ideas & Colores',
     metaDescription:
-      'Instalación de tablayeso, lámparas LED, soportes de TV, switches eléctricos y limpieza técnica de vidrios y terrazas en Ciudad de Guatemala y Fraijanes.',
+      'Instalaciones generales en Guatemala: tablayeso (drywall), luminarias LED, soportes de TV con láser, switches y limpieza técnica en una sola visita.',
     h1: 'Instalaciones Generales y Mantenimiento Locativo en Guatemala',
     heroSubtitle:
       'Montaje técnico de luminarias, soportes de TV, cortineros, cambio de switches/tomacorrientes y limpieza profunda de vidrios, paredes y terrazas.',

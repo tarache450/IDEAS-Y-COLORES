@@ -25,6 +25,7 @@ import {
 } from '../src/server/validators/leadSchema';
 import { computePaintEstimate } from '../src/server/handlers/calculateHandler';
 import { signAdminToken, verifyAdminToken } from '../src/server/handlers/adminHandler';
+import { HOME_SEO_META, SEO_SERVICE_ROUTES } from '../src/data/seoRoutes';
 import backendServer from '../src/server/index';
 import type { AddressInfo } from 'node:net';
 
@@ -296,6 +297,25 @@ describe('ORCA Security Suite — IDEAS & COLORES (ideasycoloresgt.site)', () =>
         assert.ok(Array.isArray(parsed['@graph']), 'Root JSON-LD must define a @graph array');
         assert.ok(parsed['@graph'].some((n: { '@type'?: string }) => n['@type'] === 'HowTo'));
         assert.ok(parsed['@graph'].some((n: { '@type'?: string }) => n['@type'] === 'ItemList'));
+      }
+    });
+
+    it('enforces unique SEO titles (<= 60 chars) and meta descriptions (<= 160 chars) across all routes', () => {
+      const indexHtml = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+      const indexTitle = ((indexHtml.match(/<title>(.*?)<\/title>/i) || [])[1] || '').replace(/&amp;/g, '&').trim();
+      assert.equal(indexTitle, HOME_SEO_META.title);
+
+      const routes = [
+        { id: 'home', title: HOME_SEO_META.title, desc: HOME_SEO_META.description },
+        ...Object.values(SEO_SERVICE_ROUTES).map((r) => ({ id: r.id, title: r.seoTitle, desc: r.metaDescription })),
+      ];
+
+      const seenTitles = new Set<string>();
+      for (const route of routes) {
+        assert.ok(route.title.length <= 60, `Title too long (${route.title.length}) on ${route.id}: ${route.title}`);
+        assert.ok(route.desc.length <= 160, `Description too long (${route.desc.length}) on ${route.id}`);
+        assert.ok(!seenTitles.has(route.title), `Duplicate SEO title detected on ${route.id}: ${route.title}`);
+        seenTitles.add(route.title);
       }
     });
   });
