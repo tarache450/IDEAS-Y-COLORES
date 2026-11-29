@@ -1,7 +1,7 @@
 # Reporte Automatizado de Verificación de Optimización — Ideas & Colores
 
-- **Fecha:** 2026-11-28T20:50:40.271Z
-- **Rama:** `fix/security-hardening` (`afdd6e8`)
+- **Fecha:** 2026-11-29T11:31:19.531Z
+- **Rama:** `fix/security-hardening` (`a0bcf23`)
 - **Dominio:** https://ideasycoloresgt.site
 - **Veredicto:** **APTO**
 
@@ -13,6 +13,6 @@
 | OPT-04 | Presupuesto Imágenes Raster & Hero LCP | Hero ≤ 120 KB; 0 imágenes raster > 200 KB | Hero desktop=35.5 KB, mobile=12.5 KB, >200KB=0 | **PASS** |
 | OPT-05 | Integridad Scroll-Margin & Anclas de Navegación | scroll-margin-top activo, sin content-visibility en secciones ni IDs duplicados | scroll_margin=true, content_visibility_bug=false, dup_tool_ids=false | **PASS** |
 | OPT-06 | SEO, Codificación UTF-8, Geo Km 21.5 & Sitemap | Sin mojibake, JSON-LD Km 21.5 Fraijanes, 6 subpáginas en sitemap.xml | mojibake=false, km21_5_fraijanes=true, subpages_sitemap=true | **PASS** |
-| OPT-07 | Producción: TTFB, Compresión & Sincronización de Build | HTTP 200, TTFB ≤ 800 ms, encoding br/gzip, bundle sincronizado con local | HTTP=200, TTFB=284ms, encoding=br, cache=public, max-age=31536000, immutable, sync=true (live=index-V5k6VG-X.js, local=index-V5k6VG-X.js) | **PASS** |
+| OPT-07 | Producción: TTFB, Compresión & Sincronización de Build | HTTP 200, TTFB ≤ 800 ms, encoding br/gzip, bundle sincronizado con local | HTTP=200, TTFB=320ms, encoding=br, cache=public, max-age=31536000, immutable, sync=true (live=index-V5k6VG-X.js, local=index-V5k6VG-X.js) | **PASS** |
 
 > Generado automáticamente por `scripts/verify-optimization-automation.ts` (`npm run verify:optimization`).

@@ -1,7 +1,7 @@
 # Reporte Automatizado de Verificación de Seguridad — Ideas & Colores
 
-- **Fecha:** 2026-11-28T20:50:20.256Z
-- **Rama:** `fix/security-hardening` (`afdd6e8`)
+- **Fecha:** 2026-11-29T11:30:49.724Z
+- **Rama:** `fix/security-hardening` (`a0bcf23`)
 - **Dominio:** https://ideasycoloresgt.site
 - **Veredicto:** **APTO**
 
@@ -9,7 +9,7 @@
 | :--- | :--- | :--- | :--- |
 | SEC-01 | Higiene Git (Secretos / .bak) | **PASS** | 0 archivos sensibles (.env, *.pem, *.key, *.bak) rastreados en Git |
 | SEC-02 | TypeScript Strict Check | **PASS** | npx tsc --noEmit sin errores |
-| SEC-03 | Suite Unitaria XSS/Honeypot/RateLimit/CSP | **PASS** | 29 pruebas PASS, 0 FAIL |
+| SEC-03 | Suite Unitaria XSS/Honeypot/RateLimit/CSP | **PASS** | 30 pruebas PASS, 0 FAIL |
 | SEC-04 | Build & Integridad de dist/ | **PASS** | build=OK \| .htaccess_sync=true \| inline_handlers=false \| leaked_files=0 |
 | SEC-05 | Dependencias de Producción (npm audit --omit=dev) | **PASS** | 0 vulnerabilidades high/critical en dependencias de producción |
 | SEC-06 | Escaneo Estático de Secretos (src/ & public/) | **PASS** | 0 credenciales privadas o service_role keys detectadas en código público |
