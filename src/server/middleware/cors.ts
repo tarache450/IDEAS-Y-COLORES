@@ -7,15 +7,19 @@ const DEFAULT_ALLOWED_ORIGINS = [
 ];
 
 export function getClientIp(req: { headers: Record<string, string | string[] | undefined>; socket?: { remoteAddress?: string } }): string {
-  const forwarded = req.headers['x-forwarded-for'];
-  if (forwarded) {
-    const list = Array.isArray(forwarded) ? forwarded[0] : forwarded;
-    const ip = list.split(',')[0].trim();
-    if (ip) return ip;
-  }
-  const realIp = req.headers['x-real-ip'];
-  if (realIp) {
-    return Array.isArray(realIp) ? realIp[0] : realIp;
+  if (process.env.TRUST_PROXY === 'true') {
+    const forwarded = req.headers['x-forwarded-for'];
+    if (forwarded) {
+      const list = Array.isArray(forwarded) ? forwarded[0] : forwarded;
+      const parts = list.split(',').map((item) => item.trim()).filter(Boolean);
+      const lastIp = parts[parts.length - 1];
+      if (lastIp) return lastIp;
+    }
+    const realIp = req.headers['x-real-ip'];
+    if (realIp) {
+      const cleaned = (Array.isArray(realIp) ? realIp[0] : realIp).trim();
+      if (cleaned) return cleaned;
+    }
   }
   return req.socket?.remoteAddress || '127.0.0.1';
 }

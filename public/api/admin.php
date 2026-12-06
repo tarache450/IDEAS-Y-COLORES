@@ -15,8 +15,10 @@ $ipHash = iyc_hash_ip(iyc_client_ip());
 // POST /api/admin/login (Fail-Closed si no existe ADMIN_PASSWORD o ADMIN_PASSWORD_HASH en .env)
 if ($action === 'login' && $method === 'POST') {
     $rl = iyc_check_rate_limit('admin_login', $ipHash, 5, 900);
-    if (!$rl['allowed']) {
-        header("Retry-After: {$rl['retryAfter']}");
+    $rlGlobal = iyc_check_rate_limit('admin_login_global', 'admin', 10, 900);
+    if (!$rl['allowed'] || !$rlGlobal['allowed']) {
+        $retryAfter = max((int)$rl['retryAfter'], (int)$rlGlobal['retryAfter'], 1);
+        header("Retry-After: {$retryAfter}");
         http_response_code(429);
         echo json_encode(['ok' => false, 'error' => 'Demasiados intentos de acceso. Espera unos minutos.']);
         exit;

@@ -137,12 +137,20 @@ function iyc_handle_cors_and_method(array $allowedMethods, string $allowHeaders 
 }
 
 function iyc_client_ip(): string {
-    if (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-        $parts = explode(',', $_SERVER['HTTP_X_FORWARDED_FOR']);
-        return trim($parts[0]);
-    }
-    if (!empty($_SERVER['HTTP_X_REAL_IP'])) {
-        return trim($_SERVER['HTTP_X_REAL_IP']);
+    if (iyc_env('TRUST_PROXY') === 'true') {
+        if (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+            $parts = array_values(array_filter(array_map('trim', explode(',', $_SERVER['HTTP_X_FORWARDED_FOR']))));
+            $last = end($parts);
+            if (is_string($last) && $last !== '') {
+                return $last;
+            }
+        }
+        if (!empty($_SERVER['HTTP_X_REAL_IP'])) {
+            $realIp = trim($_SERVER['HTTP_X_REAL_IP']);
+            if ($realIp !== '') {
+                return $realIp;
+            }
+        }
     }
     return $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
 }

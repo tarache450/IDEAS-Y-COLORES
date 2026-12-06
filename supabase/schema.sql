@@ -49,7 +49,8 @@ CREATE POLICY "Public anon users can insert quote requests"
   TO anon, authenticated
   WITH CHECK (
     char_length(trim(name)) >= 2 AND
-    char_length(trim(phone)) >= 6
+    char_length(trim(phone)) >= 6 AND
+    status = 'new'
   );
 
 -- SELECT / UPDATE / DELETE:

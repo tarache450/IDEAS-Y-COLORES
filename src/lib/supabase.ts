@@ -166,6 +166,24 @@ export async function insertQuoteRequest(payload: QuoteRequestPayload): Promise<
 // ADMIN / CRM METHODS (Requires Authenticated Supabase User)
 // ============================================================================
 
+const ADMIN_ALLOWLIST_EMAILS = new Set([
+  'gerencia@ideasycoloresgt.com',
+  'admin@ideasycoloresgt.site',
+]);
+
+/**
+ * Verifies whether a Supabase user holds CRM admin privileges
+ * (via server-controlled app_metadata.role or corporate allowlist).
+ */
+export function isAdminUser(
+  user: Pick<User, 'email' | 'app_metadata'> | null | undefined
+): boolean {
+  if (!user) return false;
+  const role = typeof user.app_metadata?.role === 'string' ? user.app_metadata.role : '';
+  const email = typeof user.email === 'string' ? user.email.trim().toLowerCase() : '';
+  return role === 'admin' || ADMIN_ALLOWLIST_EMAILS.has(email);
+}
+
 /**
  * Authenticates admin via Supabase Auth
  */
@@ -176,22 +194,14 @@ export async function signInAdmin(email: string, password: string): Promise<{ us
       password,
     });
     if (error) return { user: null, session: null, error: new Error(error.message) };
-    return { user: data.user, session: data.session, error: null };
-  } catch (err: any) {
-    return { user: null, session: null, error: err instanceof Error ? err : new Error(String(err)) };
-  }
-}
-
-/**
- * Registers an admin account via Supabase Auth
- */
-export async function signUpAdmin(email: string, password: string): Promise<{ user: User | null; session: Session | null; error: Error | null }> {
-  try {
-    const { data, error } = await supabase.auth.signUp({
-      email: email.trim(),
-      password,
-    });
-    if (error) return { user: null, session: null, error: new Error(error.message) };
+    if (!isAdminUser(data.user)) {
+      await supabase.auth.signOut();
+      return {
+        user: null,
+        session: null,
+        error: new Error('Acceso denegado: cuenta sin permisos de administrador.'),
+      };
+    }
     return { user: data.user, session: data.session, error: null };
   } catch (err: any) {
     return { user: null, session: null, error: err instanceof Error ? err : new Error(String(err)) };

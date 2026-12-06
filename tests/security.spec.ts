@@ -25,6 +25,8 @@ import {
 } from '../src/server/validators/leadSchema';
 import { computePaintEstimate } from '../src/server/handlers/calculateHandler';
 import { signAdminToken, verifyAdminToken } from '../src/server/handlers/adminHandler';
+import { getClientIp } from '../src/server/middleware/cors';
+import { isAdminUser } from '../src/lib/supabase';
 import { HOME_SEO_META, SEO_SERVICE_ROUTES } from '../src/data/seoRoutes';
 import backendServer from '../src/server/index';
 import type { AddressInfo } from 'node:net';
@@ -381,6 +383,56 @@ describe('ORCA Security Suite — IDEAS & COLORES (ideasycoloresgt.site)', () =>
       const tampered = `${payload}.${sig.slice(0, -1)}${sig.endsWith('a') ? 'b' : 'a'}`;
       assert.equal(verifyAdminToken(tampered, secret), null);
       assert.equal(verifyAdminToken(token, 'wrong-secret-0123456789abcdef012345'), null);
+    });
+
+    it('rejects non-admin Supabase accounts even if user_metadata tries to claim role=admin', () => {
+      assert.equal(
+        isAdminUser({ email: 'admin@ejemplo.test', app_metadata: { role: 'admin' } }),
+        true
+      );
+      assert.equal(
+        isAdminUser({ email: 'gerencia@ideasycoloresgt.com', app_metadata: {} }),
+        true
+      );
+      assert.equal(
+        isAdminUser({
+          email: 'usuario@ejemplo.test',
+          app_metadata: {},
+          user_metadata: { role: 'admin' },
+        } as unknown as Parameters<typeof isAdminUser>[0]),
+        false
+      );
+      assert.equal(isAdminUser(null), false);
+    });
+
+    it('ignores spoofed X-Forwarded-For headers when TRUST_PROXY is not enabled', () => {
+      const prevTrustProxy = process.env.TRUST_PROXY;
+      delete process.env.TRUST_PROXY;
+      try {
+        const ip = getClientIp({
+          headers: { 'x-forwarded-for': '203.0.113.99', 'x-real-ip': '198.51.100.42' },
+          socket: { remoteAddress: '192.0.2.10' },
+        });
+        assert.equal(ip, '192.0.2.10');
+      } finally {
+        if (prevTrustProxy !== undefined) process.env.TRUST_PROXY = prevTrustProxy;
+      }
+    });
+
+    it('enforces public quote INSERT RLS defaults without internal CRM fields', () => {
+      const insertMigration = fs.readFileSync(
+        path.join(ROOT_DIR, 'supabase', 'migrations', '20261206000000_harden_quote_insert_rls.sql'),
+        'utf8'
+      );
+      assert.ok(insertMigration.includes("status = 'new'"));
+      assert.ok(insertMigration.includes("priority = 'normal'"));
+      assert.ok(insertMigration.includes('budget_estimate IS NULL'));
+      assert.ok(insertMigration.includes('internal_notes IS NULL'));
+      assert.ok(insertMigration.includes('assigned_to IS NULL'));
+      assert.ok(insertMigration.includes('last_contacted_at IS NULL'));
+
+      const schemaSql = fs.readFileSync(path.join(ROOT_DIR, 'supabase', 'schema.sql'), 'utf8');
+      assert.ok(schemaSql.includes("status = 'new'"));
     });
 
     it('enforces per-bucket IP rate limits independently', () => {

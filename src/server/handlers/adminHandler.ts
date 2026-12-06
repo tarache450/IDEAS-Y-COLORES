@@ -127,8 +127,13 @@ export async function handleAdminRequest(
   // POST /api/admin/login
   if (pathname === '/api/admin/login' && req.method === 'POST') {
     const rl = checkIpRateLimit(clientIp, 'admin_login', 5, 15 * 60 * 1000);
-    if (!rl.allowed) {
-      res.writeHead(429, { 'Retry-After': String(rl.retryAfterSeconds) });
+    const loginDb = getSqliteDb();
+    const cutoffIso = new Date(Date.now() - 15 * 60 * 1000).toISOString();
+    const failedRow = loginDb
+      .prepare("SELECT COUNT(*) AS cnt FROM audit_events WHERE event_type = 'ADMIN_LOGIN_FAILED' AND created_at >= ?")
+      .get(cutoffIso) as { cnt?: number } | undefined;
+    if (!rl.allowed || Number(failedRow?.cnt || 0) >= 10) {
+      res.writeHead(429, { 'Retry-After': String(Math.max(rl.retryAfterSeconds, 60)) });
       res.end(JSON.stringify({ ok: false, error: 'Demasiados intentos fallidos. Espera unos minutos.' }));
       return;
     }
@@ -149,6 +154,9 @@ export async function handleAdminRequest(
 
     const password = typeof bodyRes.data?.password === 'string' ? bodyRes.data.password : '';
     if (!password || !timingSafeCompareStrings(password, configuredPass)) {
+      loginDb
+        .prepare("INSERT INTO audit_events (event_type, actor, target_id, detail, created_at) VALUES ('ADMIN_LOGIN_FAILED', ?, 'admin', 'invalid_password', ?)")
+        .run(clientIp, new Date().toISOString());
       res.writeHead(401);
       res.end(JSON.stringify({ ok: false, error: 'Credenciales inválidas.' }));
       return;

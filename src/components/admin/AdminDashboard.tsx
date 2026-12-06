@@ -38,6 +38,7 @@ import {
   signInAdmin,
   signOutAdmin,
   getAdminSession,
+  isAdminUser,
   fetchQuoteRequests,
   updateQuoteStatus,
   updateQuoteDetails,
@@ -106,15 +107,24 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ onBackToSite }) 
     async function checkAuth() {
       setAuthLoading(true);
       const { session, user } = await getAdminSession();
-      if (session && user) {
+      if (session && isAdminUser(user)) {
         setSessionUser(user);
+      } else if (session) {
+        await signOutAdmin();
+        setAuthError('Acceso denegado: cuenta sin permisos de administrador.');
       }
       setAuthLoading(false);
     }
     checkAuth();
 
     const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSessionUser(session?.user || null);
+      const nextUser = session?.user || null;
+      if (nextUser && !isAdminUser(nextUser)) {
+        void signOutAdmin();
+        setSessionUser(null);
+        return;
+      }
+      setSessionUser(nextUser);
     });
 
     return () => {
