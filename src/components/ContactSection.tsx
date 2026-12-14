@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   Instagram,
   Facebook,
+  Linkedin,
   Star,
 } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/content';
@@ -145,13 +146,13 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* Social Media & Google Business Review Channels */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <a
                 href={BUSINESS_INFO.googleReviewUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 id="contact-btn-google-reviews"
-                className="sm:col-span-2 p-4 rounded-xl bg-white border border-[#E8E9EE] hover:border-[#090E19]/40 flex items-center justify-between gap-3 transition-all group"
+                className="sm:col-span-3 p-4 rounded-xl bg-white border border-[#E8E9EE] hover:border-[#090E19]/40 flex items-center justify-between gap-3 transition-all group"
               >
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="w-10 h-10 rounded-md bg-[#F4F5F7] border border-[#E8E9EE] flex items-center justify-center shrink-0">
@@ -227,6 +228,29 @@ export const ContactSection: React.FC = () => {
                       Facebook
                     </span>
                     <p className="text-xs font-bold text-[#090E19] truncate">Ideas &amp; Colores</p>
+                  </div>
+                </div>
+                <span className="text-[11px] font-bold text-[#090E19] bg-[#F4F5F7] px-2.5 py-1 rounded-md shrink-0">
+                  Ver →
+                </span>
+              </a>
+
+              <a
+                href={BUSINESS_INFO.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                id="contact-btn-linkedin"
+                className="p-3.5 rounded-xl bg-white border border-[#E8E9EE] hover:border-[#0A66C2] flex items-center justify-between gap-3 transition-all group"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-9 h-9 rounded-md bg-[#0A66C2] text-white flex items-center justify-center shrink-0">
+                    <Linkedin className="w-4 h-4" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0A66C2] block">
+                      LinkedIn
+                    </span>
+                    <p className="text-xs font-bold text-[#090E19] truncate">Juan Carlos Quan</p>
                   </div>
                 </div>
                 <span className="text-[11px] font-bold text-[#090E19] bg-[#F4F5F7] px-2.5 py-1 rounded-md shrink-0">

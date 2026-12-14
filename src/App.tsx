@@ -4,6 +4,7 @@ import { Header, NavPage } from './components/Header';
 import { Hero } from './components/Hero';
 import { ServicesMarquee } from './components/ui/ServicesMarquee';
 import { SolutionsSection } from './components/SolutionsSection';
+import { EditorialReviewBox } from './components/EditorialReviewBox';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { NAV_PAGE_ACCENTS } from './utils/logoPalette';
@@ -712,6 +713,8 @@ function AppContent() {
                     onOpenPrivacy={() => setIsPrivacyModalOpen(true)}
                   />
                 </Suspense>
+
+                <EditorialReviewBox onNavigate={scrollToSection} />
 
                 <Suspense fallback={<div className="min-h-[340px] bg-[#090E19]" />}>
                   <FinalCTA onQuoteClick={() => scrollToSection('cotizar')} />

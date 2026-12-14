@@ -9,6 +9,7 @@ import {
   ArrowUp,
   Instagram,
   Facebook,
+  Linkedin,
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { GoogleIcon } from './ui/GoogleIcon';
@@ -91,6 +92,16 @@ export const Footer: React.FC<FooterProps> = ({
               >
                 <Facebook className="w-4 h-4 text-blue-400" aria-hidden="true" />
                 <span>Facebook</span>
+              </a>
+              <a
+                href={BUSINESS_INFO.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-3 py-2 rounded-md bg-[#151D30] border border-[#27324D] text-[#E8E9EE] hover:text-white hover:border-[#0A66C2]/60 text-xs font-bold transition-all"
+                aria-label="Perfil de LinkedIn de Juan Carlos Quan Contreras"
+              >
+                <Linkedin className="w-4 h-4 text-sky-400" aria-hidden="true" />
+                <span>LinkedIn</span>
               </a>
             </div>
           </div>
@@ -259,6 +270,17 @@ export const Footer: React.FC<FooterProps> = ({
                   className="hover:text-blue-400 transition-colors truncate"
                 >
                   Facebook: {BUSINESS_INFO.facebook}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Linkedin className="w-4 h-4 text-sky-400 shrink-0" aria-hidden="true" />
+                <a
+                  href={BUSINESS_INFO.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-sky-400 transition-colors truncate"
+                >
+                  LinkedIn: {BUSINESS_INFO.linkedin}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
