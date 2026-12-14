@@ -10,6 +10,7 @@ import { NAV_PAGE_ACCENTS } from './utils/logoPalette';
 import { MULTI_SERVICES_CATEGORIES } from './data/content';
 import { HOME_SEO_META, SEO_SERVICE_ROUTES, ServiceSlug } from './data/seoRoutes';
 import { trackGaPageView } from './utils/analytics';
+import { applyGoogleConsentMode, getStoredCookieConsent } from './utils/cookies';
 import { registerWebMcpTools } from './utils/webmcp';
 
 // Below-the-fold and secondary views remain code-split to keep initial Mobile JS & TBT ultra-lean
@@ -27,6 +28,9 @@ const SubpageHero = lazy(() =>
 );
 const PrivacyPolicyModal = lazy(() =>
   import('./components/PrivacyPolicyModal').then((m) => ({ default: m.PrivacyPolicyModal }))
+);
+const CookieConsentBanner = lazy(() =>
+  import('./components/CookieConsentBanner').then((m) => ({ default: m.CookieConsentBanner }))
 );
 const ServiceCategoryPage = lazy(() =>
   import('./components/ServiceCategoryPage').then((m) => ({ default: m.ServiceCategoryPage }))
@@ -152,6 +156,7 @@ function AppContent() {
   const [customQuoteMessage, setCustomQuoteMessage] = useState<string>('');
   const { currentMood } = useColorMood();
   const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
+  const [isCookiePreferencesOpen, setIsCookiePreferencesOpen] = useState(false);
   const isProgrammaticScrollRef = useRef(false);
   const scrollLockTimeoutRef = useRef<number | null>(null);
 
@@ -245,6 +250,10 @@ function AppContent() {
 
   useEffect(() => {
     registerWebMcpTools();
+    const storedConsent = getStoredCookieConsent();
+    if (storedConsent) {
+      applyGoogleConsentMode(storedConsent);
+    }
   }, []);
 
   useEffect(() => {
@@ -718,10 +727,20 @@ function AppContent() {
         onOpenCategoryPage={openCategoryPage}
         onOpenAdmin={openAdmin}
         onOpenPrivacy={() => setIsPrivacyModalOpen(true)}
+        onOpenCookiePreferences={() => setIsCookiePreferencesOpen(true)}
       />
 
       {/* Sticky Floating WhatsApp Conversion Drawer */}
       <FloatingWhatsApp />
+
+      {/* Acuerdo y Preferencias de Cookies */}
+      <Suspense fallback={null}>
+        <CookieConsentBanner
+          forceOpenPreferences={isCookiePreferencesOpen}
+          onCloseForcePreferences={() => setIsCookiePreferencesOpen(false)}
+          onOpenPrivacyPolicy={() => setIsPrivacyModalOpen(true)}
+        />
+      </Suspense>
 
       {/* Modal de Política de Privacidad */}
       {isPrivacyModalOpen && (
@@ -729,6 +748,7 @@ function AppContent() {
           <PrivacyPolicyModal
             isOpen={isPrivacyModalOpen}
             onClose={() => setIsPrivacyModalOpen(false)}
+            onOpenCookiePreferences={() => setIsCookiePreferencesOpen(true)}
           />
         </Suspense>
       )}

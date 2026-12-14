@@ -25,6 +25,7 @@ interface FooterProps {
   onOpenCategoryPage?: (categoryId: string) => void;
   onOpenAdmin?: () => void;
   onOpenPrivacy?: () => void;
+  onOpenCookiePreferences?: () => void;
 }
 
 export const Footer: React.FC<FooterProps> = ({
@@ -32,6 +33,7 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenCategoryPage,
   onOpenAdmin,
   onOpenPrivacy,
+  onOpenCookiePreferences,
 }) => {
   const { currentMood } = useColorMood();
 
@@ -40,7 +42,7 @@ export const Footer: React.FC<FooterProps> = ({
   };
 
   return (
-    <footer className="bg-[#090E19] text-[#B8BCC6] pt-16 pb-12 border-t border-[#27324D]">
+    <footer className="bg-[#090E19] text-[#B8BCC6] pt-16 pb-24 border-t border-[#27324D]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-[#27324D]">
           {/* Brand Info & Mission */}
@@ -298,6 +300,16 @@ export const Footer: React.FC<FooterProps> = ({
               >
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
                 <span>Privacidad (Dto. 57-2008)</span>
+              </button>
+            )}
+            {onOpenCookiePreferences && (
+              <button
+                type="button"
+                onClick={onOpenCookiePreferences}
+                className="text-[#B8BCC6] hover:text-white transition-colors text-[11px] font-semibold cursor-pointer"
+                title="Configurar preferencias de cookies"
+              >
+                Cookies
               </button>
             )}
             {onOpenAdmin && (

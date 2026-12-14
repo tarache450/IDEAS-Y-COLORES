@@ -7,9 +7,14 @@ import { getObfuscatedEmailDisplay, buildSafeMailtoUrl } from '../utils/security
 interface PrivacyPolicyModalProps {
   isOpen: boolean;
   onClose: () => void;
+  onOpenCookiePreferences?: () => void;
 }
 
-export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, onClose }) => {
+export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({
+  isOpen,
+  onClose,
+  onOpenCookiePreferences,
+}) => {
   // Lock background scroll when modal is open
   useEffect(() => {
     if (isOpen) {
@@ -226,6 +231,31 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
                     </a>
                   </div>
                 </div>
+              </div>
+
+              {/* 7. Política de Cookies */}
+              <div className="space-y-2">
+                <h4 className="font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                  <Lock className="w-4 h-4 text-blue-600" />
+                  <span>7. Política de Cookies y Preferencias de Navegación</span>
+                </h4>
+                <p>
+                  Este sitio utiliza únicamente cookies propias y tecnologías de almacenamiento local esenciales para
+                  seguridad anti-spam, personalización opcional de herramientas interactivas (Estudio de Color y
+                  Calculadora m²) y medición estadística agregada mediante Google Analytics 4.
+                </p>
+                {onOpenCookiePreferences && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      onClose();
+                      onOpenCookiePreferences();
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-[#0059FF] hover:bg-[#0046CC] text-white text-xs font-bold transition-colors cursor-pointer"
+                  >
+                    Configurar preferencias de cookies
+                  </button>
+                )}
               </div>
             </div>
 

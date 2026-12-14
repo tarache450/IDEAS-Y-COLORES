@@ -1,4 +1,5 @@
 import { createClient, Session, User } from '@supabase/supabase-js';
+import { getDeobfuscatedCorporateEmail } from '../utils/security';
 
 const env: Record<string, any> =
   typeof import.meta !== 'undefined' && import.meta.env
@@ -167,7 +168,7 @@ export async function insertQuoteRequest(payload: QuoteRequestPayload): Promise<
 // ============================================================================
 
 const ADMIN_ALLOWLIST_EMAILS = new Set([
-  'gerencia@ideasycoloresgt.com',
+  getDeobfuscatedCorporateEmail(),
   'admin@ideasycoloresgt.site',
 ]);
 

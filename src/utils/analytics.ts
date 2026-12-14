@@ -9,6 +9,8 @@ declare global {
   }
 }
 
+import { getStoredCookieConsent } from './cookies';
+
 const GA_MEASUREMENT_ID = (import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-NBKE5WJMDH').trim();
 const VALID_GA4_PATTERN = /^G-[A-Z0-9]{6,}$/i;
 
@@ -16,13 +18,18 @@ export function isGoogleAnalyticsConfigured(): boolean {
   return VALID_GA4_PATTERN.test(GA_MEASUREMENT_ID);
 }
 
+function isAnalyticsAllowed(): boolean {
+  const consent = getStoredCookieConsent();
+  return consent ? consent.analytics : true;
+}
+
 export function trackGaEvent(eventName: string, params?: Record<string, unknown>): void {
-  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function' || !isAnalyticsAllowed()) return;
   window.gtag('event', eventName, params);
 }
 
 export function trackGaPageView(pagePath: string, pageTitle: string): void {
-  if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
+  if (typeof window === 'undefined' || typeof window.gtag !== 'function' || !isAnalyticsAllowed()) return;
   window.gtag('event', 'page_view', {
     page_path: pagePath,
     page_title: pageTitle,
