@@ -54,12 +54,12 @@
     "status": "HEALTHY",
     "updatedAt": "2026-11-05T20:04:07+01:00"
   },
-  "last_synced_at": "2026-12-14T19:41:31.025Z",
+  "last_synced_at": "2026-12-20T17:34:41.963Z",
   "audit": {
-    "timestamp": "2026-12-14T19:41:31.025Z",
+    "timestamp": "2026-12-20T17:34:41.963Z",
     "branch": "fix/security-hardening",
-    "working_tree_clean": true,
-    "uncommitted_files": 0,
+    "working_tree_clean": false,
+    "uncommitted_files": 14,
     "failed_checks": [],
     "checks_summary": {
       "total": 12,

@@ -2,6 +2,7 @@ import React from 'react';
 import { Linkedin } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/content';
 import { useColorMood } from '../context/ColorMoodContext';
+import { GoogleFavoriteButton } from './GoogleFavoriteButton';
 
 interface EditorialReviewBoxProps {
   onNavigate?: (sectionId: string) => void;
@@ -76,6 +77,8 @@ export const EditorialReviewBox: React.FC<EditorialReviewBoxProps> = ({ onNaviga
               La investigación técnica, estructuración o redacción pueden haber recibido asistencia de IA; las
               fuentes, especificaciones y la versión final fueron validadas por una persona.
             </p>
+
+            <GoogleFavoriteButton theme="light" />
           </div>
         </div>
       </div>

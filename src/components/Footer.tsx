@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { GoogleIcon } from './ui/GoogleIcon';
+import { GoogleFavoriteButton } from './GoogleFavoriteButton';
 import { BUSINESS_INFO, MULTI_SERVICES_CATEGORIES } from '../data/content';
 import { useColorMood } from '../context/ColorMoodContext';
 import {
@@ -103,6 +104,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <Linkedin className="w-4 h-4 text-sky-400" aria-hidden="true" />
                 <span>LinkedIn</span>
               </a>
+              <GoogleFavoriteButton theme="dark" compact />
             </div>
           </div>
 
