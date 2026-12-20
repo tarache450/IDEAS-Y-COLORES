@@ -2,6 +2,7 @@
 # Hostinger Production Optimization - Core Web Vitals, Mobile Performance & ORCA Security Hardening
 
 # Block direct access to hidden files and directories (e.g. .env, .git, .htaccess)
+AddType application/manifest+json .webmanifest
 <FilesMatch "^\.">
   <IfModule mod_authz_core.c>
     Require all denied

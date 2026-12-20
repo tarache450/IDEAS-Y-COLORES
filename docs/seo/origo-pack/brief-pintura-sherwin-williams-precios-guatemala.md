@@ -14,7 +14,7 @@ fuentes: https://ideasycoloresgt.site/servicios/pintura-sherwin-williams ; https
 datos_a_verificar: Confirmar con el cliente qué líneas y rangos orientativos (sin precios fijos falsos) desea publicar; confirmar disponibilidad de pintura de tráfico, azulejos y epóxica industrial; confirmar tiempos de ruta en Mixco, Villa Nueva y Carretera a El Salvador.
 enlaces_internos: /servicios/pintura ; /servicios/resinas ; /servicios/carpinteria ; /#calculadora
 llamada_a_la_accion: Armar lista de pedido con código SW o solicitar cotización formal por WhatsApp +502 6661-7592 (solo pintura a domicilio o aplicación llave en mano).
-extension_palabras: 650 a 900 palabras integradas en la sección guía sin romper el diseño ni añadir Schema Product/Shopping
+extension_palabras: 750
 aviso_ia: si
 revision_humana: si
 revisor: Juan Carlos Quan Contreras
