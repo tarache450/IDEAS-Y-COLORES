@@ -1,7 +1,7 @@
 # Reporte Automatizado de Verificación de Seguridad — Ideas & Colores
 
-- **Fecha:** 2026-12-20T17:44:25.363Z
-- **Rama:** `fix/security-hardening` (`66cc593`)
+- **Fecha:** 2026-12-20T18:05:45.695Z
+- **Rama:** `fix/security-hardening` (`2d73a8c`)
 - **Dominio:** https://ideasycoloresgt.site
 - **Veredicto:** **APTO**
 
