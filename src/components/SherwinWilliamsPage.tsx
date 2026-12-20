@@ -875,6 +875,106 @@ export const SherwinWilliamsPage: React.FC<SherwinWilliamsPageProps> = ({
           </div>
         </section>
 
+        {/* Section 3b: Guide — What defines Sherwin-Williams gallon/bucket pricing in Guatemala (ORIGO Pack SEO) */}
+        <section
+          id="guia-precios-sherwin-williams"
+          aria-labelledby="sw-pricing-guide-heading"
+          className="rounded-xl p-7 sm:p-10 bg-white border border-[#E8E9EE] text-left space-y-6"
+        >
+          <div className="max-w-3xl space-y-2">
+            <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#0059FF]">
+              Guía de Compra e Inversión
+            </span>
+            <h2
+              id="sw-pricing-guide-heading"
+              className="text-2xl sm:text-3xl font-black text-[#090E19] font-display"
+            >
+              ¿Qué define el precio de un galón o cubeta Sherwin-Williams en Guatemala?
+            </h2>
+            <p className="text-xs sm:text-sm text-[#525663] leading-relaxed">
+              No operamos carrito ni precios fijos en línea: cada cotización se calcula según la línea, base, acabado y
+              metraje real para que compres exactamente lo que tu superficie necesita.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="p-5 rounded-xl bg-[#F4F5F7] border border-[#E8E9EE] space-y-1.5">
+              <h3 className="text-sm sm:text-base font-black text-[#090E19] font-display">
+                1. Línea y nivel de desempeño
+              </h3>
+              <p className="text-xs text-[#525663] leading-relaxed">
+                Interiores lavables (SuperPaint, Duration, ProMar 200/400), fachadas UV (A-100, Loxon), anticorrosivos
+                (Kem-Kromik), acabados para madera y epóxicos industriales tienen costos distintos según protección.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-xl bg-[#F4F5F7] border border-[#E8E9EE] space-y-1.5">
+              <h3 className="text-sm sm:text-base font-black text-[#090E19] font-display">
+                2. Base y tono entonado
+              </h3>
+              <p className="text-xs text-[#525663] leading-relaxed">
+                Los blancos de línea y tonos claros emplean distinta base que los colores profundos o intensos, lo que
+                varía la carga de pigmento y el valor final por galón o cubeta de 5 galones.
+              </p>
+            </div>
+
+            <div className="p-5 rounded-xl bg-[#F4F5F7] border border-[#E8E9EE] space-y-1.5">
+              <h3 className="text-sm sm:text-base font-black text-[#090E19] font-display">
+                3. Galón vs. cubeta y sustrato
+              </h3>
+              <p className="text-xs text-[#525663] leading-relaxed">
+                Las cubetas de 5 galones optimizan el costo por área en proyectos amplios. Repello rugoso o cambios de
+                color oscuro a claro requieren sellador y manos extra.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[#334155]">
+            <span className="font-bold text-[#090E19]">Servicios relacionados:</span>
+            <a
+              href="/servicios/pintura"
+              onClick={(e) => {
+                e.preventDefault();
+                onSelectCategory('pintura');
+              }}
+              className="text-[#0059FF] hover:underline font-semibold"
+            >
+              Pintura Airless e impermeabilización
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href="/servicios/carpinteria"
+              onClick={(e) => {
+                e.preventDefault();
+                onSelectCategory('carpinteria');
+              }}
+              className="text-[#0059FF] hover:underline font-semibold"
+            >
+              Carpintería y barniz UV
+            </a>
+            <span aria-hidden="true">·</span>
+            <a
+              href="/servicios/resinas"
+              onClick={(e) => {
+                e.preventDefault();
+                onSelectCategory('resinas');
+              }}
+              className="text-[#0059FF] hover:underline font-semibold"
+            >
+              Pisos de resina epóxica
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href="/#calculadora" className="text-[#0059FF] hover:underline font-semibold">
+              Calculadora de pintura m²
+            </a>
+          </div>
+          <p className="text-[11px] text-[#525663]">
+            Aviso: Esta guía técnica fue estructurada con apoyo de IA y validada por la dirección técnica de Ideas &amp;
+            Colores Multi-Servicios. Especialidades adicionales (como pintura de tráfico o azulejos) y horarios de ruta
+            se confirman al cotizar.
+          </p>
+        </section>
+
         {/* Section 4: AEO FAQs */}
         <section
           aria-labelledby="sw-faq-heading"

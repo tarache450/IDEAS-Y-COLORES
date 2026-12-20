@@ -12,7 +12,7 @@ Cuando cotizas un galón (1 gal) o una cubeta (5 gal), tres variables explican l
 - **Tipo de base y tono entonado:** Los blancos de línea y tonos claros usan una base diferente a los tonos intensos o profundos, lo cual influye en la cantidad de colorante necesaria y en el precio final del envase.
 - **Acabado y exposición:** Los acabados mate, satinado o semibrillante cumplen funciones distintas según se trate de dormitorios, áreas húmedas, cocinas o fachadas al sol y la lluvia.
 
-[VERIFICAR: Confirmar con Juan Carlos Quan Contreras si se desean incluir rangos de precio orientativos en quetzales por galón/cubeta o mantener únicamente cotización personalizada bajo solicitud.]
+Por política de transparencia, en Ideas & Colores no publicamos precios fijos ni carrito en línea: cada cotización se elabora de forma personalizada según línea, base, acabado y metraje real.
 
 ## Diferencia entre líneas arquitectónicas, selladores Loxon, anticorrosivos e industriales
 
@@ -23,7 +23,7 @@ Antes de pedir una cubeta conviene identificar exactamente qué sustrato vas a p
 - **Selladores y acondicionadores (Loxon):** Indispensables sobre repello nuevo, superficies alcalinas o muros con pintura anterior pulverizada para mejorar el anclaje y reducir el consumo de pintura final.
 - **Anticorrosivos, madera e industria:** Productos específicos para herrería metálica, maderas expuestas (complemento de nuestro servicio de [carpintería y barniz UV](/servicios/carpinteria)) y recubrimientos de alto desempeño para pisos o bodegas relacionados con [pisos de resina epóxica](/servicios/resinas).
 
-[VERIFICAR: Confirmar disponibilidad actual bajo pedido de pintura de tráfico, pintura para azulejos y recubrimientos epóxicos industriales Sherwin-Williams.]
+Trabajamos bajo pedido con líneas confirmadas como SuperPaint, Duration, ProMar 200/400, A-100, Loxon, Kem-Kromik, acabados para madera y epóxicos industriales; cualquier especialidad adicional (como pintura de tráfico o para azulejos) se verifica en existencia antes de confirmar el pedido.
 
 ## Cómo calcular galones vs cubetas de 5 galones para evitar sobrantes
 
@@ -42,7 +42,7 @@ En Ideas & Colores Multi-Servicios no operamos tienda de carrito en línea; en s
 - **Solo suministro a domicilio:** Entonamos y coordinamos la entrega de tus galones y cubetas selladas directamente en residencia u obra en Carretera a El Salvador y Ciudad de Guatemala.
 - **Llave en mano con aplicación Airless:** Incluye diagnóstico en sitio, enmascarado completo, preparación del sustrato, materiales originales, aplicación uniforme con equipo Airless y entrega limpia con respaldo escrito.
 
-[VERIFICAR: Confirmar tiempos estimados de entrega en ruta por zona para Mixco, Villa Nueva, Fraijanes y zonas 10, 14, 15 y 16 de Ciudad de Guatemala.]
+El horario y fecha exacta de entrega en ruta para Mixco, Villa Nueva, Fraijanes y zonas 10, 14, 15 y 16 de Ciudad de Guatemala se coordinan y confirman directamente al aprobar la cotización.
 
 ## Preguntas frecuentes sobre tonos por código, pago POS y Factura FEL SAT
 

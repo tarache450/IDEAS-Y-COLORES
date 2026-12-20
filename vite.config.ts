@@ -420,6 +420,7 @@ function prerenderServiceRoutesPlugin(): Plugin {
               <li><strong style="color: #ffffff;">Fachadas Exteriores e Intemperie:</strong> A-100 100% Acrílica, SuperPaint Exterior y recubrimientos elastoméricos Loxon XP resistentes a radiación UV y lluvia.</li>
               <li><strong style="color: #ffffff;">Selladores, Maderas e Industria:</strong> Loxon Conditioner/Primer, Kem-Kromik anticorrosivo, línea madera Sher-Wood y epóxicos Macropoxy.</li>
               <li><strong style="color: #ffffff;">Modalidades:</strong> Solo suministro de pintura puesta en obra con cobro POS/transferencia y Factura FEL SAT, o proyecto llave en mano con aplicación Airless.</li>
+              <li><strong style="color: #ffffff;">Qué define el precio (galón vs. cubeta):</strong> Línea y lavabilidad, base/tono entonado, acabado (mate/satinado/semibrillante), estado del muro y necesidad de sellador. Cotización personalizada sin carrito en línea.</li>
             </ul>
           </section>`
             : '';
