@@ -7,6 +7,11 @@ import { SolutionsSection } from './components/SolutionsSection';
 import { EditorialReviewBox } from './components/EditorialReviewBox';
 import { Footer } from './components/Footer';
 import { FloatingWhatsApp } from './components/FloatingWhatsApp';
+import {
+  InitialShimmerScreen,
+  SectionShimmerSkeleton,
+  SubpageShimmerSkeleton,
+} from './components/ui/ShimmerSkeleton';
 import { NAV_PAGE_ACCENTS } from './utils/logoPalette';
 import { MULTI_SERVICES_CATEGORIES } from './data/content';
 import { HOME_SEO_META, SEO_SERVICE_ROUTES, ServiceSlug } from './data/seoRoutes';
@@ -69,19 +74,11 @@ const AdminDashboard = lazy(() =>
   import('./components/admin/AdminDashboard').then((m) => ({ default: m.AdminDashboard }))
 );
 
-const SectionSkeleton: React.FC<{ id: string; minHeight?: string }> = ({
+const SectionSkeleton: React.FC<{ id: string; minHeight?: string; variant?: 'light' | 'dark' }> = ({
   id,
   minHeight = '360px',
-}) => (
-  <section
-    id={id}
-    style={{ minHeight }}
-    className="w-full flex items-center justify-center py-14 bg-[#090E19]/5"
-    aria-busy="true"
-  >
-    <div className="w-6 h-6 border-2 border-slate-300 border-t-[#0059FF] rounded-full animate-spin" />
-  </section>
-);
+  variant = 'light',
+}) => <SectionShimmerSkeleton id={id} minHeight={minHeight} variant={variant} />;
 
 function parseCategoryFromUrl(): string | null {
   if (typeof window === 'undefined') return null;
@@ -509,6 +506,9 @@ function AppContent() {
       className="min-h-screen bg-white text-[#090E19] flex flex-col antialiased relative overflow-x-hidden selection:bg-[#0059FF] selection:text-white"
       style={{ '--mood-color': currentMood.color } as React.CSSProperties}
     >
+      {/* Initial Entry Shimmer Screen (client hydration + document ready, zero SSR blocking) */}
+      <InitialShimmerScreen />
+
       {/* Streamlined Sticky Category Bar Header */}
       <Header
         activeSection={activeSection}
@@ -522,7 +522,7 @@ function AppContent() {
       <main id="main-content" className="flex-1 relative z-10">
         <div key={currentViewKey}>
           {activeCategorySlug ? (
-              <Suspense fallback={<div id="subpage-loading" className="min-h-[1600px] bg-[#090E19]" aria-busy="true" />}>
+              <Suspense fallback={<SubpageShimmerSkeleton />}>
                 {activeCategorySlug === 'pintura-sherwin-williams' ? (
                   <SherwinWilliamsPage
                     onBackToHome={() => {
@@ -716,7 +716,7 @@ function AppContent() {
 
                 <EditorialReviewBox onNavigate={scrollToSection} />
 
-                <Suspense fallback={<div className="min-h-[340px] bg-[#090E19]" />}>
+                <Suspense fallback={<SectionSkeleton id="cta-final" minHeight="340px" variant="dark" />}>
                   <FinalCTA onQuoteClick={() => scrollToSection('cotizar')} />
                 </Suspense>
               </>

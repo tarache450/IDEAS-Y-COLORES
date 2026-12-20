@@ -117,6 +117,63 @@ main > section.bg-transparent {
 
 .nav-drawer-enter { animation: nav-drawer-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 
+/* GPU-composited Shimmer Skeleton Loader */
+@keyframes iyc-shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.iyc-shimmer-dark,
+.iyc-shimmer-light {
+  position: relative;
+  overflow: hidden;
+}
+
+.iyc-shimmer-dark {
+  background-color: #151D30;
+}
+
+.iyc-shimmer-light {
+  background-color: #E8E9EE;
+}
+
+.iyc-shimmer-dark::after,
+.iyc-shimmer-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  animation: iyc-shimmer 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.iyc-shimmer-dark::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(56, 189, 248, 0.14) 55%,
+    transparent 100%
+  );
+}
+
+.iyc-shimmer-light::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.68) 50%,
+    transparent 100%
+  );
+}
+
+@keyframes iyc-progress-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(200%); }
+}
+
+.iyc-progress-bar {
+  animation: iyc-progress-sweep 1.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 /* Accessible reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   html {
