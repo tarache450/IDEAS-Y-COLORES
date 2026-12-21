@@ -99,7 +99,7 @@ export const AboutSection: React.FC = () => {
                 <div>
                   <h4 className="text-sm font-bold text-white">Empresa 100% Guatemalteca</h4>
                   <p className="text-xs text-slate-400">
-                    Sede en Carretera a El Salvador con cobertura en toda Guatemala
+                    Atención 100% a domicilio desde Carretera a El Salvador (sin sede presencial)
                   </p>
                 </div>
               </div>

@@ -4,7 +4,6 @@ import {
   Phone,
   MessageCircle,
   Mail,
-  Navigation,
   ShieldCheck,
   Instagram,
   Facebook,
@@ -42,7 +41,7 @@ export const ContactSection: React.FC = () => {
                 className="w-2.5 h-2.5 rounded-xs shrink-0"
                 style={{ backgroundColor: currentMood.color }}
               />
-              <span>Canales Verificados y Sede Central</span>
+              <span>Atención a Domicilio y Canales Verificados</span>
             </div>
 
             <div className="flex items-baseline">
@@ -62,7 +61,7 @@ export const ContactSection: React.FC = () => {
 
           <p className="text-sm sm:text-base text-[#525663] leading-relaxed max-w-md text-left">
             Comunícate con nuestra gerencia técnica por teléfono, WhatsApp o correo para coordinar
-            tu visita sin costo.
+            tu visita sin costo. Atendemos exclusivamente a domicilio y en obra (sin sede presencial).
           </p>
         </div>
 
@@ -126,7 +125,7 @@ export const ContactSection: React.FC = () => {
                 <p className="text-xs text-[#525663] mt-1">Gerencia y presupuestos formales</p>
               </div>
 
-              {/* Location Card */}
+              {/* Service Modality Card (No physical storefront) */}
               <div className="p-6 rounded-xl bg-white border border-[#E8E9EE] hover:border-[#090E19]/30 transition-all">
                 <div className="w-10 h-10 rounded-md bg-[#090E19] text-white flex items-center justify-center mb-3">
                   <MapPin
@@ -136,12 +135,14 @@ export const ContactSection: React.FC = () => {
                   />
                 </div>
                 <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#80828C]">
-                  Ubicación Principal
+                  Modalidad de Atención
                 </h3>
                 <p className="text-sm font-black text-[#090E19] mt-1">
-                  {BUSINESS_INFO.addressFull}
+                  100% a domicilio y en obra
                 </p>
-                <p className="text-xs text-[#525663] mt-1">{BUSINESS_INFO.scheduleSaturdays}</p>
+                <p className="text-xs text-[#525663] mt-1">
+                  Sin sede presencial · {BUSINESS_INFO.scheduleSaturdays}
+                </p>
               </div>
             </div>
 
@@ -192,24 +193,19 @@ export const ContactSection: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 id="contact-btn-instagram"
-                className="p-3.5 rounded-xl bg-white border border-[#E8E9EE] hover:border-pink-400 flex items-center justify-between gap-3 transition-all group"
+                className="p-3.5 rounded-xl bg-white border border-[#E8E9EE] hover:border-pink-400 flex items-center gap-2.5 transition-all min-w-0"
               >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-md bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center shrink-0">
-                    <Instagram className="w-4 h-4" aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-pink-600 block">
-                      Instagram
-                    </span>
-                    <p className="text-xs font-bold text-[#090E19] truncate">
-                      {BUSINESS_INFO.instagram}
-                    </p>
-                  </div>
+                <div className="w-9 h-9 rounded-md bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 text-white flex items-center justify-center shrink-0">
+                  <Instagram className="w-4 h-4" aria-hidden="true" />
                 </div>
-                <span className="text-[11px] font-bold text-[#090E19] bg-[#F4F5F7] px-2.5 py-1 rounded-md shrink-0">
-                  Ver →
-                </span>
+                <div className="min-w-0 flex-1">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-pink-600 block">
+                    Instagram
+                  </span>
+                  <p className="text-xs font-bold text-[#090E19] truncate">
+                    {BUSINESS_INFO.instagram}
+                  </p>
+                </div>
               </a>
 
               <a
@@ -217,22 +213,17 @@ export const ContactSection: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 id="contact-btn-facebook"
-                className="p-3.5 rounded-xl bg-white border border-[#E8E9EE] hover:border-blue-400 flex items-center justify-between gap-3 transition-all group"
+                className="p-3.5 rounded-xl bg-white border border-[#E8E9EE] hover:border-blue-400 flex items-center gap-2.5 transition-all min-w-0"
               >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-md bg-blue-600 text-white flex items-center justify-center shrink-0">
-                    <Facebook className="w-4 h-4" aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 block">
-                      Facebook
-                    </span>
-                    <p className="text-xs font-bold text-[#090E19] truncate">Ideas &amp; Colores</p>
-                  </div>
+                <div className="w-9 h-9 rounded-md bg-blue-600 text-white flex items-center justify-center shrink-0">
+                  <Facebook className="w-4 h-4" aria-hidden="true" />
                 </div>
-                <span className="text-[11px] font-bold text-[#090E19] bg-[#F4F5F7] px-2.5 py-1 rounded-md shrink-0">
-                  Ver →
-                </span>
+                <div className="min-w-0 flex-1">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 block">
+                    Facebook
+                  </span>
+                  <p className="text-xs font-bold text-[#090E19] truncate">Ideas &amp; Colores</p>
+                </div>
               </a>
 
               <a
@@ -240,22 +231,17 @@ export const ContactSection: React.FC = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 id="contact-btn-linkedin"
-                className="p-3.5 rounded-xl bg-white border border-[#E8E9EE] hover:border-[#0A66C2] flex items-center justify-between gap-3 transition-all group"
+                className="p-3.5 rounded-xl bg-white border border-[#E8E9EE] hover:border-[#0A66C2] flex items-center gap-2.5 transition-all min-w-0"
               >
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-md bg-[#0A66C2] text-white flex items-center justify-center shrink-0">
-                    <Linkedin className="w-4 h-4" aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0">
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0A66C2] block">
-                      LinkedIn
-                    </span>
-                    <p className="text-xs font-bold text-[#090E19] truncate">Juan Carlos Quan</p>
-                  </div>
+                <div className="w-9 h-9 rounded-md bg-[#0A66C2] text-white flex items-center justify-center shrink-0">
+                  <Linkedin className="w-4 h-4" aria-hidden="true" />
                 </div>
-                <span className="text-[11px] font-bold text-[#090E19] bg-[#F4F5F7] px-2.5 py-1 rounded-md shrink-0">
-                  Ver →
-                </span>
+                <div className="min-w-0 flex-1">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#0A66C2] block">
+                    LinkedIn
+                  </span>
+                  <p className="text-xs font-bold text-[#090E19] truncate">Juan Carlos Quan</p>
+                </div>
               </a>
             </div>
 
@@ -286,13 +272,13 @@ export const ContactSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right: Map Carretera a El Salvador Km 21.5, Fraijanes */}
+          {/* Right: Service Area Map (No walk-in physical office) */}
           <div className="lg:col-span-6 space-y-4 text-left">
             <div className="rounded-xl overflow-hidden border border-[#E8E9EE] shadow-md bg-white relative">
               <div className="aspect-[4/3] sm:aspect-[16/11] w-full relative bg-[#E8E9EE]">
                 <iframe
-                  title="Ubicación Ideas & Colores Carretera a El Salvador Km 21.5, Fraijanes, Guatemala"
-                  src="https://maps.google.com/maps?q=Carretera%20a%20El%20Salvador%20Km%2021.5%2C%20Fraijanes%2C%20Guatemala&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  title="Área de cobertura referencial Ideas & Colores en Carretera a El Salvador, Fraijanes y Ciudad de Guatemala"
+                  src="https://maps.google.com/maps?q=Fraijanes%2C%20Guatemala&t=&z=11&ie=UTF8&iwloc=&output=embed"
                   width={600}
                   height={450}
                   className="w-full h-full border-0"
@@ -301,28 +287,33 @@ export const ContactSection: React.FC = () => {
                 />
               </div>
 
-              <div className="p-5 bg-white border-t border-[#E8E9EE] flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h3 className="text-sm font-black text-[#090E19] font-display">
-                    Sede Carretera a El Salvador Km 21.5, Fraijanes
-                  </h3>
-                  <p className="text-xs text-[#525663]">
-                    Carretera a El Salvador Km 21.5, Fraijanes, Guatemala · Atención residencial,
-                    comercial e industrial
+              <div className="p-5 bg-white border-t border-[#E8E9EE] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="text-sm font-black text-[#090E19] font-display">
+                      Zona base de cobertura (sin sede presencial)
+                    </h3>
+                    <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-50 text-[#0059FF] border border-blue-200">
+                      100% a domicilio
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#525663] leading-relaxed">
+                    No contamos con oficina ni sala de ventas abierta al público. Operamos desde{' '}
+                    <strong className="text-[#090E19]">Carretera a El Salvador Km 21.5, Fraijanes</strong>{' '}
+                    y acudimos directamente a tu residencia, comercio u obra con cita previa.
                   </p>
                 </div>
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=Carretera+a+El+Salvador+Km+21.5+Fraijanes+Guatemala"
+                  href={directWhatsAppUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-md bg-[#090E19] hover:bg-[#151D30] text-white text-xs font-bold transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 min-h-[42px] rounded-md bg-[#090E19] hover:bg-[#151D30] text-white text-xs font-bold transition-colors shrink-0"
                 >
-                  <Navigation
-                    className="w-3.5 h-3.5"
-                    style={{ color: currentMood.color }}
+                  <MessageCircle
+                    className="w-3.5 h-3.5 text-emerald-400"
                     aria-hidden="true"
                   />
-                  <span>Abrir en Google Maps</span>
+                  <span>Agendar visita</span>
                 </a>
               </div>
             </div>

@@ -146,7 +146,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({
                 </p>
                 <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1 text-xs">
                   <p><strong>Razón Comercial:</strong> {BUSINESS_INFO.name}</p>
-                  <p><strong>Ubicación Principal:</strong> {BUSINESS_INFO.addressFull}</p>
+                  <p><strong>Área Base Operativa (sin sede presencial):</strong> {BUSINESS_INFO.addressFull}</p>
                   <p><strong>Canal Oficial de Privacidad:</strong> {getObfuscatedEmailDisplay()}</p>
                   <p><strong>Teléfono / WhatsApp de Atención:</strong> {BUSINESS_INFO.phone}</p>
                 </div>

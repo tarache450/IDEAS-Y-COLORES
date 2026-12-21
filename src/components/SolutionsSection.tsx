@@ -80,8 +80,8 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
     },
     {
       id: 'contacto',
-      title: 'Contacto y Mapa Km 21.5',
-      subtitle: 'Sede Fraijanes y cobertura',
+      title: 'Contacto y Cobertura',
+      subtitle: 'Atención 100% a domicilio',
       accent: NAV_PAGE_ACCENTS.contacto,
       icon: <MapPin className="w-4 h-4" aria-hidden="true" />,
     },

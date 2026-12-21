@@ -658,9 +658,9 @@ function AppContent() {
               <>
                 <Suspense fallback={<SectionSkeleton id="contacto" minHeight="650px" />}>
                   <SubpageHero
-                    eyebrow="Atención Directa & Cobertura"
-                    title="Contacto, Mapa Km 21.5 y FAQs"
-                    subtitle="Visítanos en Carretera a El Salvador Km 21.5, Fraijanes, o agenda una visita técnica sin costo por WhatsApp."
+                    eyebrow="Atención a Domicilio & Cobertura"
+                    title="Contacto, Cobertura y FAQs"
+                    subtitle="Atendemos 100% a domicilio y en obra (sin sede presencial) en Carretera a El Salvador y toda Guatemala. Agenda tu visita técnica sin costo por WhatsApp."
                     breadcrumbLabel="Contacto"
                     accent={NAV_PAGE_ACCENTS.contacto}
                     activeNavId="contacto"

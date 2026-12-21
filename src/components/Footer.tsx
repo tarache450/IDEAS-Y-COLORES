@@ -198,8 +198,9 @@ export const Footer: React.FC<FooterProps> = ({
                   aria-hidden="true"
                 />
                 <span>
-                  {BUSINESS_INFO.addressFull} — Cobertura en Ciudad de Guatemala (Zonas 10, 14, 15
-                  y 16), Carretera a El Salvador, Fraijanes, Mixco y Villa Nueva.
+                  Base operativa (sin sede presencial): {BUSINESS_INFO.addressFull} — Atención 100%
+                  a domicilio en Ciudad de Guatemala (Zonas 10, 14, 15 y 16), Carretera a El
+                  Salvador, Fraijanes, Mixco y Villa Nueva.
                 </span>
               </li>
               <li className="flex items-center gap-2.5">

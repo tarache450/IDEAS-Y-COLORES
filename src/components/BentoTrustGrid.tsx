@@ -309,7 +309,7 @@ export const BentoTrustGrid: React.FC<BentoTrustGridProps> = ({ onQuoteClick }) 
             </div>
             <div>
               <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#80828C] block">
-                Marcas y recubrimientos certificados • Sede Carretera a El Salvador
+                Marcas y recubrimientos certificados • Atención a domicilio en Guatemala
               </span>
               <span className="text-sm font-extrabold text-[#090E19]">
                 Aplicamos fórmulas avaladas de estándares nacionales e internacionales

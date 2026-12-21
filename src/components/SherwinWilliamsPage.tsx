@@ -322,7 +322,7 @@ export const SherwinWilliamsPage: React.FC<SherwinWilliamsPageProps> = ({
                         Ruta Carretera a El Salvador y Ciudad de Guatemala
                       </div>
                       <div className="text-xs text-[#CBD5E1] mt-0.5">
-                        Sede Km 21.5 Fraijanes • Cobro POS contra entrega • Sellado original
+                        Ruta Km 21.5 Fraijanes (solo a domicilio) • Cobro POS contra entrega • Sellado original
                       </div>
                     </div>
                   </div>
