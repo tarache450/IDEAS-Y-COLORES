@@ -278,7 +278,7 @@ export const ContactSection: React.FC = () => {
               <div className="aspect-[4/3] sm:aspect-[16/11] w-full relative bg-[#E8E9EE]">
                 <iframe
                   title="Área de cobertura referencial Ideas & Colores en Carretera a El Salvador, Fraijanes y Ciudad de Guatemala"
-                  src="https://maps.google.com/maps?q=Fraijanes%2C%20Guatemala&t=&z=11&ie=UTF8&iwloc=&output=embed"
+                  src="https://maps.google.com/maps?ll=14.5573,-90.4592&z=11&t=m&output=embed"
                   width={600}
                   height={450}
                   className="w-full h-full border-0"
