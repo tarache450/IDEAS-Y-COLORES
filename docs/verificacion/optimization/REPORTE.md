@@ -1,18 +1,18 @@
 # Reporte Automatizado de Verificación de Optimización — Ideas & Colores
 
-- **Fecha:** 2026-12-20T18:05:57.254Z
-- **Rama:** `fix/security-hardening` (`2d73a8c`)
+- **Fecha:** 2026-12-21T15:32:58.350Z
+- **Rama:** `fix/security-hardening` (`cb49e8c`)
 - **Dominio:** https://ideasycoloresgt.site
 - **Veredicto:** **APTO**
 
 | ID | Métrica / Control | Meta | Medido | Estado |
 | :--- | :--- | :--- | :--- | :--- |
 | OPT-01 | Compilación & Typecheck | 0 errores TS y build limpio | tsc=OK, vite build=OK | **PASS** |
-| OPT-02 | JS Crítico Inicial (entry + modulepreload, gzip) | ≤ 230 KB gzip (presupuesto total inicial) | 111.8 KB (index-DyUHe47B.js:37.9 KB, vendor-react-CrxuRM3A.js:67.3 KB, vendor-icons-CAqBUzjL.js:6.7 KB) | **PASS** |
+| OPT-02 | JS Crítico Inicial (entry + modulepreload, gzip) | ≤ 230 KB gzip (presupuesto total inicial) | 111.8 KB (index-txtnPfEP.js:37.9 KB, vendor-react-CrxuRM3A.js:67.3 KB, vendor-icons-stqch2ta.js:6.6 KB) | **PASS** |
 | OPT-03 | CSS Principal (gzip) | ≤ 30 KB gzip | 17.3 KB (index-nCDG6V5X.css) | **PASS** |
 | OPT-04 | Presupuesto Imágenes Raster & Hero LCP | Hero ≤ 120 KB; 0 imágenes raster > 200 KB | Hero desktop=35.5 KB, mobile=12.5 KB, >200KB=0 | **PASS** |
 | OPT-05 | Integridad Scroll-Margin & Anclas de Navegación | scroll-margin-top activo, sin content-visibility en secciones ni IDs duplicados | scroll_margin=true, content_visibility_bug=false, dup_tool_ids=false | **PASS** |
 | OPT-06 | SEO, Codificación UTF-8, Geo Km 21.5 & Sitemap | Sin mojibake, JSON-LD Km 21.5 Fraijanes, 6 subpáginas en sitemap.xml | mojibake=false, km21_5_fraijanes=true, subpages_sitemap=true | **PASS** |
-| OPT-07 | Producción: TTFB, Compresión & Sincronización de Build | HTTP 200, TTFB ≤ 800 ms, encoding br/gzip, bundle sincronizado con local | HTTP=200, TTFB=269ms, encoding=br, cache=public, max-age=31536000, immutable, sync=true (live=index-DyUHe47B.js, local=index-DyUHe47B.js) | **PASS** |
+| OPT-07 | Producción: TTFB, Compresión & Sincronización de Build | HTTP 200, TTFB ≤ 800 ms, encoding br/gzip, bundle sincronizado con local | HTTP=200, TTFB=272ms, encoding=br, cache=public, max-age=31536000, immutable, sync=true (live=index-txtnPfEP.js, local=index-txtnPfEP.js) | **PASS** |
 
 > Generado automáticamente por `scripts/verify-optimization-automation.ts` (`npm run verify:optimization`).
