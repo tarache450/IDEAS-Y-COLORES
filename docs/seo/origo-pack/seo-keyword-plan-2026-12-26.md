@@ -33,7 +33,7 @@
 
 1. Solicitar indexación manual en GSC para `/servicios/resinas`, `/servicios/impresion`, `/servicios/plomeria` y `/servicios/instalaciones`.
 2. Completar el Perfil de Empresa de Google verificado (responder reseña de Rosmery Méndez, agregar servicios en las 3 categorías secundarias, crear horario especial y subir 1 publicación mensual).
-3. Alinear horario de atención (`08:00` vs `09:00`) entre la web y el Perfil de Empresa de Google.
+3. ~~Alinear horario de atención (`08:00` vs `09:00`)~~ *(Completado: alineado a `09:00` en web y GBP).*
 4. Enlazar Search Console con GA4 y marcar `generate_lead` como **evento clave**.
 5. Pedir reseñas reales a clientes satisfechos usando el enlace directo del perfil verificado (`https://share.google/vjM7qEupI63HKBTNn`) para pasar de `1` opinión verificada a `5–10` orgánicas.
 6. Monitorear CTR de `/servicios/pintura-sherwin-williams` (`0,8 %` con `246` impresiones) y `/servicios/carpinteria` (`0 %` con `40` impresiones) tras 28 días.
