@@ -37,7 +37,7 @@ export const BUSINESS_INFO = {
   instagram: '@ideasycoloresgt',
   instagramUrl: 'https://www.instagram.com/ideasycoloresgt/',
   facebook: 'Ideas & Colores Multi-Servicios',
-  facebookUrl: 'https://www.facebook.com/share/1cQtAtZp4K/?mibextid=wwXIfr',
+  facebookUrl: 'https://www.facebook.com/ideasycoloresgt',
   linkedin: 'Juan Carlos Quan Contreras',
   linkedinUrl: 'https://www.linkedin.com/in/juan-carlos-quan-contreras-86a23323/',
   googleReviewUrl: 'https://share.google/vjM7qEupI63HKBTNn',

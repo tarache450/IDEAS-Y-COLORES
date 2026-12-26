@@ -51,7 +51,7 @@
 
 - **Verificado:** todas las cifras provienen de Search Console, GA4 y GBP leídos el `29/11/2026` y `26/12/2026`.
 - **Hipótesis:** la indexación de `/servicios/pintura-sherwin-williams` y la reparación del JSON-LD son compatibles con el aumento de impresiones de `105` a `430` y de `19` a `96` en IA generativa, aunque en un sitio joven también influye el tiempo de descubrimiento y estacionalidad.
-- **Preguntas abiertas:** URL principal de Facebook y exportación CSV mensual de enero 2027 para correr `compare_months.py` *(horario confirmado y alineado a `09:00` en web y GBP)*.
+- **Pendiente para cierre de enero 2027:** exportar CSV mensual de Search Console para correr `compare_months.py` *(horario `09:00` y URL de Facebook `https://www.facebook.com/ideasycoloresgt` ya unificados en web, Schema y GBP)*.
 
 ## Qué NO se pudo medir
 
