@@ -920,11 +920,12 @@ export const SherwinWilliamsPage: React.FC<SherwinWilliamsPageProps> = ({
 
             <div className="p-5 rounded-xl bg-[#F4F5F7] border border-[#E8E9EE] space-y-1.5">
               <h3 className="text-sm sm:text-base font-black text-[#090E19] font-display">
-                3. Galón vs. cubeta y sustrato
+                3. Galón vs. cubeta y pedidos por volumen
               </h3>
               <p className="text-xs text-[#525663] leading-relaxed">
-                Las cubetas de 5 galones optimizan el costo por área en proyectos amplios. Repello rugoso o cambios de
-                color oscuro a claro requieren sellador y manos extra.
+                Las cubetas de 5 galones optimizan el costo por área. Atendemos pedidos residenciales y de contratistas
+                por volumen (látex, sellador y barniz con Factura FEL SAT) en Carretera a El Salvador, Ciudad de
+                Guatemala (zonas 9–16 y 18), Antigua Guatemala, Mixco y Villa Nueva.
               </p>
             </div>
           </div>

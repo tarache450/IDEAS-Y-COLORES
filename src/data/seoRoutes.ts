@@ -61,7 +61,7 @@ export const SEO_SERVICE_ROUTES: Record<ServiceSlug, SeoServiceRoute> = {
     heroSubtitle:
       'Suministro y aplicación profesional con equipos Airless de alta precisión, tratamiento de humedad, sellado elastomérico de losas y recubrimientos industriales.',
     directAnswer:
-      'En Ideas & Colores Multi-Servicios ejecutamos pintura arquitectónica e industrial con sistema Airless, impermeabilización elasto-fibratada de losas e hidrolavado a alta presión en Carretera a El Salvador (Km 21.5 Fraijanes) y Ciudad de Guatemala. Incluimos visita técnica diagnóstica sin costo, cotización desglosada en menos de 24 horas hábiles, factura electrónica FEL y garantía formal por escrito.',
+      'En Ideas & Colores Multi-Servicios ejecutamos pintura arquitectónica e industrial con sistema Airless en Guatemala, impermeabilización elasto-fibratada de techos y losas e hidrolavado a alta presión en Carretera a El Salvador, Ciudad de Guatemala y Antigua Guatemala. Atención 100% a domicilio y en obra (sin sede presencial) con visita diagnóstica sin costo, cotización desglosada en menos de 24 horas hábiles, Factura FEL SAT y garantía formal por escrito.',
     primaryQuestion:
       '¿Cómo pintar o impermeabilizar mi residencia, comercio o bodega en Guatemala sin humedad ni atrasos?',
     targetAudience:
@@ -153,7 +153,11 @@ export const SEO_SERVICE_ROUTES: Record<ServiceSlug, SeoServiceRoute> = {
       },
       {
         q: '¿En qué zonas de Guatemala entregan pintura a domicilio y qué métodos de pago aceptan?',
-        a: 'Cubrimos Carretera a El Salvador (Km 21.5 Fraijanes, Santa Catarina Pinula, San José Pinula), Ciudad de Guatemala (Zonas 9, 10, 11, 13, 14, 15 y 16), Mixco y Villa Nueva. Aceptamos tarjeta con POS a domicilio, transferencia bancaria y efectivo con factura electrónica FEL SAT.',
+        a: 'Cubrimos Carretera a El Salvador (Km 21.5 Fraijanes, Santa Catarina Pinula, San José Pinula), Ciudad de Guatemala (Zonas 9, 10, 11, 13, 14, 15, 16 y 18), Antigua Guatemala, Mixco y Villa Nueva. Aceptamos tarjeta con POS a domicilio, transferencia bancaria y efectivo con Factura Electrónica FEL SAT (con IVA).',
+      },
+      {
+        q: '¿Atienden pedidos por volumen de cubetas de 5 galones para contratistas y obras con Factura FEL?',
+        a: 'Sí. Atendemos pedidos por volumen para contratistas, condominios y empresas (por ejemplo 10, 20 o 40+ cubetas de 5 galones de látex, sellador Loxon y barniz) con despacho directo a obra, coordinación de fechas y Factura Electrónica FEL SAT con IVA. La disponibilidad exacta y programación de ruta se confirman al momento de cotizar.',
       },
       {
         q: '¿Cómo sé cuántas cubetas o galones de pintura Sherwin-Williams necesito comprar?',
@@ -206,6 +210,10 @@ export const SEO_SERVICE_ROUTES: Record<ServiceSlug, SeoServiceRoute> = {
       {
         q: '¿Cuánto tiempo tarda en secar y estar listo para el uso un piso epóxico?',
         a: 'El tránsito peatonal ligero suele habilitarse entre 24 y 48 horas tras la capa final, y el curado químico total para carga pesada se completa en 5 a 7 días.',
+      },
+      {
+        q: '¿De qué depende el precio por m² de un piso de resina epóxica en Guatemala?',
+        a: 'El presupuesto varía según el estado del concreto o cerámica (desbaste y nivelación), el espesor del sistema autonivelante, el tipo de tránsito (residencial o industrial), el acabado decorativo (sólido, metalizado o 3D) y el área total en metros cuadrados. Evaluamos tu espacio sin costo antes de cotizar.',
       },
     ],
   },
@@ -266,6 +274,10 @@ export const SEO_SERVICE_ROUTES: Record<ServiceSlug, SeoServiceRoute> = {
       {
         q: '¿Fabrican muebles sobre diseño y medidas específicas?',
         a: 'Totalmente. Tomamos medidas exactas en tu residencia u oficina para fabricar e instalar cada pieza a medida con garantía por escrito.',
+      },
+      {
+        q: '¿De qué depende el precio de una pérgola de madera en Guatemala y se puede pintar madera barnizada sin lijar?',
+        a: 'El costo de una pérgola de madera depende de las dimensiones, especie de madera, tipo de cubierta y acabado UV. En puertas o muebles ya barnizados no recomendamos pintar encima sin lijar ni retirar el acabado oxidado, ya que reduce la adherencia y acelera el descascaramiento.',
       },
     ],
   },
@@ -410,6 +422,10 @@ export const SEO_SERVICE_ROUTES: Record<ServiceSlug, SeoServiceRoute> = {
       {
         q: '¿Cuentan con anclajes especiales para paredes de tablayeso (drywall)?',
         a: 'Utilizamos anclajes metálicos expansivos y fijación directa a parales estructurales para garantizar total seguridad en pantallas y elementos pesados.',
+      },
+      {
+        q: '¿De qué depende el precio de un trabajo de tablayeso interior o exterior en Guatemala?',
+        a: 'El costo depende del tipo de placa (estándar interior, resistente a humedad o cemento/exterior), calibre de perfilería metálica, aislamiento acústico o térmico, acabado con pasta/cinta y altura de instalación. Realizamos visita diagnóstica sin costo.',
       },
     ],
   },

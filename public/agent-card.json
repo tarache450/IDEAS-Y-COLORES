@@ -7,7 +7,9 @@
     "organization": "Ideas & Colores Multi-Servicios",
     "url": "https://ideasycoloresgt.site/",
     "telephone": "+50266617592",
-    "location": "Carretera a El Salvador Km 21.5, Fraijanes, Guatemala"
+    "serviceMode": "service-area-only (100% a domicilio, sin sede presencial)",
+    "location": "Fraijanes, Carretera a El Salvador Km 21.5, Guatemala",
+    "googleBusinessProfile": "https://share.google/vjM7qEupI63HKBTNn"
   },
   "documentationUrl": "https://ideasycoloresgt.site/llms.txt",
   "capabilities": {

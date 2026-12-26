@@ -32,7 +32,7 @@
     document.head.appendChild(s);
   }
 
-  var interactionEvents = ['pointerdown', 'keydown', 'touchstart', 'wheel'];
+  var interactionEvents = ['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'];
   interactionEvents.forEach(function (ev) {
     window.addEventListener(ev, loadGaScript, { once: true, passive: true });
   });

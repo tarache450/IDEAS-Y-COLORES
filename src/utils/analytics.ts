@@ -40,18 +40,30 @@ export function trackGaPageView(pagePath: string, pageTitle: string): void {
 export function initGoogleAnalytics(): void {
   if (typeof window === 'undefined' || !isGoogleAnalyticsConfigured()) return;
 
+  const stored = getStoredCookieConsent();
+  window.dataLayer = window.dataLayer || [];
   if (typeof window.gtag !== 'function') {
-    window.dataLayer = window.dataLayer || [];
     window.gtag = function gtag(...args: unknown[]) {
       window.dataLayer?.push(args);
     };
-
-    window.gtag('js', new Date());
-    window.gtag('config', GA_MEASUREMENT_ID, {
-      send_page_view: true,
-      anonymize_ip: true,
-    });
   }
+
+  // Emit Consent Mode v2 defaults before gtag/js loads so GA4 recognizes active consent signals
+  window.gtag('consent', 'default', {
+    functionality_storage: stored ? (stored.preferences ? 'granted' : 'denied') : 'granted',
+    personalization_storage: stored ? (stored.preferences ? 'granted' : 'denied') : 'granted',
+    analytics_storage: stored ? (stored.analytics ? 'granted' : 'denied') : 'granted',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    wait_for_update: 500,
+  });
+
+  window.gtag('js', new Date());
+  window.gtag('config', GA_MEASUREMENT_ID, {
+    send_page_view: true,
+    anonymize_ip: true,
+  });
 
   const loadExternalGtag = () => {
     const existing = document.querySelector('script[src*="googletagmanager.com/gtag/js"]');
@@ -62,12 +74,13 @@ export function initGoogleAnalytics(): void {
     document.head.appendChild(script);
   };
 
-  // Defer external 178 KiB gtag/js script until genuine human interaction so initial LCP/TBT stays unblocked
+  // Defer external gtag/js script until genuine human interaction so initial LCP/TBT stays unblocked
   const interactionEvents: Array<keyof WindowEventMap> = [
     'pointerdown',
     'keydown',
     'touchstart',
     'wheel',
+    'scroll',
   ];
   const onFirstInteraction = () => {
     interactionEvents.forEach((ev) => window.removeEventListener(ev, onFirstInteraction));
