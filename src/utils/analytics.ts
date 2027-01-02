@@ -43,8 +43,9 @@ export function initGoogleAnalytics(): void {
   const stored = getStoredCookieConsent();
   window.dataLayer = window.dataLayer || [];
   if (typeof window.gtag !== 'function') {
-    window.gtag = function gtag(...args: unknown[]) {
-      window.dataLayer?.push(args);
+    window.gtag = function gtag() {
+      // gtag.js only processes `arguments` objects; a plain array is silently ignored
+      window.dataLayer?.push(arguments);
     };
   }
 
@@ -61,7 +62,8 @@ export function initGoogleAnalytics(): void {
 
   window.gtag('js', new Date());
   window.gtag('config', GA_MEASUREMENT_ID, {
-    send_page_view: true,
+    // App.tsx sends page_view on first render and on every route change
+    send_page_view: false,
     anonymize_ip: true,
   });
 
