@@ -26,7 +26,8 @@ import {
 import { computePaintEstimate } from '../src/server/handlers/calculateHandler';
 import { signAdminToken, verifyAdminToken } from '../src/server/handlers/adminHandler';
 import { getClientIp } from '../src/server/middleware/cors';
-import { isAdminUser } from '../src/lib/supabase';
+import { isAdminUser, isSupabaseConfigured } from '../src/lib/supabase';
+import { isProductionDbBlocked } from '../src/lib/supabaseTarget';
 import { HOME_SEO_META, SEO_SERVICE_ROUTES } from '../src/data/seoRoutes';
 import backendServer from '../src/server/index';
 import type { AddressInfo } from 'node:net';
@@ -441,6 +442,21 @@ describe('ORCA Security Suite — IDEAS & COLORES (ideasycoloresgt.site)', () =>
       assert.equal(checkIpRateLimit(testIp, 'test_bucket', 2, 60_000).allowed, true);
       assert.equal(checkIpRateLimit(testIp, 'test_bucket', 2, 60_000).allowed, false);
       assert.equal(checkIpRateLimit(testIp, 'other_bucket', 2, 60_000).allowed, true);
+    });
+
+    it('blocks the production database outside the official domain', () => {
+      const prod = 'https://khagzrjxoqwzqrikomrd.supabase.co';
+      for (const host of [undefined, 'localhost', '127.0.0.1', '192.168.1.20', 'ideasycoloresgt.site.evil.example']) {
+        assert.equal(isProductionDbBlocked(prod, host, undefined), true, String(host));
+        assert.equal(isProductionDbBlocked(prod, host, 'false'), true, String(host));
+        assert.equal(isProductionDbBlocked(prod, host, 'true'), false, String(host));
+      }
+      assert.equal(isProductionDbBlocked(prod, 'ideasycoloresgt.site', undefined), false);
+      assert.equal(isProductionDbBlocked(prod, 'www.ideasycoloresgt.site', undefined), false);
+      assert.equal(isProductionDbBlocked('https://otro-proyecto.supabase.co', 'localhost', undefined), false);
+      if (!process.env.VITE_SUPABASE_URL && !process.env.VITE_ALLOW_PRODUCTION_DB) {
+        assert.equal(isSupabaseConfigured, false);
+      }
     });
 
     it('runs end-to-end Node backend endpoints (/api/health, /api/catalog, /api/calculate, /api/leads, /api/admin)', async () => {

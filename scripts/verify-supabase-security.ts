@@ -1,11 +1,13 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Database } from '../src/types/database.types';
 import dotenv from 'dotenv';
+import { exitIfProductionDbBlocked } from '../src/lib/supabaseTarget';
 
 dotenv.config();
 dotenv.config({ path: '.env.local' });
 
 const supabaseUrl = process.env.VITE_SUPABASE_URL || '';
+exitIfProductionDbBlocked(supabaseUrl);
 const supabaseAnonKey = process.env.VITE_SUPABASE_ANON_KEY || '';
 
 console.log('====================================================');

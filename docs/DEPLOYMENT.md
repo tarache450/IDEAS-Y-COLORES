@@ -42,6 +42,19 @@ Configura los siguientes secretos:
 | `VITE_SUPABASE_URL` | URL de tu proyecto en Supabase | `https://khagzrjxoqwzqrikomrd.supabase.co` |
 | `VITE_SUPABASE_ANON_KEY` | Clave pública anon de Supabase con RLS | *[Clave pública anon de Supabase]* |
 
+### Qué valor usar en `HOSTINGER_SERVER_DIR`
+
+Depende de la carpeta a la que entra la cuenta FTP:
+
+| Cuenta FTP | `HOSTINGER_SERVER_DIR` |
+| :--- | :--- |
+| Creada con el directorio `public_html` (recomendada: solo accede al sitio) | `./` |
+| Principal de Hostinger, que entra un nivel más arriba | `public_html/` (valor por defecto si no se crea el secreto) |
+
+Con el valor equivocado, los archivos terminan en `public_html/public_html/` y el sitio no cambia. El paso «Verify Live Site Serves This Build» compara el sitio en vivo con lo compilado y marca el workflow en rojo si no coinciden.
+
+Si faltan los secretos FTP, el workflow termina en verde con la advertencia «NO PUBLICADO» y no sube nada.
+
 > [!NOTE]
 > El workflow `.github/workflows/deploy.yml` cuenta con fallbacks seguros para `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` incorporados en el paso de compilación, de modo que el bundle siempre compila exitosamente incluso si los secretos de GitHub no se han ingresado aún.
 

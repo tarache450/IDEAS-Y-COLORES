@@ -1,5 +1,6 @@
 import { createClient, Session, User } from '@supabase/supabase-js';
 import { getDeobfuscatedCorporateEmail } from '../utils/security';
+import { isProductionDbBlocked, PRODUCTION_DB_BLOCKED_MESSAGE } from './supabaseTarget';
 
 const env: Record<string, any> =
   typeof import.meta !== 'undefined' && import.meta.env
@@ -14,14 +15,28 @@ const supabaseAnonKey: string =
   env.VITE_SUPABASE_ANON_KEY ||
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtoYWd6cmp4b3F3enFyaWtvbXJkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE0NzAwOTUsImV4cCI6MjEwNzA0NjA5NX0.pUav2uMVkrKTs-iL4s5RLvrvLmfqUPnPtxjwsF-sQU0';
 
+const isBlocked = isProductionDbBlocked(
+  supabaseUrl,
+  typeof window !== 'undefined' ? window.location.hostname : undefined,
+  env.VITE_ALLOW_PRODUCTION_DB
+);
+if (isBlocked && typeof window !== 'undefined') {
+  console.warn(`[Supabase] ${PRODUCTION_DB_BLOCKED_MESSAGE}`);
+}
+
 export const isSupabaseConfigured = Boolean(
-  supabaseUrl &&
+  !isBlocked &&
+    supabaseUrl &&
     supabaseAnonKey &&
     supabaseUrl !== 'https://your-project.supabase.co' &&
     supabaseAnonKey !== 'your-anon-key'
 );
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+// Bloqueado: el cliente apunta a un dominio que nunca resuelve, así ninguna llamada llega a producción.
+const clientUrl = isBlocked ? 'https://supabase-bloqueado.invalid' : supabaseUrl;
+const clientKey = isBlocked ? 'bloqueado' : supabaseAnonKey;
+
+export const supabase = createClient(clientUrl, clientKey, {
   auth: {
     persistSession: true,
     autoRefreshToken: true,
@@ -189,6 +204,7 @@ export function isAdminUser(
  * Authenticates admin via Supabase Auth
  */
 export async function signInAdmin(email: string, password: string): Promise<{ user: User | null; session: Session | null; error: Error | null }> {
+  if (isBlocked) return { user: null, session: null, error: new Error(PRODUCTION_DB_BLOCKED_MESSAGE) };
   try {
     const { data, error } = await supabase.auth.signInWithPassword({
       email: email.trim(),

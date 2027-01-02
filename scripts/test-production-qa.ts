@@ -1,11 +1,13 @@
 import { createClient } from '@supabase/supabase-js';
 import { submitQuoteRequest, validateQuoteInput } from '../src/services/quotes';
 import dotenv from 'dotenv';
+import { exitIfProductionDbBlocked } from '../src/lib/supabaseTarget';
 
 dotenv.config();
 dotenv.config({ path: '.env.local' });
 
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL || 'https://khagzrjxoqwzqrikomrd.supabase.co';
+exitIfProductionDbBlocked(SUPABASE_URL);
 const SUPABASE_ANON_KEY = process.env.VITE_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtoYWd6cmp4b3F3enFyaWtvbXJkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE0NzAwOTUsImV4cCI6MjEwNzA0NjA5NX0.pUav2uMVkrKTs-iL4s5RLvrvLmfqUPnPtxjwsF-sQU0';
 
 console.log('================================================================');
