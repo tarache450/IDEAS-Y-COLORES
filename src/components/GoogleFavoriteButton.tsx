@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { Star } from 'lucide-react';
+import { CONSENT_CHANGED_EVENT, getStoredCookieConsent } from '../utils/cookies';
 
 const GOOGLE_FAVORITES_SCRIPT_SRC = 'https://news.google.com/swg/js/v1/publisher.js';
 const GOOGLE_FAVORITES_URL = 'https://www.google.com/preferences/favorites?q=ideasycoloresgt.site';
@@ -13,13 +14,20 @@ export const GoogleFavoriteButton: React.FC<GoogleFavoriteButtonProps> = ({
   theme = 'light',
   compact = false,
 }) => {
+  // Google's widget sets third-party cookies, so it loads only once preferences are accepted.
+  // The plain link below works either way.
   useEffect(() => {
-    if (typeof document === 'undefined') return;
-    if (document.querySelector(`script[src="${GOOGLE_FAVORITES_SCRIPT_SRC}"]`)) return;
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = GOOGLE_FAVORITES_SCRIPT_SRC;
-    document.head.appendChild(script);
+    const loadWidget = () => {
+      if (getStoredCookieConsent()?.preferences !== true) return;
+      if (document.querySelector(`script[src="${GOOGLE_FAVORITES_SCRIPT_SRC}"]`)) return;
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = GOOGLE_FAVORITES_SCRIPT_SRC;
+      document.head.appendChild(script);
+    };
+    loadWidget();
+    window.addEventListener(CONSENT_CHANGED_EVENT, loadWidget);
+    return () => window.removeEventListener(CONSENT_CHANGED_EVENT, loadWidget);
   }, []);
 
   const isDark = theme === 'dark';

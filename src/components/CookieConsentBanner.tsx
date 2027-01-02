@@ -185,7 +185,7 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
                 <div className="space-y-0.5">
                   <span className="block text-sm font-bold text-[#090E19]">Preferencias</span>
                   <span className="block text-xs text-[#525663]">
-                    Recuerdan tus colores y cálculos guardados.
+                    Recuerdan tus colores y cálculos y activan el botón de favoritos de Google.
                   </span>
                 </div>
                 <input
