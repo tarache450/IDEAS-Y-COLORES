@@ -9,7 +9,7 @@ declare global {
   }
 }
 
-import { getStoredCookieConsent } from './cookies';
+import { CONSENT_CHANGED_EVENT, getStoredCookieConsent } from './cookies';
 
 const GA_MEASUREMENT_ID = (import.meta.env.VITE_GA_MEASUREMENT_ID || 'G-NBKE5WJMDH').trim();
 const VALID_GA4_PATTERN = /^G-[A-Z0-9]{6,}$/i;
@@ -18,9 +18,35 @@ export function isGoogleAnalyticsConfigured(): boolean {
   return VALID_GA4_PATTERN.test(GA_MEASUREMENT_ID);
 }
 
+// Opt-in: nothing is measured until the visitor explicitly accepts statistics
 function isAnalyticsAllowed(): boolean {
-  const consent = getStoredCookieConsent();
-  return consent ? consent.analytics : true;
+  return getStoredCookieConsent()?.analytics === true;
+}
+
+function loadExternalGtag(): void {
+  if (document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) return;
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;
+  document.head.appendChild(script);
+}
+
+function setAnalyticsDisabled(disabled: boolean): void {
+  (window as unknown as Record<string, unknown>)[`ga-disable-${GA_MEASUREMENT_ID}`] = disabled;
+}
+
+function deleteAnalyticsCookies(): void {
+  const host = window.location.hostname;
+  const domains = ['', `; domain=${host}`, `; domain=.${host.replace(/^www\./, '')}`];
+  document.cookie
+    .split(';')
+    .map((entry) => entry.split('=')[0].trim())
+    .filter((name) => name === '_ga' || name.startsWith('_ga_'))
+    .forEach((name) => {
+      domains.forEach((domain) => {
+        document.cookie = `${name}=; Max-Age=0; path=/${domain}`;
+      });
+    });
 }
 
 export function trackGaEvent(eventName: string, params?: Record<string, unknown>): void {
@@ -49,11 +75,11 @@ export function initGoogleAnalytics(): void {
     };
   }
 
-  // Emit Consent Mode v2 defaults before gtag/js loads so GA4 recognizes active consent signals
+  // Emit Consent Mode v2 defaults before gtag/js loads: everything stays denied until accepted
   window.gtag('consent', 'default', {
-    functionality_storage: stored ? (stored.preferences ? 'granted' : 'denied') : 'granted',
-    personalization_storage: stored ? (stored.preferences ? 'granted' : 'denied') : 'granted',
-    analytics_storage: stored ? (stored.analytics ? 'granted' : 'denied') : 'granted',
+    functionality_storage: stored?.preferences ? 'granted' : 'denied',
+    personalization_storage: stored?.preferences ? 'granted' : 'denied',
+    analytics_storage: stored?.analytics ? 'granted' : 'denied',
     ad_storage: 'denied',
     ad_user_data: 'denied',
     ad_personalization: 'denied',
@@ -67,16 +93,11 @@ export function initGoogleAnalytics(): void {
     anonymize_ip: true,
   });
 
-  const loadExternalGtag = () => {
-    const existing = document.querySelector('script[src*="googletagmanager.com/gtag/js"]');
-    if (existing) return;
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;
-    document.head.appendChild(script);
-  };
+  let allowed = isAnalyticsAllowed();
+  setAnalyticsDisabled(!allowed);
+  if (!allowed) deleteAnalyticsCookies();
 
-  // Defer external gtag/js script until genuine human interaction so initial LCP/TBT stays unblocked
+  // Defer external gtag/js until human interaction so initial LCP/TBT stays unblocked
   const interactionEvents: Array<keyof WindowEventMap> = [
     'pointerdown',
     'keydown',
@@ -85,11 +106,25 @@ export function initGoogleAnalytics(): void {
     'scroll',
   ];
   const onFirstInteraction = () => {
+    if (!isAnalyticsAllowed()) return;
     interactionEvents.forEach((ev) => window.removeEventListener(ev, onFirstInteraction));
     loadExternalGtag();
   };
   interactionEvents.forEach((ev) => {
-    window.addEventListener(ev, onFirstInteraction, { once: true, passive: true });
+    window.addEventListener(ev, onFirstInteraction, { passive: true });
+  });
+
+  window.addEventListener(CONSENT_CHANGED_EVENT, () => {
+    const wasAllowed = allowed;
+    allowed = isAnalyticsAllowed();
+    setAnalyticsDisabled(!allowed);
+    if (!allowed) {
+      deleteAnalyticsCookies();
+    } else if (!wasAllowed) {
+      loadExternalGtag();
+      // The view the visitor is on was skipped while consent was pending
+      trackGaPageView(window.location.pathname + window.location.hash, document.title);
+    }
   });
 
   // Track outbound WhatsApp and telephone lead clicks cleanly without duplicating UI handlers

@@ -222,7 +222,7 @@ export const QuoteForm: React.FC<QuoteFormProps> = ({
   const [email, setEmail] = useState<string>('');
   const [location, setLocation] = useState<string>('Carretera a El Salvador');
   const [description, setDescription] = useState<string>(initialMessage);
-  const [privacyAccepted, setPrivacyAccepted] = useState<boolean>(true);
+  const [privacyAccepted, setPrivacyAccepted] = useState<boolean>(false);
 
   const [uploadedPhotos, setUploadedPhotos] = useState<{ file: File; preview: string }[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);

@@ -1,6 +1,6 @@
 /*
- * CSP-safe async stylesheet activation & deferred Google Analytics 4 loader.
- * Prevents render-blocking fonts and avoids 178 KiB GTM execution during initial LCP/TBT window.
+ * CSP-safe async stylesheet activation. Prevents render-blocking fonts.
+ * Google Analytics is loaded by src/utils/analytics.ts, only after consent.
  */
 (function () {
   function activateAsyncStyles() {
@@ -21,19 +21,4 @@
       { once: true }
     );
   }
-
-  var gaLoaded = false;
-  function loadGaScript() {
-    if (gaLoaded || document.querySelector('script[src*="googletagmanager.com/gtag/js"]')) return;
-    gaLoaded = true;
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-NBKE5WJMDH';
-    document.head.appendChild(s);
-  }
-
-  var interactionEvents = ['pointerdown', 'keydown', 'touchstart', 'wheel', 'scroll'];
-  interactionEvents.forEach(function (ev) {
-    window.addEventListener(ev, loadGaScript, { once: true, passive: true });
-  });
 })();

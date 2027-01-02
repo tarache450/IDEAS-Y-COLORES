@@ -22,10 +22,10 @@ export const CookieConsentBanner: React.FC<CookieConsentBannerProps> = ({
   });
   const [showPreferencesModal, setShowPreferencesModal] = useState(false);
   const [allowPreferences, setAllowPreferences] = useState<boolean>(() => {
-    return getStoredCookieConsent()?.preferences ?? true;
+    return getStoredCookieConsent()?.preferences ?? false;
   });
   const [allowAnalytics, setAllowAnalytics] = useState<boolean>(() => {
-    return getStoredCookieConsent()?.analytics ?? true;
+    return getStoredCookieConsent()?.analytics ?? false;
   });
 
   useEffect(() => {

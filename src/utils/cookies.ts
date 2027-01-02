@@ -6,6 +6,7 @@ export interface CookieConsentPreferences {
 }
 
 export const COOKIE_CONSENT_STORAGE_KEY = 'iyc_cookie_consent_v1';
+export const CONSENT_CHANGED_EVENT = 'iyc:consent-changed';
 
 export function applyGoogleConsentMode(prefs: CookieConsentPreferences): void {
   if (typeof window === 'undefined') return;
@@ -67,5 +68,8 @@ export function saveCookieConsent(
   }
 
   applyGoogleConsentMode(next);
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new Event(CONSENT_CHANGED_EVENT));
+  }
   return next;
 }
