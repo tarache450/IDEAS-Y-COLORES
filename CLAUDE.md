@@ -6,7 +6,7 @@ Responde y redacta siempre en **español (Guatemala)**.
 ## Reglas importantes
 
 - **Un push a `main` despliega a producción** (GitHub Actions → FTPS → Hostinger). Trabaja en otra rama; no hagas push ni merge a `main` sin autorización explícita.
-- **El formulario en local puede escribir en la base de datos real.** Sin `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` en `.env`, `src/lib/supabase.ts` usa el proyecto Supabase de producción. No envíes cotizaciones de prueba sin definir antes otros valores.
+- **La base de datos real está bloqueada fuera de ideasycoloresgt.site** (`src/lib/supabaseTarget.ts`): en localhost, `preview` y scripts no se lee ni se escribe en ella, aunque `.env` tenga sus credenciales. No definas `VITE_ALLOW_PRODUCTION_DB="true"` sin autorización. Si cambia el dominio o el proyecto Supabase, actualiza ese archivo.
 - No leas ni muestres `.env`, claves o tokens. Usa datos ficticios en las pruebas.
 - No inventes reseñas, precios, cifras, clientes ni datos SEO. No cambies textos, marca o precios si no se pidió.
 - No agregues dependencias sin consultar.
@@ -40,7 +40,7 @@ React 19, TypeScript, Vite 6, Tailwind CSS 4 y Motion.
 - **Navegación:** sin router. `src/App.tsx` interpreta la URL: secciones por hash (`#contacto`), servicios en `/servicios/<slug>` y panel en `/admin`.
 - **Contenido:** `src/data/` (`content.ts` textos, `seoRoutes.ts` servicios y SEO, `sherwinData.ts`, `colorsData.ts`, `woodGuideData.ts`).
 - **SEO:** `vite.config.ts` genera en el build el HTML y el JSON-LD de cada servicio a partir de `seoRoutes.ts`. La portada está en `index.html`.
-- **Cotizaciones:** `QuoteForm.tsx` → `src/services/quotes.ts` → `POST /api/leads`, con copia en Supabase (`quote_requests`), que también sirve de respaldo si la API falla.
+- **Cotizaciones:** `QuoteForm.tsx` → `src/services/quotes.ts` → `POST /api/leads`, con copia en Supabase (`quote_requests`), que también sirve de respaldo si la API falla. En local solo se guarda en `data/` (ignorado por Git).
 - **Supabase:** esquema y políticas RLS en `supabase/migrations/`.
 
 ### Cosas que se mantienen en paralelo
