@@ -52,10 +52,16 @@ jobs:
           protocol: ftps
           dangerous-clean-slate: false
 
+      - name: 🔎 Verify Live Site Serves This Build
+        if: env.HOSTINGER_FTP_SERVER != ''
+        env:
+          HOSTINGER_FTP_SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
+        run: bash scripts/verify-live-deploy.sh
+
       - name: ℹ️ Deployment Notice
         if: env.HOSTINGER_FTP_SERVER == ''
         env:
           HOSTINGER_FTP_SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
         run: |
-          echo "::notice title=FTP Secrets Pending::El bundle de producción compiló exitosamente. Para despliegue continuo vía FTP en GitHub Actions, configura HOSTINGER_FTP_SERVER, HOSTINGER_FTP_USERNAME y HOSTINGER_FTP_PASSWORD en GitHub Secrets."
+          echo "::warning title=NO PUBLICADO - Faltan secretos FTP::El bundle compiló, pero NO se subió a Hostinger. Para despliegue continuo vía FTP en GitHub Actions, configura HOSTINGER_FTP_SERVER, HOSTINGER_FTP_USERNAME y HOSTINGER_FTP_PASSWORD en GitHub Secrets."
 
