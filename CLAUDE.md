@@ -5,7 +5,8 @@ Responde y redacta siempre en **español (Guatemala)**.
 
 ## Reglas importantes
 
-- **Un push a `main` despliega a producción** (GitHub Actions → FTPS → Hostinger). Trabaja en otra rama; no hagas push ni merge a `main` sin autorización explícita.
+- **Trabaja en otra rama;** no hagas push ni merge a `main` sin autorización explícita.
+- **Un workflow de deploy en verde no significa que el sitio se publicó.** `deploy.yml` sube `dist/` a Hostinger solo si existen los secretos `HOSTINGER_FTP_*` en GitHub. Al 2027-01-02 no existen: el paso «Deploy Dist Artifacts» sale `skipped` y la subida es manual (`docs/DEPLOYMENT.md`, sección 3). Cuando se configuren, cada push a `main` publicará de verdad. Comprueba siempre ese paso.
 - **La base de datos real está bloqueada fuera de ideasycoloresgt.site** (`src/lib/supabaseTarget.ts`): en localhost, `preview` y scripts no se lee ni se escribe en ella, aunque `.env` tenga sus credenciales. No definas `VITE_ALLOW_PRODUCTION_DB="true"` sin autorización. Si cambia el dominio o el proyecto Supabase, actualiza ese archivo.
 - No leas ni muestres `.env`, claves o tokens. Usa datos ficticios en las pruebas.
 - No inventes reseñas, precios, cifras, clientes ni datos SEO. No cambies textos, marca o precios si no se pidió.
