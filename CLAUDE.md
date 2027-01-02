@@ -18,7 +18,7 @@ Responde y redacta siempre en **español (Guatemala)**.
 - Horario de apertura: 09:00 a.m. · Facebook: https://www.facebook.com/ideasycoloresgt
 - Atiende **a domicilio, sin oficina ni sede física**: no agregues dirección a la web ni al Schema.
 
-Si cambia alguno, actualízalo en todos lados: componentes, `src/data/`, `index.html` (JSON-LD), `vite.config.ts` y `public/llms.txt`.
+Si cambia alguno, búscalo en todo el repo con `git grep`: está repetido en `src/` (incluido `src/server/`), `public/api/`, `index.html`, `vite.config.ts` y `public/llms.txt`.
 
 ## Comandos
 
