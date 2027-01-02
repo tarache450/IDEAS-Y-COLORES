@@ -62,6 +62,17 @@ jobs:
         if: env.HOSTINGER_FTP_SERVER == ''
         env:
           HOSTINGER_FTP_SERVER: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          # Solo se informa si cada nombre existe; los valores nunca llegan a este paso.
+          SECRETS_STATUS: >-
+            HOSTINGER_FTP_SERVER=${{ secrets.HOSTINGER_FTP_SERVER != '' }}
+            HOSTINGER_FTP_USERNAME=${{ secrets.HOSTINGER_FTP_USERNAME != '' }}
+            HOSTINGER_FTP_PASSWORD=${{ secrets.HOSTINGER_FTP_PASSWORD != '' }}
+            HOSTINGER_SERVER_DIR=${{ secrets.HOSTINGER_SERVER_DIR != '' }}
+          VARIABLES_STATUS: >-
+            HOSTINGER_FTP_SERVER=${{ vars.HOSTINGER_FTP_SERVER != '' }}
+            HOSTINGER_FTP_USERNAME=${{ vars.HOSTINGER_FTP_USERNAME != '' }}
+            HOSTINGER_FTP_PASSWORD=${{ vars.HOSTINGER_FTP_PASSWORD != '' }}
+            HOSTINGER_SERVER_DIR=${{ vars.HOSTINGER_SERVER_DIR != '' }}
         run: |
-          echo "::warning title=NO PUBLICADO - Faltan secretos FTP::El bundle compiló, pero NO se subió a Hostinger. Para despliegue continuo vía FTP en GitHub Actions, configura HOSTINGER_FTP_SERVER, HOSTINGER_FTP_USERNAME y HOSTINGER_FTP_PASSWORD en GitHub Secrets."
-
+          echo "::warning title=NO PUBLICADO - Faltan secretos FTP::El bundle compiló, pero NO se subió a Hostinger. Repository secrets detectados: $SECRETS_STATUS"
+          echo "Creados por error como Variables (deben ser Secrets): $VARIABLES_STATUS"
